@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The whole mod list, at the two coverages players use most. -->
+<TestJob>
+	<profile>full</profile>
+	<worlds>
+		<li>
+			<name>gray-30</name>
+			<seed>gray</seed>
+			<saveAndLoad>true</saveAndLoad>
+		</li>
+		<li>
+			<name>gray-100</name>
+			<seed>gray</seed>
+			<coverage>1.0</coverage>
+		</li>
+	</worlds>
+</TestJob>

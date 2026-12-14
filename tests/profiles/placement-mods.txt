@@ -1,0 +1,22 @@
+# The addon with the mods that have a say in where settlements go or add some of their own:
+# Vanilla Expanded Framework with ReGrowth 2's land rules for factions, Vanilla Factions
+# Expanded - Insectoids 2, Medieval 2 and Pirates, and Vehicle Framework, which moves towns to the
+# water next to them.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+oskarpotocki.vanillafactionsexpanded.core
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+regrowth.botr.core
+oskarpotocki.vfe.insectoid2
+oskarpotocki.vfe.medieval2
+oskarpotocki.vfe.pirates
+smashphil.vehicleframework
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

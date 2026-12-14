@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Railways, with Rails and Roads of the Rim (Continued). They have to be long, and a world has to keep them over a save. -->
+<TestJob>
+	<profile>rails</profile>
+	<worlds>
+		<li>
+			<name>gray-30</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+			<saveAndLoad>true</saveAndLoad>
+		</li>
+		<li>
+			<name>ember-30</name>
+			<seed>ember</seed>
+			<coverage>0.3</coverage>
+		</li>
+		<li>
+			<name>gray-100</name>
+			<seed>gray</seed>
+			<coverage>1.0</coverage>
+		</li>
+		<li>
+			<name>obelisk-100</name>
+			<seed>obelisk</seed>
+			<coverage>1.0</coverage>
+		</li>
+	</worlds>
+</TestJob>

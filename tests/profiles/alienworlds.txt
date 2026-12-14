@@ -1,0 +1,18 @@
+# The addon with Alien Worlds and three of its planet types. Planetsmith's runner adds planet
+# types of its own where Toxic World is active.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+7f.alienworlds
+7f.alienworlds.arcticworld
+7f.alienworlds.toxicworld
+7f.alienworlds.tidallylocked
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

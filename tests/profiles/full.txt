@@ -1,0 +1,37 @@
+# The mod list Planetsmith's full profile stands for, with the addon: Worldbuilder, ReGrowth 2,
+# Geological Landforms, Alien Worlds, Realistic Axial Tilt and Rails and Roads of the Rim.
+brrainz.harmony
+ilyvion.loadingprogress
+# aleksey.betterstacktraces: loads on 1.7, but 1.7's log takes its stack traces from the
+# engine's own logger, which already gives file, line and IL offset, so its frames never show
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+oskarpotocki.vanillafactionsexpanded.core
+7f.alienworlds
+com.bymarcin.architecticons
+dorbo.dmasss
+ferny.fucklearninghelper
+m00nl1ght.geologicallandforms
+# dev.soeur.imageopt: 1.6 only, and 1.7 loads textures on its own threads
+m00nl1ght.unofficialupdates.hugslogpublisher
+ogre.ogrestack
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+mlie.railsandroadsoftherim
+7h0m4s.rimworldreadablenumbers
+dsweber.realisticaxialtilt
+mlie.showmeyourhands
+7f.alienworlds.arcticworld
+joof.celestiallighting
+andromeda.nicehands
+regrowth.botr.core
+ferny.worldbuilder
+ferny.betterarchitect
+vr.missilegirl
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

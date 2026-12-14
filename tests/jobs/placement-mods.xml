@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The addon next to the mods that have a say in where settlements go. Their rules have to hold: no pigs in tropical swamps or cold bogs, clans only in the north, no road to an insect hive. -->
+<TestJob>
+	<profile>placement-mods</profile>
+	<worlds>
+		<li>
+			<name>gray-30</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+			<saveAndLoad>true</saveAndLoad>
+		</li>
+		<li>
+			<name>ember-30</name>
+			<seed>ember</seed>
+			<coverage>0.3</coverage>
+		</li>
+		<li>
+			<name>gray-100</name>
+			<seed>gray</seed>
+			<coverage>1.0</coverage>
+		</li>
+	</worlds>
+</TestJob>
