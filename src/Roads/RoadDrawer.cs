@@ -39,7 +39,6 @@ public sealed class RoadDrawer
 	// A tile of the game's planet never has more neighbours than this.
 	private const int MOST_NEIGHBORS = 6;
 	
-	private const int UNREACHED = int.MaxValue;
 	private const int NO_STATE = -1;
 	
 	//// References and State
@@ -52,6 +51,9 @@ public sealed class RoadDrawer
 	// The road on the way to each neighbour, one above its tier so that 0 is none.
 	private readonly byte[] roadByEntry;
 	private readonly byte[] linksAt;
+	
+	// Which tiles can get to each other by road. Railways do not count.
+	private readonly TileGroups roadGroups;
 	private readonly List<PlannedRoad> roads = new();
 	
 	// The shortest each tier may be. A piece that comes out shorter goes down until it fits.
@@ -82,6 +84,10 @@ public sealed class RoadDrawer
 		linksAt[first]++;
 		linksAt[second]++;
 		roads.Add(new PlannedRoad(first, second, tier));
+		if (tier != RoadTier.Rail)
+		{
+			roadGroups.Join(first, second);
+		}
 	}
 	
 	/// <summary>Cuts out the loops of a path that comes back to a tile it has been on.</summary>
@@ -112,11 +118,24 @@ public sealed class RoadDrawer
 		return graph.FindEntry(tileId, neighbor) - graph.FirstEntry(tileId);
 	}
 	
+	/// <summary>
+	/// Whether the way between two tiles is all there is between two shores or cliffs. A tile next to
+	/// both of them would be a way round. A railway would take the place of any road there, and
+	/// cut off whoever lives beyond.
+	/// </summary>
+	private bool IsNarrow(int tileId, int entry)
+	{
+		int firstEntry = graph.FirstEntry(tileId);
+		int sides = graph.EndEntry(tileId) - firstEntry;
+		int side = entry - firstEntry;
+		return costs.Road[graph.NeighborAt(firstEntry + (side + 1) % sides)] <= 0 && costs.Road[graph.NeighborAt(firstEntry + (side + sides - 1) % sides)] <= 0;
+	}
+	
 	/// <summary>What a step of railway costs, less than 0 where there is no way.</summary>
 	private int RailStepCost(int tileId, int neighbor, int entry)
 	{
 		int road = roadByEntry[entry];
-		if (costs.Rail[neighbor] <= 0 || (road > 0 && !IsRail(road)))
+		if (costs.Rail[neighbor] <= 0 || (road > 0 && !IsRail(road)) || IsNarrow(tileId, entry))
 		{
 			return -1;
 		}
@@ -134,7 +153,7 @@ public sealed class RoadDrawer
 	
 	private void ReachByRail(int state, int cost, int parent)
 	{
-		if (railCosts![state] == UNREACHED)
+		if (railCosts![state] == TileFlood.UNREACHED)
 		{
 			railTouched.Add(state);
 		}
@@ -184,6 +203,7 @@ public sealed class RoadDrawer
 		this.shortestByTier = shortestByTier;
 		roadByEntry = new byte[graph.EntryCount];
 		linksAt = new byte[graph.TileCount];
+		roadGroups = new TileGroups(graph.TileCount);
 		isTown = new bool[graph.TileCount];
 		foreach (int tileId in towns)
 		{
@@ -193,7 +213,11 @@ public sealed class RoadDrawer
 	
 	public IReadOnlyList<PlannedRoad> Roads => roads;
 	
-	public bool HasRoad(int tileId) => linksAt[tileId] > 0;
+	/// <summary>Whether there is a way by road from one tile to another.</summary>
+	public bool AreJoined(int first, int second) => roadGroups.AreJoined(first, second);
+	
+	/// <summary>Whether the way from a tile to its neighbour is a road of one tier.</summary>
+	public bool IsOfTier(int tileId, int neighbor, RoadTier tier) => roadByEntry[graph.FindEntry(tileId, neighbor)] == (int)tier + 1;
 	
 	/// <summary>The tiles of the cheapest road from one tile to the first the test accepts, or null without any.</summary>
 	public List<int>? FindRoad(int start, TileFlood.StopTest isGoal)
@@ -244,7 +268,7 @@ public sealed class RoadDrawer
 	public void PrepareRails()
 	{
 		railCosts = new int[graph.TileCount * MOST_NEIGHBORS];
-		Array.Fill(railCosts, UNREACHED);
+		Array.Fill(railCosts, TileFlood.UNREACHED);
 		railParents = new int[graph.TileCount * MOST_NEIGHBORS];
 		isNearRoad = new bool[graph.TileCount];
 		foreach (PlannedRoad road in roads)
@@ -272,7 +296,7 @@ public sealed class RoadDrawer
 		// Clear what the search before touched
 		foreach (int state in railTouched)
 		{
-			railCosts[state] = UNREACHED;
+			railCosts[state] = TileFlood.UNREACHED;
 		}
 		railTouched.Clear();
 		railHeap.Clear();

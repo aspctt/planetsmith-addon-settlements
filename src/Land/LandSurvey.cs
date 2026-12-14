@@ -47,7 +47,7 @@ public sealed class LandSurvey
 			IsWetland = IsHabitable && biome.movementDifficulty >= WETLAND_DIFFICULTY;
 			IsDry = DRY_BIOMES.Contains(biome.defName);
 			IsBarren = biome.plantDensity < BARREN_PLANT_DENSITY || !biome.allowRoads;
-			Woods = Math.Clamp(biome.TreeDensity / FOREST_TREES, 0f, 1f);
+			Woods = Math.Clamp(TreeDensityOf(biome) / FOREST_TREES, 0f, 1f);
 		}
 	}
 	
@@ -114,18 +114,26 @@ public sealed class LandSurvey
 	
 	//// Private Functions
 	
-	/// <summary>1 between the middle two values, falling off to 0 at the outer two.</summary>
-	private static float Suits(float value, float tooLow, float low, float high, float tooHigh)
+	/// <summary>
+	/// How densely a biome is wooded. The game works that out when first asked, and fails for a
+	/// biome that two mods have added the same plant to, even one this planet has none of. It
+	/// answers the second time, from what it had got to, so it is asked twice to have every world
+	/// come out alike.
+	/// </summary>
+	private static float TreeDensityOf(BiomeDef biome)
 	{
-		if (value <= tooLow || value >= tooHigh)
+		for (int attempt = 0; attempt < 2; attempt++)
 		{
-			return 0f;
+			try
+			{
+				return biome.TreeDensity;
+			}
+			catch (Exception exception)
+			{
+				Log.WarningOnce($"[Planetsmith - Settlements Addon] The plants of the biome {biome.defName} are not in order, so it may count as having fewer trees than it has. {exception.Message}", biome.shortHash ^ 0x5e77);
+			}
 		}
-		if (value < low)
-		{
-			return (value - tooLow) / (low - tooLow);
-		}
-		return value <= high ? 1f : (tooHigh - value) / (tooHigh - high);
+		return 0f;
 	}
 	
 	private static int CompareByThreshold(RiverDef first, RiverDef second)
@@ -188,8 +196,8 @@ public sealed class LandSurvey
 		// Food
 		// Degrees over the year and millimetres of rain. The warm end is where heat and leached
 		// soil start to cost harvests, the dry end where fields need a river.
-		values[(int)LandKind.Farmland][tileId] = appeal * flatness * dryFooted * Suits(tile.temperature, 2f, 11f, 25f, 34f) * Suits(tile.rainfall, 300f, 700f, 2000f, 3800f);
-		values[(int)LandKind.Pasture][tileId] = appeal * flatness * (1f - 0.6f * biome.Woods) * Suits(tile.temperature, -14f, 0f, 24f, 33f) * Suits(tile.rainfall, 120f, 320f, 950f, 2200f);
+		values[(int)LandKind.Farmland][tileId] = appeal * flatness * dryFooted * TileMath.Suits(tile.temperature, 2f, 11f, 25f, 34f) * TileMath.Suits(tile.rainfall, 300f, 700f, 2000f, 3800f);
+		values[(int)LandKind.Pasture][tileId] = appeal * flatness * (1f - 0.6f * biome.Woods) * TileMath.Suits(tile.temperature, -14f, 0f, 24f, 33f) * TileMath.Suits(tile.rainfall, 120f, 320f, 950f, 2200f);
 		
 		// Shelter
 		float mountainous = Math.Min(1f, mountainSides / 3f);
@@ -200,7 +208,7 @@ public sealed class LandSurvey
 		float aridity = Math.Clamp((NOT_DRY_RAINFALL - tile.rainfall) / (NOT_DRY_RAINFALL - DRY_RAINFALL), 0f, 1f);
 		values[(int)LandKind.Swamp][tileId] = biome.IsWetland ? 1f : SWAMPY_GROUND_FACTOR * Wetness[tileId];
 		values[(int)LandKind.Desert][tileId] = biome.IsDry ? 0.4f + 0.6f * aridity : 0f;
-		values[(int)LandKind.Cold][tileId] = biome.IsBarren ? 0f : Suits(tile.temperature, -20f, -10f, 0f, 6f);
+		values[(int)LandKind.Cold][tileId] = biome.IsBarren ? 0f : TileMath.Suits(tile.temperature, -20f, -10f, 0f, 6f);
 		values[(int)LandKind.Forest][tileId] = biome.Woods * dryFooted;
 		values[(int)LandKind.Pollution][tileId] = tile.pollution;
 		values[(int)LandKind.Anywhere][tileId] = appeal * appeal;
@@ -223,7 +231,6 @@ public sealed class LandSurvey
 		}
 		
 		// Read the tiles
-		// On one thread, since a biome works out some of its answers when first asked.
 		Dictionary<BiomeDef, BiomeTraits> biomes = ReadBiomes();
 		Dictionary<RiverDef, byte> riverSizes = SizeRivers();
 		BiomeTraits[] traits = new BiomeTraits[tileCount];

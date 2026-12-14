@@ -14,7 +14,8 @@ namespace PlanetsmithSettlements;
 /// <summary>
 /// Where a kind of faction settles. Every faction gets the recipe that fits it most closely:
 /// one that names it, then one for its category, then one for its role, then one for its tech
-/// level alone. Mods and players can add recipes or patch these.
+/// level alone. Mods and players can add recipes or patch these. Of two that fit equally well the
+/// one loaded last is taken.
 ///
 /// Factions and categories are plain names rather than references, so a recipe for a mod that
 /// is not there does no harm. Other mods' XML names this class, so it has to stay where it is.

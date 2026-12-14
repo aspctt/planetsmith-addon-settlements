@@ -29,7 +29,9 @@ public sealed class RoadCosts
 	private const int WANDER_PURPOSE = 31;
 	private const int ROUGHNESS_PURPOSE = 32;
 	
-	private const float PLAIN_COST = 100f;
+	/// <summary>What a tile of open plain costs, to turn costs into distances.</summary>
+	public const float PLAIN_COST = 100f;
+	
 	private const float CHEAPEST_COST = 40f;
 	
 	// What each step of hilliness does to the cost, from flat to mountainous. Trains cannot climb,
@@ -50,8 +52,8 @@ public sealed class RoadCosts
 	private const float WANDER_STRENGTH = 0.2f;
 	private const float ROUGHNESS_STRENGTH = 0.08f;
 	
-	// Towns that never connect to roads are walked around.
-	private const int ROADLESS_TOWN_FACTOR = 10;
+	// How much more it costs to go through a place roads had better go round.
+	private const int AVOIDED_FACTOR = 10;
 	
 	//// References and State
 	
@@ -131,10 +133,10 @@ public sealed class RoadCosts
 		}
 	}
 	
-	/// <summary>Keeps roads off the tile of a town that wants none.</summary>
+	/// <summary>Has roads go round a tile, unless there is hardly any other way.</summary>
 	public void Avoid(int tileId)
 	{
-		Road[tileId] *= ROADLESS_TOWN_FACTOR;
-		Rail[tileId] *= ROADLESS_TOWN_FACTOR;
+		Road[tileId] *= AVOIDED_FACTOR;
+		Rail[tileId] *= AVOIDED_FACTOR;
 	}
 }

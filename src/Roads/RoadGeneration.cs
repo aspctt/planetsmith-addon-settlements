@@ -46,10 +46,6 @@ public static class RoadGeneration
 	// The land as surveyed for the settlements, kept for the roads of the same world.
 	private static WorldLand? keptLand;
 	
-	// The layer whose highways broke off last and where, for the ruins put there later on.
-	private static PlanetLayer? ruinedLayer;
-	private static readonly List<int> ruinedTiles = new();
-	
 	//// Private Functions
 	
 	private static float FactorOf(TechLevel techLevel)
@@ -98,7 +94,7 @@ public static class RoadGeneration
 		return new RoadTown(tileId, importance, faction, isImperial, fromOwn, fromOthers, canHaveRail);
 	}
 	
-	/// <summary>Lists the towns to join, and closes the tiles of those that want no road.</summary>
+	/// <summary>Lists the towns to join, and has roads go round those that want none.</summary>
 	private static List<RoadTown> ListTowns(PlanetLayer layer, LandSurvey land, RoadCosts costs, int seed)
 	{
 		List<RoadTown> towns = new();
@@ -158,6 +154,39 @@ public static class RoadGeneration
 		return lost;
 	}
 	
+	/// <summary>
+	/// Puts ruins where highways run out, so they once led somewhere. Only Odyssey has those, and
+	/// only a tile that would do for them gets them. The game places its own landmarks right after
+	/// the roads and leaves tiles alone that have one already.
+	/// </summary>
+	private static void MarkRuins(PlanetLayer layer, IReadOnlyList<int> tileIds)
+	{
+		// Sanity check
+		LandmarkDef? ruins = DefDatabase<LandmarkDef>.GetNamedSilentFail(RUINS_LANDMARK);
+		if (ruins == null || !ruins.EverValid())
+		{
+			return;
+		}
+		
+		// The roads are done by now, and a landmark another mod cannot take is no reason to have
+		// the game lay its own on top of them
+		try
+		{
+			foreach (int tileId in tileIds)
+			{
+				PlanetTile tile = new(tileId, layer);
+				if (ruins.IsValidTile(tile, layer))
+				{
+					Find.World.landmarks.AddLandmark(ruins, tile, layer, true);
+				}
+			}
+		}
+		catch (Exception exception)
+		{
+			Log.Error($"[Planetsmith - Settlements Addon] Could not put ruins at the end of the broken highways. {exception}");
+		}
+	}
+	
 	//// Public API
 	
 	/// <summary>Whether the addon lays the roads of a layer rather than the game.</summary>
@@ -174,17 +203,13 @@ public static class RoadGeneration
 	{
 		// Sanity check
 		// Worldbuilder draws a preview of the planet with no settlements on it, again for every
-		// slider moved and on a thread of its own, so this comes before anything else.
+		// slider moved, so this comes before anything that takes time.
+		WorldLand? land = keptLand;
+		keptLand = null;
 		if (Find.WorldObjects.Settlements.Count == 0)
 		{
 			return;
 		}
-		
-		// Forget the world before
-		WorldLand? land = keptLand;
-		keptLand = null;
-		ruinedLayer = null;
-		ruinedTiles.Clear();
 		
 		// Plan
 		Stopwatch timer = Stopwatch.StartNew();
@@ -201,37 +226,11 @@ public static class RoadGeneration
 		
 		// Build
 		int lost = Build(layer, planner.Roads, kinds);
-		ruinedLayer = layer;
-		ruinedTiles.AddRange(planner.Ruins);
+		MarkRuins(layer, planner.Ruins);
 		Log.Message($"[Planetsmith - Settlements Addon] Joined {towns.Count} settlements with {planner.Roads.Count} tiles of road in {timer.ElapsedMilliseconds} ms, with {planner.Ruins.Count} highways running out in the wild.");
 		if (lost > 0)
 		{
 			Log.Warning($"[Planetsmith - Settlements Addon] {lost} tiles of road gave way to roads another mod had laid.");
 		}
-	}
-	
-	/// <summary>
-	/// Puts ruins where highways run out, so they once led somewhere. Only Odyssey has those,
-	/// and only a tile that would do for them and has no other landmark gets them.
-	/// </summary>
-	public static void MarkRuins(PlanetLayer layer)
-	{
-		// Sanity check
-		LandmarkDef? ruins = DefDatabase<LandmarkDef>.GetNamedSilentFail(RUINS_LANDMARK);
-		if (layer != ruinedLayer || ruins == null || !ruins.EverValid())
-		{
-			return;
-		}
-		
-		foreach (int tileId in ruinedTiles)
-		{
-			PlanetTile tile = new(tileId, layer);
-			if (ruins.IsValidTile(tile, layer))
-			{
-				Find.World.landmarks.AddLandmark(ruins, tile, layer, true);
-			}
-		}
-		ruinedLayer = null;
-		ruinedTiles.Clear();
 	}
 }

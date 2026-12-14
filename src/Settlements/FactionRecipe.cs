@@ -9,6 +9,7 @@ using RimWorld;
 using Verse;
 using PlanetsmithSettlements.Land;
 using PlanetsmithSettlements.Roads;
+using PlanetsmithSettlements.Tiles;
 
 namespace PlanetsmithSettlements.Settlements;
 
@@ -30,7 +31,7 @@ public sealed class FactionRecipe
 	//// References and State
 	
 	/// <summary>The share of towns for each kind of land, which add up to 1.</summary>
-	public readonly float[] Shares = new float[LandSurvey.KIND_COUNT];
+	public readonly float[] Shares;
 	
 	public readonly FloatRange BearableTemperature;
 	public readonly FloatRange LikedTemperature;
@@ -64,6 +65,7 @@ public sealed class FactionRecipe
 		return shares;
 	}
 	
+	/// <summary>The recipe that fits a faction most closely. Of two that fit as well the one loaded last wins, as everywhere in the game's defs.</summary>
 	private static SettlementRecipeDef FindRecipe(FactionDef faction, FactionRole role)
 	{
 		SettlementRecipeDef? best = null;
@@ -71,7 +73,7 @@ public sealed class FactionRecipe
 		foreach (SettlementRecipeDef recipe in DefDatabase<SettlementRecipeDef>.AllDefsListForReading)
 		{
 			int fit = recipe.FitFor(faction, role);
-			if (fit > bestFit)
+			if (fit > 0 && fit >= bestFit)
 			{
 				best = recipe;
 				bestFit = fit;
@@ -182,14 +184,6 @@ public sealed class FactionRecipe
 	/// <summary>How well the yearly mean temperature suits the faction, from 0 to 1.</summary>
 	public float ComfortAt(float temperature)
 	{
-		if (temperature <= BearableTemperature.min || temperature >= BearableTemperature.max)
-		{
-			return 0f;
-		}
-		if (temperature < LikedTemperature.min)
-		{
-			return (temperature - BearableTemperature.min) / (LikedTemperature.min - BearableTemperature.min);
-		}
-		return temperature <= LikedTemperature.max ? 1f : (BearableTemperature.max - temperature) / (BearableTemperature.max - LikedTemperature.max);
+		return TileMath.Suits(temperature, BearableTemperature.min, LikedTemperature.min, LikedTemperature.max, BearableTemperature.max);
 	}
 }

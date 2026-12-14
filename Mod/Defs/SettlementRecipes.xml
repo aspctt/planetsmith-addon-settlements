@@ -2,6 +2,7 @@
 <!--
 	Where each kind of faction settles. A faction gets the recipe that fits it most closely: one
 	that names it, then one for its category, then one for its role, then one for its tech level.
+	Of two that fit equally well, the one loaded last is taken.
 
 	lands: how much of the faction settles on each kind of land. The numbers only count against
 	each other. The kinds are River, Shore, Farmland, Pasture, Stronghold (a foot of the mountains),

@@ -8,7 +8,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using RimWorld.Planet;
 using UnityEngine;
-using Planetsmith.Generation;
 using PlanetsmithSettlements.Land;
 using PlanetsmithSettlements.Tiles;
 
@@ -62,9 +61,10 @@ public sealed class SettlementPlanner
 	private const float AWAY_SPACING = 1.1f;
 	
 	// How close towns may stand, as parts of the mean spacing of all towns: to their own faction's
-	// and to others'. Both give way step by step when there is nothing left.
+	// and to others'. Where nothing is left, a third of that has to do.
 	private const float OWN_DISTANCE = 0.3f;
 	private const float OTHER_DISTANCE = 0.42f;
+	private const float CRAMPED_FACTOR = 1f / 3f;
 	private const int SHORTEST_DISTANCE = 2;
 	
 	// Tiles kept per faction and kind of land, a fixed number and some for every town expected.
@@ -265,21 +265,13 @@ public sealed class SettlementPlanner
 					}
 				}
 			}
-			for (int kind = 0; kind < LandSurvey.KIND_COUNT; kind++)
-			{
-				List<Draw> draws = drawn[range, kind];
-				if (draws.Count > keep)
-				{
-					draws.Sort();
-					draws.RemoveRange(keep, draws.Count - keep);
-				}
-			}
 		}
 		Parallel.For(0, ranges, DrawRange);
 		
-		// Bring the ranges together
+		// Bring the ranges together, each kind on a core of its own
+		// Sorting them is most of the work in planning the settlements of a whole planet.
 		int[][] candidates = new int[LandSurvey.KIND_COUNT][];
-		for (int kind = 0; kind < LandSurvey.KIND_COUNT; kind++)
+		void MergeKind(int kind)
 		{
 			List<Draw> all = new();
 			for (int range = 0; range < ranges; range++)
@@ -293,7 +285,14 @@ public sealed class SettlementPlanner
 				candidates[kind][index] = all[index].TileId;
 			}
 		}
+		Parallel.For(0, LandSurvey.KIND_COUNT, MergeKind);
 		return candidates;
+	}
+	
+	/// <summary>How far a faction's town on a tile has to be from the nearest one, less with a smaller factor.</summary>
+	private int DistanceKept(int tileId, FactionPlan plan, float factor)
+	{
+		return Math.Max(SHORTEST_DISTANCE, (int)(Spacing * (townOwner[tileId] == plan ? OWN_DISTANCE : OTHER_DISTANCE) * factor));
 	}
 	
 	//// Public API
@@ -308,8 +307,7 @@ public sealed class SettlementPlanner
 		Array.Fill(townDistance, byte.MaxValue);
 		townOwner = new FactionPlan?[graph.TileCount];
 		
-		// The spacing of a six-sided pattern with one town for each share of the land
-		Spacing = MathF.Sqrt(1.1547f * Math.Max(1, land.HabitableCount) / this.expectedTowns);
+		Spacing = TileMath.SpacingOf(land.HabitableCount, expectedTowns);
 		
 		// Pick the land every faction looks at for a home
 		int sampleSeed = TileRandom.SeedFor(seed, HOME_SAMPLE_PURPOSE);
@@ -344,7 +342,7 @@ public sealed class SettlementPlanner
 		int home = FindHome(recipe, mayTake, homeRadius, salt);
 		int keep = CANDIDATES + (int)(CANDIDATES_PER_TOWN * towns);
 		int[][] candidates = DrawCandidates(recipe, mayTake, home, homeRadius * recipe.HomeWidth * HOME_WIDTH, keep, salt);
-		FactionPlan plan = new(recipe, home, candidates, MathF.Sqrt(1.1547f * land.HabitableCount / towns));
+		FactionPlan plan = new(recipe, home, candidates, TileMath.SpacingOf(land.HabitableCount, towns));
 		plans.Add(plan);
 		return plan;
 	}
@@ -380,12 +378,11 @@ public sealed class SettlementPlanner
 		}
 	}
 	
-	/// <summary>Whether a tile is far enough from every town. Each step of patience given up allows towns closer together.</summary>
-	public bool HasRoom(int tileId, FactionPlan plan, int patienceLost)
-	{
-		float distance = Spacing * (townOwner[tileId] == plan ? OWN_DISTANCE : OTHER_DISTANCE) / (1 + patienceLost);
-		return townDistance[tileId] == byte.MaxValue || townDistance[tileId] >= Math.Max(SHORTEST_DISTANCE, (int)distance);
-	}
+	/// <summary>Whether a tile is as far from every town as the faction would like.</summary>
+	public bool HasRoom(int tileId, FactionPlan plan) => townDistance[tileId] >= DistanceKept(tileId, plan, 1f);
+	
+	/// <summary>Whether a tile is far enough from every town to put up with when nothing better is left.</summary>
+	public bool HasCrampedRoom(int tileId, FactionPlan plan) => townDistance[tileId] >= DistanceKept(tileId, plan, CRAMPED_FACTOR);
 	
 	/// <summary>Whether the faction's next town is one that goes out on its own.</summary>
 	public bool IsNextAway(FactionPlan plan)

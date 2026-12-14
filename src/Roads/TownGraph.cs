@@ -44,8 +44,8 @@ public sealed class TownLink
 	public int OtherEnd(int town) => town == First ? Second : First;
 }
 
-/// <summary>A path over several links, from one town to another.</summary>
-public sealed record TownLine(List<int> Towns, List<TownLink> Links, float Length);
+/// <summary>How long and how straight the lines of one tier have to be.</summary>
+public sealed record RoadTierRules(float ShortestLine, float LongestLine, float LargestDetour, Func<int, int, float> DistanceBetween);
 
 /// <summary>
 /// The towns and which of them a road could join directly. A few hundred towns and a thousand
@@ -95,17 +95,6 @@ public sealed class TownGraph
 			order = first.First.CompareTo(second.First);
 		}
 		return order != 0 ? order : first.Second.CompareTo(second.Second);
-	}
-	
-	private static int FindGroup(int[] groups, int town)
-	{
-		while (groups[town] != town)
-		{
-			// Point at the grandparent on the way, which keeps the chains short
-			groups[town] = groups[groups[town]];
-			town = groups[town];
-		}
-		return town;
 	}
 	
 	private void Connect()
@@ -260,26 +249,17 @@ public sealed class TownGraph
 		}
 		
 		// Join everything up from the cheapest link on, as far as it pays
-		int[] groups = new int[townCount];
-		int[] sizes = new int[townCount];
-		for (int town = 0; town < townCount; town++)
-		{
-			groups[town] = town;
-			sizes[town] = 1;
-		}
+		TileGroups groups = new(townCount);
 		foreach (TownLink link in links)
 		{
-			int first = FindGroup(groups, link.First);
-			int second = FindGroup(groups, link.Second);
-			if (first == second)
+			if (groups.AreJoined(link.First, link.Second))
 			{
 				continue;
 			}
-			if (link.Cost <= treeLimit(Math.Min(sizes[first], sizes[second])))
+			if (link.Cost <= treeLimit(Math.Min(groups.SizeOf(link.First), groups.SizeOf(link.Second))))
 			{
 				kept.Add(link);
-				groups[first] = second;
-				sizes[second] += sizes[first];
+				groups.Join(link.First, link.Second);
 			}
 			else
 			{
@@ -316,7 +296,7 @@ public sealed class TownGraph
 				{
 					// The cost of a trip stands for its length, counted in plain tiles
 					int town = tree.Order[index];
-					passing[town] = town == start ? 0f : importance[start] * importance[town] / MathF.Max(1f, tree.Costs[town] / 100f / spacing);
+					passing[town] = town == start ? 0f : importance[start] * importance[town] / MathF.Max(1f, tree.Costs[town] / RoadCosts.PLAIN_COST / spacing);
 				}
 				
 				// Walk back from the far ends, carrying along what comes from beyond
@@ -344,17 +324,18 @@ public sealed class TownGraph
 	}
 	
 	/// <summary>
-	/// Finds lines of one tier until they make up the length asked for or there are none left.
-	/// Each is the one that carries the most over the longest way, along links no line has taken
-	/// yet, and takes its links.
+	/// Finds lines of one tier until they make up the length asked for or there are none left, and
+	/// returns the towns along each. Every one is the line that carries the most over the longest
+	/// way, along links no line has taken yet. It takes its links, and all of its towns become
+	/// places where further lines may end, which is written down in the list of ends passed in.
 	/// </summary>
-	public List<TownLine> TakeLines(RoadTier tier, RoadTierRules rules, float totalLength, bool[] isEnd, EndTest mayJoin, Action<TownLine> onTaken)
+	public List<List<int>> TakeLines(RoadTier tier, RoadTierRules rules, float totalLength, bool[] isEnd, EndTest mayJoin)
 	{
 		// Know the ways from every town a line may end at
 		// Later lines make more ends, so a tree is grown when it is first asked for.
 		Tree?[] trees = new Tree?[townCount];
 		
-		List<TownLine> lines = new();
+		List<List<int>> lines = new();
 		float[] lengths = new float[townCount];
 		float[] carried = new float[townCount];
 		bool[] isFree = new bool[townCount];
@@ -411,27 +392,19 @@ public sealed class TownGraph
 			
 			// Take it
 			List<int> towns = new();
-			List<TownLink> lineLinks = new();
-			float length = 0f;
 			Tree bestTree = trees[bestStart]!;
 			for (int town = bestEnd; town >= 0; town = bestTree.Parents[town])
 			{
 				towns.Add(town);
+				isEnd[town] = true;
 				if (bestTree.ParentLinks[town] is { } link)
 				{
 					link.Tier = tier;
-					lineLinks.Add(link);
-					length += link.Length;
+					taken += link.Length;
 				}
 			}
-			TownLine line = new(towns, lineLinks, length);
-			lines.Add(line);
-			taken += length;
-			onTaken(line);
+			lines.Add(towns);
 		}
 		return lines;
 	}
 }
-
-/// <summary>How long and how straight the lines of one tier have to be.</summary>
-public sealed record RoadTierRules(float ShortestLine, float LongestLine, float LargestDetour, Func<int, int, float> DistanceBetween);

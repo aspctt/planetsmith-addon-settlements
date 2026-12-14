@@ -22,9 +22,9 @@ public sealed class SettlementChoice
 {
 	//// Constants
 	
-	// How many tiles are offered at once, as a part of the planet. The game finds one of them
-	// within a few hundred draws.
-	private const int TILES_PER_OFFER = 700;
+	// One tile is offered at once for every so many the planet has. The game finds one of them
+	// within about as many draws.
+	private const int PLANET_TILES_PER_OFFERED_TILE = 700;
 	private const int SMALLEST_OFFER = 40;
 	
 	// How much of the game's patience passes before the offer grows, before anywhere with some
@@ -52,8 +52,11 @@ public sealed class SettlementChoice
 	
 	//// Private Functions
 	
-	/// <summary>Adds the best tiles with room left for one kind of land, and returns whether there were any.</summary>
-	private bool Offer(LandKind kind, bool isKeepingAway)
+	private bool HasRoom(int tileId) => planner.HasRoom(tileId, plan);
+	private bool HasRoomFarFromKin(int tileId) => planner.HasRoom(tileId, plan) && planner.IsAway(tileId, plan);
+	
+	/// <summary>Adds the best tiles for one kind of land that pass a test, and returns whether there were any.</summary>
+	private bool Offer(LandKind kind, Predicate<int> isFitting)
 	{
 		int before = offered.Count;
 		foreach (int tileId in plan.Candidates[(int)kind])
@@ -62,7 +65,7 @@ public sealed class SettlementChoice
 			{
 				break;
 			}
-			if (planner.HasRoom(tileId, plan, 0) && (!isKeepingAway || planner.IsAway(tileId, plan)))
+			if (isFitting(tileId))
 			{
 				offered.TryAdd(tileId, kind);
 			}
@@ -79,7 +82,7 @@ public sealed class SettlementChoice
 		while (kindsOffered < kinds.Count)
 		{
 			LandKind kind = kinds[kindsOffered++];
-			if ((isAway && Offer(kind, true)) || Offer(kind, false))
+			if ((isAway && Offer(kind, HasRoomFarFromKin)) || Offer(kind, HasRoom))
 			{
 				return;
 			}
@@ -92,13 +95,12 @@ public sealed class SettlementChoice
 	{
 		this.planner = planner;
 		this.plan = plan;
-		offerSize = Math.Max(SMALLEST_OFFER, tileCount / TILES_PER_OFFER);
+		offerSize = Math.Max(SMALLEST_OFFER, tileCount / PLANET_TILES_PER_OFFERED_TILE);
 		isAway = planner.IsNextAway(plan);
 		questionsPerOffer = Math.Max(1, (int)(planner.ExpectedQuestions * PATIENCE_PER_OFFER));
 		questionsBeforeAnyRoom = (int)(planner.ExpectedQuestions * PATIENCE_BEFORE_ANY_ROOM);
 		questionsBeforeAnywhere = (int)(planner.ExpectedQuestions * PATIENCE_BEFORE_ANYWHERE);
 		
-		plan.OweOneMore();
 		kinds = plan.KindsByNeed();
 		OfferMore();
 	}
@@ -115,7 +117,7 @@ public sealed class SettlementChoice
 		{
 			return true;
 		}
-		return questions > questionsBeforeAnyRoom && planner.HasRoom(tileId, plan, 2);
+		return questions > questionsBeforeAnyRoom && planner.HasCrampedRoom(tileId, plan);
 	}
 	
 	/// <summary>Whether a tile was offered at all, rather than taken for want of anything better.</summary>

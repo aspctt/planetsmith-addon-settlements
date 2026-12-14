@@ -16,6 +16,11 @@ namespace PlanetsmithSettlements.Tiles;
 /// </summary>
 public static class TileRandom
 {
+	//// Constants
+	
+	// The last number a float holds before 1.
+	private const float LARGEST_UNIT = 0.99999994f;
+	
 	//// Private Functions
 	
 	private static uint Scramble(uint value)
@@ -82,7 +87,8 @@ public static class TileRandom
 	/// <summary>A number above 0 and below 1 for one tile, or one of anything else that is counted.</summary>
 	public static float Unit(int seed, int index)
 	{
-		return (Scramble((uint)index * 2654435761u ^ Scramble((uint)seed)) + 0.5f) / 4294967296f;
+		// The very highest few round up to 1, and a tile picked with that would be past the last one
+		return Math.Min(LARGEST_UNIT, (Scramble((uint)index * 2654435761u ^ Scramble((uint)seed)) + 0.5f) / 4294967296f);
 	}
 	
 	/// <summary>A seed of its own for one purpose, so two uses of the same tile never share a number.</summary>

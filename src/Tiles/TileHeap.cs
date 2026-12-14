@@ -11,8 +11,8 @@ namespace PlanetsmithSettlements.Tiles;
 /// Hands back what was put in by its cost, the cheapest first. Of two that cost the same the lower
 /// number comes first, so what a search finds never depends on the order it started in.
 ///
-/// Cost and number are packed into one whole number, which is what makes it quick. The game
-/// plans roads for the whole planet at once, and that takes tens of millions of these.
+/// Cost and number are packed into one whole number, which is what makes it quick. Planning the
+/// roads of a whole planet takes millions of these.
 /// </summary>
 public sealed class TileHeap
 {

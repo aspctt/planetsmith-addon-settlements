@@ -29,6 +29,9 @@ public sealed class SettlementPlacement
 	private const int COUNT_PURPOSE = 22;
 	private const int FACTION_PURPOSE = 23;
 	
+	// A winter the game gives less of a chance than this is one the faction stays away from.
+	private const float LOWEST_WINTER_CHANCE = 0.01f;
+	
 	//// References and State
 	
 	private readonly PlanetLayer layer;
@@ -51,33 +54,27 @@ public sealed class SettlementPlacement
 	
 	//// Private Functions
 	
-	private static bool HasTownsOnSurface(FactionDef faction)
-	{
-		return !faction.isPlayer && !faction.hidden && faction.settlementGenerationWeight > 0f && faction.layerWhitelist.NullOrEmpty();
-	}
-	
 	/// <summary>
-	/// How much weight the factions of this world have together, for what part of the towns each
-	/// will get. The game makes them one after another, so the list it works from is asked.
+	/// The kinds of faction about to be made that get a town, one entry for each faction. The game
+	/// makes them one after another, so the list it works from is asked.
 	/// </summary>
-	private static float SumWeights(List<FactionDef>? factions)
+	private static List<FactionDef> ListSettlers(List<FactionDef>? factions)
 	{
-		float total = 0f;
-		if (factions != null)
+		// Without a list the game takes every faction that has to be there
+		if (factions == null)
 		{
-			foreach (FactionDef faction in factions)
+			factions = new List<FactionDef>();
+			foreach (FactionDef faction in DefDatabase<FactionDef>.AllDefsListForReading)
 			{
-				total += HasTownsOnSurface(faction) ? faction.settlementGenerationWeight : 0f;
+				for (int number = 0; number < faction.requiredCountAtGameStart; number++)
+				{
+					factions.Add(faction);
+				}
 			}
-			return total;
 		}
 		
-		// Without a list the game takes every faction that has to be there
-		foreach (FactionDef faction in DefDatabase<FactionDef>.AllDefsListForReading)
-		{
-			total += HasTownsOnSurface(faction) ? faction.settlementGenerationWeight * faction.requiredCountAtGameStart : 0f;
-		}
-		return total;
+		bool IsSettler(FactionDef faction) => !faction.isPlayer && !faction.hidden && faction.layerWhitelist.NullOrEmpty();
+		return factions.FindAll(IsSettler);
 	}
 	
 	/// <summary>How many towns the game is about to make, by the same sum it uses itself (FactionGenerator).</summary>
@@ -87,14 +84,49 @@ public sealed class SettlementPlacement
 		return layer.TilesCount / 100000f * layer.Def.settlementsPer100kTiles.Average * info.overallPopulation.GetScaleFactor() * coverage;
 	}
 	
+	/// <summary>
+	/// The tiles a faction may settle as far as its def goes, or null when it says nothing. Some
+	/// factions only go where winters are warm enough. The game weighs its drawn tiles by that, which
+	/// decides nothing once the addon has left it a single one to take. Vanilla Expanded Framework
+	/// has rules of its own on top.
+	///
+	/// Worked out for all tiles at once, since the planner asks from several threads and the
+	/// game's seasons can belong to any mod.
+	/// </summary>
+	private bool[]? FindOpenLand(FactionDef faction)
+	{
+		// Sanity check
+		VanillaExpandedFramework rules = new(faction);
+		SimpleCurve? winters = faction.minSettlementTemperatureChanceCurve;
+		if (winters == null && !rules.HasLandRules)
+		{
+			return null;
+		}
+		
+		bool[] isOpen = new bool[layer.TilesCount];
+		for (int tileId = 0; tileId < isOpen.Length; tileId++)
+		{
+			Tile tile = layer[tileId];
+			if (Land.Survey.Appeal[tileId] <= 0f || !rules.Allows(tile))
+			{
+				continue;
+			}
+			
+			// The coldest of the year is the mean less the swing of the seasons
+			float coldest = tile.temperature - Math.Abs(GenTemperature.SeasonalShiftAmplitudeAt(tile.tile));
+			isOpen[tileId] = winters == null || winters.Evaluate(coldest) >= LOWEST_WINTER_CHANCE;
+		}
+		return isOpen;
+	}
+	
 	private FactionPlan PlanFor(Faction faction)
 	{
 		if (!plans.TryGetValue(faction, out FactionPlan? plan))
 		{
-			float share = faction.def.settlementGenerationWeight / Math.Max(totalWeight, faction.def.settlementGenerationWeight);
-			VanillaExpandedFramework rules = new(faction.def);
-			bool MayTake(int tileId) => rules.Allows(layer[tileId]);
-			plans[faction] = plan = planner.AddFaction(new FactionRecipe(faction), share, rules.HasLandRules ? MayTake : null);
+			float share = totalWeight > 0f ? Math.Min(1f, faction.def.settlementGenerationWeight / totalWeight) : 0f;
+			bool[]? isOpen = FindOpenLand(faction.def);
+			bool MayTake(int tileId) => isOpen[tileId];
+			plans[faction] = plan = planner.AddFaction(new FactionRecipe(faction), share, isOpen == null ? null : MayTake);
 		}
 		return plan;
 	}
@@ -120,8 +152,16 @@ public sealed class SettlementPlacement
 		timer.Start();
 		seed = world.info.Seed;
 		Land = new WorldLand(layer);
-		totalWeight = SumWeights(world.info.factions);
-		planner = new SettlementPlanner(Land.Graph, Land.Survey, seed, ExpectTowns(layer, world.info));
+		
+		// Work out how many towns to make room for
+		// Every faction gets one however few people there are, which on a small or empty planet is
+		// more than its size alone would ask for.
+		List<FactionDef> settlers = ListSettlers(world.info.factions);
+		foreach (FactionDef faction in settlers)
+		{
+			totalWeight += faction.settlementGenerationWeight;
+		}
+		planner = new SettlementPlanner(Land.Graph, Land.Survey, seed, Math.Max(settlers.Count, ExpectTowns(layer, world.info)));
 		timer.Stop();
 	}
 	

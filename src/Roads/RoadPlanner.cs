@@ -89,8 +89,8 @@ public sealed class RoadPlanner
 	// How far it may turn from where it was going, as the cosine of the angle.
 	private const float RUIN_DIRECTION = 0.25f;
 	
-	// What a tile of open plain costs, to turn costs into distances.
-	private const float PLAIN_COST = 100f;
+	// A railway through a town takes two of the ways out of it, and the roads need another.
+	private const int FEWEST_STATION_SIDES = 3;
 	
 	//// References and State
 	
@@ -198,9 +198,12 @@ public sealed class RoadPlanner
 			}
 			
 			// See whether the next town is better reached without this one
+			// Nothing is laid in between, so the way on from a town that stays is good for the
+			// next round.
 			if (stop < line.Count - 1 && largestDetour < float.MaxValue)
 			{
 				List<int>? onward = FindRoadBetween(line[stop], line[stop + 1]);
+				known = onward;
 				List<int>? direct = FindRoadBetween(from, line[stop + 1]);
 				if (onward != null && direct != null && drawer.PriceOf(leg) + drawer.PriceOf(onward) > largestDetour * drawer.PriceOf(direct))
 				{
@@ -243,7 +246,7 @@ public sealed class RoadPlanner
 		bool Judge(int tileId, int cost)
 		{
 			float distance = graph.DistanceInTiles(town, tileId) / Spacing;
-			if (distance >= NEAREST_RUIN && distance <= FARTHEST_RUIN && costToTown[tileId] >= RUIN_DISTANCE * Spacing * PLAIN_COST)
+			if (distance >= NEAREST_RUIN && distance <= FARTHEST_RUIN && costToTown[tileId] >= RUIN_DISTANCE * Spacing * RoadCosts.PLAIN_COST)
 			{
 				Vector3 direction = (graph.CenterOf(tileId) - graph.CenterOf(town)).normalized;
 				float value = RuinValueOf(tileId) * (0.3f + TileRandom.Unit(ruinSeed, tileId));
@@ -253,7 +256,7 @@ public sealed class RoadPlanner
 					bestValue = value;
 				}
 			}
-			return cost > 2f * FARTHEST_RUIN * Spacing * PLAIN_COST;
+			return cost > 2f * FARTHEST_RUIN * Spacing * RoadCosts.PLAIN_COST;
 		}
 		drawer.FindNewRoad(town, Judge);
 		if (best < 0)
@@ -269,16 +272,19 @@ public sealed class RoadPlanner
 		{
 			drawer.Extend(way, RoadTier.Highway);
 			ruins.Add(best);
+			
+			// Nobody builds on from there, or the highway would lead somewhere after all
+			costs.Avoid(best);
 		}
 	}
 	
 	/// <summary>Draws the highways and breaks some. Only one end ever is broken, and never one at a town of the Empire.</summary>
-	private void DrawHighways(List<TownLine> highways)
+	private void DrawHighways(List<List<int>> highways)
 	{
 		for (int number = 0; number < highways.Count; number++)
 		{
 			// Turn the line so it starts at the Empire, or at the greater town
-			List<int> line = highways[number].Towns;
+			List<int> line = highways[number];
 			bool isFirstImperial = towns[line[0]].IsImperial;
 			bool isLastImperial = towns[line[^1]].IsImperial;
 			if (isFirstImperial != isLastImperial ? isLastImperial : ranks[line[^1]] < ranks[line[0]])
@@ -292,12 +298,28 @@ public sealed class RoadPlanner
 				continue;
 			}
 			drawer.Lay(path, RoadTier.Highway);
-			bool isKeptWhole = isFirstImperial && isLastImperial;
+			
+			// Two highways that join just before a town leave the last of them no longer one
+			bool isKeptWhole = (isFirstImperial && isLastImperial) || !drawer.IsOfTier(path[^2], path[^1], RoadTier.Highway);
 			if (!isKeptWhole && TileRandom.Unit(TileRandom.SeedFor(seed, BROKEN_PURPOSE), number) < BROKEN_SHARE)
 			{
 				BreakHighway(path, number);
 			}
 		}
+	}
+	
+	/// <summary>How many of a tile's neighbours a road could go to.</summary>
+	private int CountOpenSides(int tileId)
+	{
+		int open = 0;
+		foreach (int neighbor in graph.NeighborsOf(tileId))
+		{
+			if (costs.Road[neighbor] > 0)
+			{
+				open++;
+			}
+		}
+		return open;
 	}
 	
 	/// <summary>The greatest towns that could run a railway, the greatest first.</summary>
@@ -311,7 +333,7 @@ public sealed class RoadPlanner
 		List<int> stations = new();
 		foreach (int town in byRank)
 		{
-			if (stations.Count < towns.Count * GREAT_TOWNS && towns[town].CanHaveRail)
+			if (stations.Count < towns.Count * GREAT_TOWNS && towns[town].CanHaveRail && CountOpenSides(townTiles[town]) >= FEWEST_STATION_SIDES)
 			{
 				stations.Add(town);
 			}
@@ -345,42 +367,42 @@ public sealed class RoadPlanner
 		network.Prune(RAIL_DETOUR_EXPONENT, TreeLimit, median * RAIL_EXTRA_LIMIT);
 		network.SendTraffic(stationImportance, Spacing, RAIL_BUSY_DISCOUNT);
 		bool MayJoin(int first, int second) => true;
-		void OnTaken(TownLine line)
-		{
-		}
-		List<TownLine> lines = network.TakeLines(RoadTier.Rail, RulesFor(RoadTier.Rail, tiles), network.TotalLength() * RAIL_NETWORK_SHARE, isEnd, MayJoin, OnTaken);
+		List<List<int>> lines = network.TakeLines(RoadTier.Rail, RulesFor(RoadTier.Rail, tiles), network.TotalLength() * RAIL_NETWORK_SHARE, isEnd, MayJoin);
 		
 		// Draw them, each whole or not at all
+		// Every leg is laid by itself. Laid as one, a station up a side valley was cut off as a
+		// detour, and left a bend no train could take where the line turned off to it.
 		drawer.PrepareRails();
-		foreach (TownLine line in lines)
+		foreach (List<int> line in lines)
 		{
-			List<int> path = new();
-			for (int stop = 1; stop < line.Towns.Count; stop++)
+			List<List<int>> legs = new();
+			for (int stop = 1; stop < line.Count && drawer.FindRail(tiles[line[stop - 1]], tiles[line[stop]]) is { } leg; stop++)
 			{
-				List<int>? leg = drawer.FindRail(tiles[line.Towns[stop - 1]], tiles[line.Towns[stop]]);
-				if (leg == null)
-				{
-					path.Clear();
-					break;
-				}
-				Append(path, leg);
+				legs.Add(leg);
 			}
-			if (path.Count > 1)
+			if (legs.Count < line.Count - 1)
 			{
-				drawer.Lay(path, RoadTier.Rail);
+				continue;
+			}
+			foreach (List<int> leg in legs)
+			{
+				drawer.Lay(leg, RoadTier.Rail);
 			}
 		}
 	}
 	
-	/// <summary>Joins up the towns a line went past without stopping.</summary>
-	private void DrawSpurs(TownGraph network)
+	/// <summary>
+	/// Joins up the neighbours that still have no way to each other, such as a town a highway went
+	/// past without stopping. Most need no more than a few tiles to the road next to them.
+	/// </summary>
+	private void JoinLoose(TownGraph network)
 	{
-		bool IsRoad(int tileId, int cost) => cost > 0 && drawer.HasRoad(tileId);
-		for (int town = 0; town < towns.Count; town++)
+		foreach (TownLink link in network.Links)
 		{
-			if (network.IsConnected(town) && !drawer.HasRoad(townTiles[town]) && drawer.FindRoad(townTiles[town], IsRoad) is { } path)
+			if (!drawer.AreJoined(townTiles[link.First], townTiles[link.Second]) && FindRoadBetween(link.First, link.Second) is { } path)
 			{
-				drawer.Lay(path, (RoadTier)Math.Min((int)RoadTier.Stone, (int)towns[town].RoadFromOthers));
+				RoadTier greatest = RoadTown.GreatestBetween(towns[link.First], towns[link.Second]);
+				drawer.Lay(path, greatest < RoadTier.Stone ? greatest : RoadTier.Stone);
 			}
 		}
 	}
@@ -389,7 +411,7 @@ public sealed class RoadPlanner
 	/// Picks the lines of every tier, the greatest first. Every town a line touches becomes a
 	/// place for lesser ones to split off.
 	/// </summary>
-	private List<TownLine>[] PickLines(TownGraph network)
+	private List<List<int>>[] PickLines(TownGraph network)
 	{
 		bool hasEmpire = false;
 		foreach (RoadTown town in towns)
@@ -398,7 +420,7 @@ public sealed class RoadPlanner
 		}
 		float totalLength = network.TotalLength();
 		bool[] isOnGreaterRoad = new bool[towns.Count];
-		List<TownLine>[] linesByTier = new List<TownLine>[(int)RoadTier.Rail];
+		List<List<int>>[] linesByTier = new List<List<int>>[(int)RoadTier.Rail];
 		for (RoadTier tier = RoadTier.Highway; tier > RoadTier.Path; tier--)
 		{
 			bool[] isEnd = new bool[towns.Count];
@@ -423,16 +445,14 @@ public sealed class RoadPlanner
 				return planned <= RoadTown.GreatestBetween(towns[first], towns[second]);
 			}
 			
-			void OnTaken(TownLine line)
+			linesByTier[(int)tier] = network.TakeLines(tier, RulesFor(tier, townTiles), totalLength * NETWORK_SHARES[(int)tier], isEnd, MayJoin);
+			foreach (List<int> line in linesByTier[(int)tier])
 			{
-				foreach (int town in line.Towns)
+				foreach (int town in line)
 				{
 					isOnGreaterRoad[town] = true;
-					isEnd[town] = true;
 				}
 			}
-			
-			linesByTier[(int)tier] = network.TakeLines(tier, RulesFor(tier, townTiles), totalLength * NETWORK_SHARES[(int)tier], isEnd, MayJoin, OnTaken);
 		}
 		return linesByTier;
 	}
@@ -463,8 +483,7 @@ public sealed class RoadPlanner
 		}
 		costToTown = new int[graph.TileCount];
 		
-		// The spacing of a six-sided pattern with one town for each share of the open land
-		Spacing = MathF.Sqrt(1.1547f * Math.Max(1, costs.OpenCount) / Math.Max(1, towns.Count));
+		Spacing = TileMath.SpacingOf(costs.OpenCount, towns.Count);
 		MeasureLines(tileWidth);
 		RankTowns();
 		flood = new TileFlood(graph);
@@ -492,7 +511,7 @@ public sealed class RoadPlanner
 		float TreeLimit(int townsServed) => median * ROAD_TREE_LIMIT * (1f + ROAD_TREE_GROWTH * MathF.Log2(townsServed));
 		network.Prune(ROAD_DETOUR_EXPONENT, TreeLimit, median * ROAD_TREE_LIMIT);
 		network.SendTraffic(importance, Spacing, ROAD_BUSY_DISCOUNT);
-		List<TownLine>[] linesByTier = PickLines(network);
+		List<List<int>>[] linesByTier = PickLines(network);
 		
 		// Draw them from the greatest down, so what is lesser gives way
 		// The railways come right after the highways, as they bend less than any road.
@@ -503,9 +522,9 @@ public sealed class RoadPlanner
 		}
 		for (RoadTier tier = RoadTier.Asphalt; tier > RoadTier.Path; tier--)
 		{
-			foreach (TownLine line in linesByTier[(int)tier])
+			foreach (List<int> line in linesByTier[(int)tier])
 			{
-				if (FindLine(line.Towns, tier == RoadTier.Asphalt ? ASPHALT_DETOUR : float.MaxValue) is { } path)
+				if (FindLine(line, tier == RoadTier.Asphalt ? ASPHALT_DETOUR : float.MaxValue) is { } path)
 				{
 					drawer.Lay(path, tier);
 				}
@@ -520,6 +539,6 @@ public sealed class RoadPlanner
 				drawer.Lay(path, RoadTier.Path);
 			}
 		}
-		DrawSpurs(network);
+		JoinLoose(network);
 	}
 }
