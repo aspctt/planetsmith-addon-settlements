@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Planetsmith - Settlements Addon</name>
+	<author>aspctt</author>
+	<modVersion>0.1.0</modVersion>
+	<packageId>aspctt.planetsmithaddonsettlements</packageId>
+	<url>https://github.com/aspctt/planetsmith-addon-settlements</url>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>An addon for Planetsmith that takes over where factions settle and how roads are laid while a world is generated. Settlements go to land that suits the faction, and roads form one network, from long highways down to dirt paths.
+
+Supports Roads of the Rim (Continued) and Rails and Roads of the Rim (Continued).</description>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+			<downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+		</li>
+		<li>
+			<packageId>aspctt.planetsmith</packageId>
+			<displayName>Planetsmith</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/3773634615</steamWorkshopUrl>
+			<downloadUrl>https://github.com/aspctt/planetsmith/releases/latest</downloadUrl>
+		</li>
+	</modDependencies>
+	<!-- The addon's assembly references Planetsmith's, and the game drops an assembly whose references are not loaded yet. -->
+	<forceLoadAfter>
+		<li>aspctt.planetsmith</li>
+	</forceLoadAfter>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>Mlie.RoadsOfTheRim</li>
+		<li>Mlie.RailsAndRoadsOfTheRim</li>
+	</loadAfter>
+</ModMetaData>
