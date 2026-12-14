@@ -34,6 +34,11 @@
 		</Reference>
 	</ItemGroup>
 
+	<!-- The part of the in-game probe that measures roads, which needs no game. -->
+	<ItemGroup>
+		<Compile Include="..\Probe\RoadNetwork.cs" Link="Probe\RoadNetwork.cs" />
+	</ItemGroup>
+
 	<!--
 		The addon always builds as Release here. Its project writes straight into
 		Mod\1.7\Assemblies, so a Debug build from running the tests would replace the
