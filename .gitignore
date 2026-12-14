@@ -1,0 +1,69 @@
+###############################################################################
+# Planetsmith - Settlements Addon - .gitignore for a C# / .NET RimWorld (Harmony) mod
+###############################################################################
+
+## Release archives
+# Built by zipping the Mod folder for a release. Regenerated on demand, so there
+# is no reason to carry them in history where they would bloat every clone.
+*.zip
+*.7z
+*.rar
+Release/
+Releases/
+build/
+
+## .NET build intermediates and output
+[Bb]in/
+[Oo]bj/
+*.binlog
+msbuild*.log
+
+# The compiled mod assembly ships with the mod, so it is intentionally TRACKED:
+# Mod/1.7/Assemblies/ is where the .csproj OutputPath points. Reference DLLs, Planetsmith's
+# included, are not copied in (Private=false), so nothing else lands there.
+
+## Debug symbols (Release builds have none and Debug builds embed them in the DLL)
+*.pdb
+*.mdb
+
+## IDE / editor cruft
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userprefs
+*.DotSettings.user
+_ReSharper*/
+
+## NuGet
+*.nupkg
+*.snupkg
+
+## OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+
+###############################################################################
+# Local-only reference material. NOT for publication.
+#
+# Holds research notes, saved worlds, logs, art sources, and third-party and decompiled
+# code / binaries that must not be redistributed with this GPL mod. Kept locally
+# for reference and never committed.
+###############################################################################
+external-files/
+
+## Test harness
+# The test mod's assembly is rebuilt by every test run, and the output folder holds the
+# test save data, logs and results of each run. Baselines in tests/baselines are kept.
+tests/**/1.7/Assemblies/
+tests/output/
+
+## Design tooling
+# The plan, product and design notes and review captures used while working on the mod.
+PLAN.md
+PRODUCT.md
+DESIGN.md
+.impeccable/
+.claude/
