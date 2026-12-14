@@ -16,3 +16,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Highways lead to the Empire where there is one. Some break off and run out at a ruined city, marked by ruins with Odyssey.
 - Railways of their own network with Rails and Roads of the Rim (Continued) or Trains of the Rim, none of them short.
 - Raiders get a dirt road at most, and insect hives none.
+- A settings window behind the Planetsmith button on the world creation page: settlements, roads and railways on or off, road density, broken highways, how closely factions gather and how much harsh land gets settled. They go into Planetsmith's presets, are saved with the world and have their defaults in the mod options.
+- A map mode that shows what each tile offers a settlement.
+- Worldbuilder's road sliders work on these roads as well, and its presets with settlements of their own get their roads.

@@ -28,6 +28,9 @@ public sealed class FactionRecipe
 	// People who stand cold well no longer look for warmth, and the other way round.
 	private const float GENE_PULL = 0.4f;
 	
+	// The land hardly anybody can live on, which the player can have settled more or less.
+	private static readonly LandKind[] HARSH_KINDS = { LandKind.Swamp, LandKind.Desert, LandKind.Cold, LandKind.Pollution };
+	
 	//// References and State
 	
 	/// <summary>The share of towns for each kind of land, which add up to 1.</summary>
@@ -41,6 +44,7 @@ public sealed class FactionRecipe
 	
 	//// Private Functions
 	
+	/// <summary>Makes shares add up to 1. Those who are left with none settle anywhere.</summary>
 	private static void Normalize(float[] shares)
 	{
 		float total = 0f;
@@ -48,7 +52,12 @@ public sealed class FactionRecipe
 		{
 			total += share;
 		}
-		for (int kind = 0; kind < shares.Length && total > 0f; kind++)
+		if (total <= 0f)
+		{
+			shares[(int)LandKind.Anywhere] = 1f;
+			return;
+		}
+		for (int kind = 0; kind < shares.Length; kind++)
 		{
 			shares[kind] /= total;
 		}
@@ -147,7 +156,8 @@ public sealed class FactionRecipe
 	
 	//// Public API
 	
-	public FactionRecipe(Faction faction)
+	/// <summary>Works out the recipe of a faction, with harsh land in it as often as asked for, 1 for as often as the recipe says.</summary>
+	public FactionRecipe(Faction faction, float harshLand)
 	{
 		// Find the recipe for this kind of faction
 		Role = FactionRoles.RoleOf(faction.def);
@@ -174,6 +184,14 @@ public sealed class FactionRecipe
 				Shares[kind] += (drawnTo[kind] - Shares[kind]) * part * signature.share;
 			}
 		}
+		
+		// Work in how much of the harsh land is to be settled
+		// Squared, since the other shares give way and take back part of any change.
+		foreach (LandKind kind in HARSH_KINDS)
+		{
+			Shares[(int)kind] *= harshLand * harshLand;
+		}
+		Normalize(Shares);
 		
 		// Work in what their genes make of the weather
 		FloatRange genes = GeneOffsets(faction.def);

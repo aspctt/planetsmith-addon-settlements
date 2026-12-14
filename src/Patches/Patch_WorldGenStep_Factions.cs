@@ -25,7 +25,7 @@ public static class Patch_WorldGenStep_Factions
 	public static void OnFactionsStarting(PlanetLayer layer)
 	{
 		// Sanity check
-		if (!layer.IsRootSurface)
+		if (!SettlementPlacement.IsWantedOn(layer))
 		{
 			return;
 		}

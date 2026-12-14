@@ -9,9 +9,11 @@ using System.Diagnostics;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using Planetsmith.Compatibility;
 using Planetsmith.Generation;
 using PlanetsmithSettlements.Compatibility;
 using PlanetsmithSettlements.Land;
+using PlanetsmithSettlements.Settings;
 using PlanetsmithSettlements.Settlements;
 using PlanetsmithSettlements.Tiles;
 
@@ -73,11 +75,9 @@ public static class RoadGeneration
 	
 	private static RoadTier Lesser(RoadTier first, RoadTier second) => first < second ? first : second;
 	
-	private static RoadTown DescribeTown(Settlement settlement, FactionRecipe recipe, LandSurvey land, int faction, bool isCapital, int seed)
+	private static RoadTown DescribeTown(int tileId, FactionDef def, FactionRecipe recipe, LandSurvey land, int faction, bool isCapital, int seed)
 	{
 		// Judge how important it is
-		int tileId = settlement.Tile.tileId;
-		FactionDef def = settlement.Faction.def;
 		float importance = PLAIN_IMPORTANCE
 			+ RIVER_IMPORTANCE * land.ValueOf(LandKind.River, tileId)
 			+ SHORE_IMPORTANCE * land.ValueOf(LandKind.Shore, tileId)
@@ -94,36 +94,56 @@ public static class RoadGeneration
 		return new RoadTown(tileId, importance, faction, isImperial, fromOwn, fromOthers, canHaveRail);
 	}
 	
+	/// <summary>
+	/// Lists where the settlements are and whose. Those on the world, unless a preset of
+	/// Worldbuilder's is going to put others in their place, as the roads would then lead nowhere.
+	/// </summary>
+	private static List<(PlanetTile Tile, Faction Faction)> ListSettlements()
+	{
+		if (Worldbuilder.PresetTowns() is { } presetTowns)
+		{
+			return presetTowns;
+		}
+		List<(PlanetTile, Faction)> settlements = new();
+		foreach (Settlement settlement in Find.WorldObjects.Settlements)
+		{
+			if (settlement.Faction is { } faction)
+			{
+				settlements.Add((settlement.Tile, faction));
+			}
+		}
+		return settlements;
+	}
+	
 	/// <summary>Lists the towns to join, and has roads go round those that want none.</summary>
-	private static List<RoadTown> ListTowns(PlanetLayer layer, LandSurvey land, RoadCosts costs, int seed)
+	private static List<RoadTown> ListTowns(PlanetLayer layer, LandSurvey land, RoadCosts costs, float harshLand, int seed)
 	{
 		List<RoadTown> towns = new();
 		Dictionary<Faction, int> factions = new();
 		Dictionary<Faction, FactionRecipe> recipes = new();
-		foreach (Settlement settlement in Find.WorldObjects.Settlements)
+		foreach ((PlanetTile tile, Faction faction) in ListSettlements())
 		{
-			Faction? faction = settlement.Faction;
-			if (settlement.Tile.Layer != layer || faction == null)
+			if (tile.Layer != layer)
 			{
 				continue;
 			}
 			if (new VanillaExpandedFramework(faction.def).IsRoadless)
 			{
-				costs.Avoid(settlement.Tile.tileId);
+				costs.Avoid(tile.tileId);
 				continue;
 			}
 			
 			// Nothing can reach a town on ground closed to roads, such as an ice sheet
-			if (costs.Road[settlement.Tile.tileId] <= 0)
+			if (costs.Road[tile.tileId] <= 0)
 			{
 				continue;
 			}
 			bool isCapital = factions.TryAdd(faction, factions.Count);
 			if (!recipes.TryGetValue(faction, out FactionRecipe? recipe))
 			{
-				recipes[faction] = recipe = new FactionRecipe(faction);
+				recipes[faction] = recipe = new FactionRecipe(faction, harshLand);
 			}
-			towns.Add(DescribeTown(settlement, recipe, land, factions[faction], isCapital, seed));
+			towns.Add(DescribeTown(tile.tileId, faction.def, recipe, land, factions[faction], isCapital, seed));
 		}
 		return towns;
 	}
@@ -189,8 +209,14 @@ public static class RoadGeneration
 	
 	//// Public API
 	
-	/// <summary>Whether the addon lays the roads of a layer rather than the game.</summary>
-	public static bool IsWantedOn(PlanetLayer layer) => layer.IsRootSurface;
+	/// <summary>
+	/// Whether the addon lays the roads of a layer rather than the game. It stands aside for a
+	/// preset of Worldbuilder's that brings its own land, which comes with roads of its own.
+	/// </summary>
+	public static bool IsWantedOn(PlanetLayer layer)
+	{
+		return layer.IsRootSurface && SettlementsMod.Addon.Active.isLayingRoads && !ModCompatibility.IsWorldbuilderTerrainPresetActive();
+	}
 	
 	/// <summary>Keeps a survey of the land for the roads that follow the settlements.</summary>
 	public static void KeepLand(WorldLand land)
@@ -218,10 +244,12 @@ public static class RoadGeneration
 			land = new WorldLand(layer);
 		}
 		int seed = world.info.Seed;
+		GenerationSettings settings = SettlementsMod.Addon.Active;
 		RoadKinds kinds = new(WorldTechLevel.Current);
+		RoadOptions options = new(settings.roadDensity * Worldbuilder.SettlementRoadDensity, Worldbuilder.AncientRoadDensity, settings.brokenHighways, settings.isLayingRailways && kinds.HasRail);
 		RoadCosts costs = new(layer, land.Graph, land.Survey, seed);
-		List<RoadTown> towns = ListTowns(layer, land.Survey, costs, seed);
-		RoadPlanner planner = new(land.Graph, costs, land.Survey, towns, TileScale.Of(layer).Width, seed, kinds.HasRail);
+		List<RoadTown> towns = ListTowns(layer, land.Survey, costs, settings.harshLand, seed);
+		RoadPlanner planner = new(land.Graph, costs, land.Survey, towns, TileScale.Of(layer).Width, seed, options);
 		planner.Plan();
 		
 		// Build

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<!-- Windows -->
+	<PlanetsmithSettlements_OpenSettings>Settlements and roads...</PlanetsmithSettlements_OpenSettings>
+	<PlanetsmithSettlements_OpenSettingsAdjusted>Settlements and roads (adjusted)...</PlanetsmithSettlements_OpenSettingsAdjusted>
+	<PlanetsmithSettlements_SettingsTitle>Planetsmith: settlements and roads</PlanetsmithSettlements_SettingsTitle>
+	<PlanetsmithSettlements_SettingsIntro>These apply to the world you are about to generate.</PlanetsmithSettlements_SettingsIntro>
+	<PlanetsmithSettlements_ResetToModDefaults>Reset to mod defaults</PlanetsmithSettlements_ResetToModDefaults>
+	<PlanetsmithSettlements_DefaultsNote>These are the defaults new planets start from. To change them for one planet, use the Planetsmith button on the world creation page.</PlanetsmithSettlements_DefaultsNote>
+	<PlanetsmithSettlements_ResetDefaults>Reset to defaults</PlanetsmithSettlements_ResetDefaults>
+
+	<!-- Settlements -->
+	<PlanetsmithSettlements_PlaceSettlements>Choose the land for settlements</PlanetsmithSettlements_PlaceSettlements>
+	<PlanetsmithSettlements_PlaceSettlementsTip>When on, every faction settles on land that suits its people. When off, the game places settlements as it does without the addon.</PlanetsmithSettlements_PlaceSettlementsTip>
+	<PlanetsmithSettlements_Gathering>Factions gather</PlanetsmithSettlements_Gathering>
+	<PlanetsmithSettlements_GatheringTip>How closely the settlements of a faction keep to its home region. At 0% they are spread over the whole planet. Above 50%, more and more places on the planet have a faction too far away for trade, quests and raids.</PlanetsmithSettlements_GatheringTip>
+	<PlanetsmithSettlements_HarshLand>Harsh land settled</PlanetsmithSettlements_HarshLand>
+	<PlanetsmithSettlements_HarshLandTip>How many settlements stand in deserts, swamps, frozen and polluted land, next to the usual. At 0% even people made for such land go elsewhere while there is anything else.</PlanetsmithSettlements_HarshLandTip>
+
+	<!-- Roads -->
+	<PlanetsmithSettlements_LayRoads>Lay the roads</PlanetsmithSettlements_LayRoads>
+	<PlanetsmithSettlements_LayRoadsTip>When on, all roads form one network between the settlements. When off, the game lays its roads as it does without the addon.</PlanetsmithSettlements_LayRoadsTip>
+	<PlanetsmithSettlements_RoadDensity>Roads</PlanetsmithSettlements_RoadDensity>
+	<PlanetsmithSettlements_RoadDensityTip>How many roads there are, next to the usual. Fewer leaves remote settlements without one. More adds direct ways between neighbours, and roads follow each other less.</PlanetsmithSettlements_RoadDensityTip>
+	<PlanetsmithSettlements_BrokenHighways>Broken highways</PlanetsmithSettlements_BrokenHighways>
+	<PlanetsmithSettlements_BrokenHighwaysTip>How many highways run out in the wild where a city once stood. One between two places of the Empire never does.</PlanetsmithSettlements_BrokenHighwaysTip>
+	<PlanetsmithSettlements_LayRailways>Railways</PlanetsmithSettlements_LayRailways>
+	<PlanetsmithSettlements_WorldbuilderNote>Worldbuilder's road sliders count as well. Its settlement roads multiply the roads here, and its ancient roads the highways and asphalt.</PlanetsmithSettlements_WorldbuilderNote>
+
+	<!-- Map mode -->
+	<PlanetsmithSettlements_MapModeLand>Land to settle</PlanetsmithSettlements_MapModeLand>
+	<PlanetsmithSettlements_LandRiver>River</PlanetsmithSettlements_LandRiver>
+	<PlanetsmithSettlements_LandShore>Shore</PlanetsmithSettlements_LandShore>
+	<PlanetsmithSettlements_LandFarmland>Farmland</PlanetsmithSettlements_LandFarmland>
+	<PlanetsmithSettlements_LandPasture>Pasture</PlanetsmithSettlements_LandPasture>
+	<PlanetsmithSettlements_LandStronghold>Foot of the mountains</PlanetsmithSettlements_LandStronghold>
+	<PlanetsmithSettlements_LandSwamp>Swamp</PlanetsmithSettlements_LandSwamp>
+	<PlanetsmithSettlements_LandDesert>Desert and dry land</PlanetsmithSettlements_LandDesert>
+	<PlanetsmithSettlements_LandCold>Cold land</PlanetsmithSettlements_LandCold>
+	<PlanetsmithSettlements_LandForest>Forest</PlanetsmithSettlements_LandForest>
+	<PlanetsmithSettlements_LandMountains>Mountains</PlanetsmithSettlements_LandMountains>
+	<PlanetsmithSettlements_LandPollution>Polluted land</PlanetsmithSettlements_LandPollution>
+	<PlanetsmithSettlements_LandPoor>Poor land</PlanetsmithSettlements_LandPoor>
+	<PlanetsmithSettlements_LandNone>Nobody can live here</PlanetsmithSettlements_LandNone>
+
+</LanguageData>

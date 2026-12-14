@@ -46,18 +46,22 @@ public sealed class SettlementPlanner
 	private const int HOME_LUCK_PURPOSE = 12;
 	private const int CANDIDATE_PURPOSE = 13;
 	
-	// How much swampy ground and desert take away from everything else a tile offers.
-	private const float SWAMP_AVERSION = 0.8f;
-	private const float DESERT_AVERSION = 0.7f;
+	// How much swampy ground and desert leave of everything else a tile offers, with as much harsh
+	// land settled as usual.
+	private const float LEFT_IN_SWAMP = 0.2f;
+	private const float LEFT_IN_DESERT = 0.3f;
 	
-	// How much the home region still pulls at the far end of the planet, next to 1 more at home.
-	private const float PULL_EVERYWHERE = 0.2f;
+	// How much of the home region's pull reaches the far end of the planet when factions gather as
+	// closely as they can. Halfway there it is a sixth.
+	private const float LEAST_PULL = 1f / 36f;
 	
 	// How wide the pull is, next to the region the faction's share of the land would fill.
 	private const float HOME_WIDTH = 1.15f;
 	
-	// Every third town keeps about its faction's mean spacing from all its others.
+	// Every third town keeps about its faction's mean spacing from all its others, down to every
+	// twelfth when factions gather as closely as they can.
 	private const int AWAY_EVERY = 3;
+	private const int AWAY_EVERY_GATHERED = 12;
 	private const float AWAY_SPACING = 1.1f;
 	
 	// How close towns may stand, as parts of the mean spacing of all towns: to their own faction's
@@ -99,6 +103,10 @@ public sealed class SettlementPlanner
 	private readonly LandSurvey land;
 	private readonly int seed;
 	private readonly float expectedTowns;
+	private readonly float pullEverywhere;
+	private readonly int awayEvery;
+	private readonly float swampAversion;
+	private readonly float desertAversion;
 	private readonly List<int> homeSample = new();
 	private readonly List<FactionPlan> plans = new();
 	
@@ -129,11 +137,11 @@ public sealed class SettlementPlanner
 		float ground = 1f;
 		if (kind != LandKind.Swamp)
 		{
-			ground -= SWAMP_AVERSION * land.Wetness[tileId] * (1f - recipe.Shares[(int)LandKind.Swamp]);
+			ground -= swampAversion * land.Wetness[tileId] * (1f - recipe.Shares[(int)LandKind.Swamp]);
 		}
 		if (kind != LandKind.Desert && land.IsDesert[tileId])
 		{
-			ground *= 1f - DESERT_AVERSION * (1f - recipe.Shares[(int)LandKind.Desert]);
+			ground *= 1f - desertAversion * (1f - recipe.Shares[(int)LandKind.Desert]);
 		}
 		
 		// Steep ground is only for those after it
@@ -246,7 +254,7 @@ public sealed class SettlementPlanner
 					continue;
 				}
 				float away = MathF.Acos(Math.Clamp(Vector3.Dot(homeCenter, graph.CenterOf(tileId)), -1f, 1f)) / pullAngle;
-				float pull = PULL_EVERYWHERE + MathF.Exp(-away * away);
+				float pull = pullEverywhere + (1f - pullEverywhere) * MathF.Exp(-away * away);
 				for (int kind = 0; kind < LandSurvey.KIND_COUNT; kind++)
 				{
 					if (recipe.Shares[kind] <= 0f)
@@ -297,7 +305,7 @@ public sealed class SettlementPlanner
 	
 	//// Public API
 	
-	public SettlementPlanner(TileGraph graph, LandSurvey land, int seed, float expectedTowns)
+	public SettlementPlanner(TileGraph graph, LandSurvey land, int seed, float expectedTowns, SettlementOptions options)
 	{
 		this.graph = graph;
 		this.land = land;
@@ -308,6 +316,10 @@ public sealed class SettlementPlanner
 		townOwner = new FactionPlan?[graph.TileCount];
 		
 		Spacing = TileMath.SpacingOf(land.HabitableCount, expectedTowns);
+		pullEverywhere = MathF.Pow(LEAST_PULL, options.Gathering);
+		awayEvery = (int)MathF.Round(Mathf.Lerp(AWAY_EVERY, AWAY_EVERY_GATHERED, options.Gathering * 2f - 1f));
+		swampAversion = 1f - Math.Min(1f, LEFT_IN_SWAMP * options.HarshLand);
+		desertAversion = 1f - Math.Min(1f, LEFT_IN_DESERT * options.HarshLand);
 		
 		// Pick the land every faction looks at for a home
 		int sampleSeed = TileRandom.SeedFor(seed, HOME_SAMPLE_PURPOSE);
@@ -387,7 +399,7 @@ public sealed class SettlementPlanner
 	/// <summary>Whether the faction's next town is one that goes out on its own.</summary>
 	public bool IsNextAway(FactionPlan plan)
 	{
-		return plan.Towns.Count % AWAY_EVERY == AWAY_EVERY - 1;
+		return plan.Towns.Count % awayEvery == awayEvery - 1;
 	}
 	
 	/// <summary>Whether a tile is on its own, far from all of the faction's towns.</summary>

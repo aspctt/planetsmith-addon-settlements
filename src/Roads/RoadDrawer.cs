@@ -22,8 +22,8 @@ public sealed class RoadDrawer
 {
 	//// Constants
 	
-	// What a step along an existing road costs next to building it.
-	private const float REUSE_FACTOR = 0.3f;
+	// What a step along an existing railway costs next to building it.
+	private const float RAIL_REUSE_FACTOR = 0.3f;
 	
 	// What it adds to touch a tile that already has a road without being on it, which keeps new
 	// roads from brushing past old ones. Crossing a road is worth a longer way round to a railway.
@@ -64,6 +64,9 @@ public sealed class RoadDrawer
 	
 	// The shortest each tier may be. A piece that comes out shorter goes down until it fits.
 	private readonly float[] shortestByTier;
+	
+	// What a step along an existing road costs next to building it.
+	private readonly float reuseFactor;
 	
 	// The search for railways keeps a state for every tile and the neighbour it was entered
 	// from. Made when first needed, since most planets have none.
@@ -136,7 +139,7 @@ public sealed class RoadDrawer
 		int cost = MeanPrice(costs.Rail, tileId, neighbor);
 		if (road > 0)
 		{
-			return (int)(cost * REUSE_FACTOR);
+			return (int)(cost * RAIL_REUSE_FACTOR);
 		}
 		if (linksAt[neighbor] > 0 && !isTown[neighbor])
 		{
@@ -196,12 +199,13 @@ public sealed class RoadDrawer
 	
 	//// Public API
 	
-	public RoadDrawer(TileGraph graph, RoadCosts costs, TileFlood flood, IReadOnlyList<int> towns, float[] shortestByTier)
+	public RoadDrawer(TileGraph graph, RoadCosts costs, TileFlood flood, IReadOnlyList<int> towns, float[] shortestByTier, float reuseFactor)
 	{
 		this.graph = graph;
 		this.costs = costs;
 		this.flood = flood;
 		this.shortestByTier = shortestByTier;
+		this.reuseFactor = reuseFactor;
 		roadByEntry = new byte[graph.EntryCount];
 		linksAt = new byte[graph.TileCount];
 		roadGroups = new TileGroups(graph.TileCount);
@@ -233,7 +237,7 @@ public sealed class RoadDrawer
 			int cost = MeanPrice(costs.Road, tileId, neighbor);
 			if (road > 0)
 			{
-				return (int)(cost * REUSE_FACTOR);
+				return (int)(cost * reuseFactor);
 			}
 			return linksAt[neighbor] > 0 && !isTown[neighbor] ? cost + BESIDE_ROAD_COST : cost;
 		}

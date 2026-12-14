@@ -49,14 +49,25 @@ public sealed class RoadPlanner
 	private const float ASPHALT_TOWNS = 0.4f;
 	
 	// How good a way through a third town has to be to make a direct road pointless. The higher,
-	// the fewer links stay.
+	// the fewer links stay. The second is for twice as many roads as usual.
 	private const float ROAD_DETOUR_EXPONENT = 3f;
+	private const float DENSE_DETOUR_EXPONENT = 1.2f;
 	private const float RAIL_DETOUR_EXPONENT = 8f;
 	
 	// The most a link may cost that keeps a single town connected, next to the link in the
 	// middle, and how much more for every doubling of the towns it serves.
 	private const float ROAD_TREE_LIMIT = 2.2f;
 	private const float ROAD_TREE_GROWTH = 0.6f;
+	
+	// The same limit for half as many roads as usual and for twice as many.
+	private const float SPARSE_TREE_LIMIT = 0.8f;
+	private const float DENSE_TREE_LIMIT = 3.5f;
+	
+	// What going along a road that is there already costs next to a new one, as usual and for twice
+	// as many roads. It matters more than how many links there are: as long as following a road
+	// is this cheap, further links add next to no road of their own.
+	private const float ROAD_REUSE = 0.3f;
+	private const float DENSE_ROAD_REUSE = 0.8f;
 	private const float RAIL_TREE_LIMIT = 1.6f;
 	private const float RAIL_EXTRA_LIMIT = 0.8f;
 	private const float RAIL_TREE_GROWTH = 0.4f;
@@ -75,10 +86,6 @@ public sealed class RoadPlanner
 	
 	// How important the towns are falls off with their rank by this power, as it does on Earth.
 	private const float RANK_POWER = -0.8f;
-	
-	// How many highways run out at a dead city, out of those that could. The ones between two
-	// towns of the Empire are kept whole.
-	private const float BROKEN_SHARE = 0.5f;
 	
 	// How far past the last town a broken highway goes on, and how far its end is from any
 	// other town, in mean spacings.
@@ -99,7 +106,7 @@ public sealed class RoadPlanner
 	private readonly LandSurvey? land;
 	private readonly IReadOnlyList<RoadTown> towns;
 	private readonly int seed;
-	private readonly bool hasRails;
+	private readonly RoadOptions options;
 	private readonly int[] townTiles;
 	private readonly float[] importance;
 	private readonly int[] ranks;
@@ -159,6 +166,21 @@ public sealed class RoadPlanner
 				longestLines[tier] = Math.Min(longestLines[tier], LONGEST_GREAT_LINE / coarseness);
 			}
 		}
+	}
+	
+	/// <summary>
+	/// The most a link to a single town may cost for so many roads, next to the link in the middle.
+	/// Measured to make the length of all roads follow the density. Few links cost close to the
+	/// usual limit and many cost about half of it, so it falls slowly at first.
+	/// </summary>
+	private static float RoadTreeLimitAt(float density)
+	{
+		if (density >= 1f)
+		{
+			return Mathf.Lerp(ROAD_TREE_LIMIT, DENSE_TREE_LIMIT, density - 1f);
+		}
+		float part = density * 2f - 1f;
+		return part >= 0f ? Mathf.Lerp(SPARSE_TREE_LIMIT, ROAD_TREE_LIMIT, part * part) : SPARSE_TREE_LIMIT * density * 2f;
 	}
 	
 	private RoadTierRules RulesFor(RoadTier tier, int[] tiles)
@@ -278,7 +300,10 @@ public sealed class RoadPlanner
 		}
 	}
 	
-	/// <summary>Draws the highways and breaks some. Only one end ever is broken, and never one at a town of the Empire.</summary>
+	/// <summary>
+	/// Draws the highways and breaks some, as many as asked for out of those that could be. Only one
+	/// end ever is broken, and a highway between two towns of the Empire is kept whole.
+	/// </summary>
 	private void DrawHighways(List<List<int>> highways)
 	{
 		for (int number = 0; number < highways.Count; number++)
@@ -301,7 +326,7 @@ public sealed class RoadPlanner
 			
 			// Two highways that join just before a town leave the last of them no longer one
 			bool isKeptWhole = (isFirstImperial && isLastImperial) || !drawer.IsOfTier(path[^2], path[^1], RoadTier.Highway);
-			if (!isKeptWhole && TileRandom.Unit(TileRandom.SeedFor(seed, BROKEN_PURPOSE), number) < BROKEN_SHARE)
+			if (!isKeptWhole && TileRandom.Unit(TileRandom.SeedFor(seed, BROKEN_PURPOSE), number) < options.BrokenHighwayShare)
 			{
 				BreakHighway(path, number);
 			}
@@ -446,7 +471,7 @@ public sealed class RoadPlanner
 				return planned <= RoadTown.GreatestBetween(towns[first], towns[second]);
 			}
 			
-			linesByTier[(int)tier] = network.TakeLines(tier, RulesFor(tier, townTiles), totalLength * NETWORK_SHARES[(int)tier], isEnd, MayJoin);
+			linesByTier[(int)tier] = network.TakeLines(tier, RulesFor(tier, townTiles), totalLength * NETWORK_SHARES[(int)tier] * (tier >= RoadTier.Asphalt ? options.GreatRoadDensity : 1f), isEnd, MayJoin);
 			foreach (List<int> line in linesByTier[(int)tier])
 			{
 				foreach (int town in line)
@@ -467,14 +492,14 @@ public sealed class RoadPlanner
 	public IReadOnlyList<int> Ruins => ruins;
 	
 	/// <summary>Gets ready to plan. The land is only asked for where a ruined city might have stood, and may be left out.</summary>
-	public RoadPlanner(TileGraph graph, RoadCosts costs, LandSurvey? land, IReadOnlyList<RoadTown> towns, float tileWidth, int seed, bool hasRails)
+	public RoadPlanner(TileGraph graph, RoadCosts costs, LandSurvey? land, IReadOnlyList<RoadTown> towns, float tileWidth, int seed, RoadOptions options)
 	{
 		this.graph = graph;
 		this.costs = costs;
 		this.land = land;
 		this.towns = towns;
 		this.seed = seed;
-		this.hasRails = hasRails;
+		this.options = options;
 		importance = new float[towns.Count];
 		ranks = new int[towns.Count];
 		townTiles = new int[towns.Count];
@@ -488,14 +513,14 @@ public sealed class RoadPlanner
 		MeasureLines(tileWidth);
 		RankTowns();
 		flood = new TileFlood(graph);
-		drawer = new RoadDrawer(graph, costs, flood, townTiles, shortestLines);
+		drawer = new RoadDrawer(graph, costs, flood, townTiles, shortestLines, Mathf.Lerp(ROAD_REUSE, DENSE_ROAD_REUSE, options.Density - 1f));
 	}
 	
-	/// <summary>Plans everything, once. With fewer than two towns there is nothing to join.</summary>
+	/// <summary>Plans everything, once. With fewer than two towns there is nothing to join, and nothing to do when no roads are wanted.</summary>
 	public void Plan()
 	{
 		// Sanity check
-		if (towns.Count < 2)
+		if (towns.Count < 2 || options.Density <= 0f)
 		{
 			return;
 		}
@@ -509,15 +534,16 @@ public sealed class RoadPlanner
 			costToTown[tileId] = flood.CostTo(tileId);
 		}
 		float median = network.MedianCost();
-		float TreeLimit(int townsServed) => median * ROAD_TREE_LIMIT * (1f + ROAD_TREE_GROWTH * MathF.Log2(townsServed));
-		network.Prune(ROAD_DETOUR_EXPONENT, TreeLimit, median * ROAD_TREE_LIMIT);
+		float treeLimit = RoadTreeLimitAt(options.Density);
+		float TreeLimit(int townsServed) => median * treeLimit * (1f + ROAD_TREE_GROWTH * MathF.Log2(townsServed));
+		network.Prune(Mathf.Lerp(ROAD_DETOUR_EXPONENT, DENSE_DETOUR_EXPONENT, options.Density - 1f), TreeLimit, median * treeLimit);
 		network.SendTraffic(importance, Spacing, ROAD_BUSY_DISCOUNT);
 		List<List<int>>[] linesByTier = PickLines(network);
 		
 		// Draw them from the greatest down, so what is lesser gives way
 		// The railways come right after the highways, as they bend less than any road.
 		DrawHighways(linesByTier[(int)RoadTier.Highway]);
-		if (hasRails)
+		if (options.HasRailways)
 		{
 			DrawRails();
 		}

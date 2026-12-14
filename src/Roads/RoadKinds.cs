@@ -28,6 +28,20 @@ public sealed class RoadKinds
 	private readonly RoadDef?[] roads = new RoadDef?[ROAD_NAMES.Length];
 	private readonly RoadDef? rail;
 	
+	//// Private Functions
+	
+	private static RoadDef? FindRail()
+	{
+		foreach (string name in RAIL_NAMES)
+		{
+			if (DefDatabase<RoadDef>.GetNamedSilentFail(name) is { } found)
+			{
+				return found;
+			}
+		}
+		return null;
+	}
+	
 	//// Public API
 	
 	/// <summary>Looks the roads up. A world whose people never got as far as industry has no asphalt and no railways.</summary>
@@ -39,15 +53,11 @@ public sealed class RoadKinds
 			RoadDef? road = tier >= (int)RoadTier.Asphalt && worldLevel < TechLevel.Industrial ? null : DefDatabase<RoadDef>.GetNamedSilentFail(ROAD_NAMES[tier]);
 			roads[tier] = road ?? (tier > 0 ? roads[tier - 1] : null);
 		}
-		if (worldLevel < TechLevel.Industrial)
-		{
-			return;
-		}
-		foreach (string name in RAIL_NAMES)
-		{
-			rail ??= DefDatabase<RoadDef>.GetNamedSilentFail(name);
-		}
+		rail = worldLevel < TechLevel.Industrial ? null : FindRail();
 	}
+	
+	/// <summary>Whether a mod that has railways is there at all.</summary>
+	public static bool IsAnyRailInstalled => FindRail() != null;
 	
 	public bool HasRail => rail != null;
 	

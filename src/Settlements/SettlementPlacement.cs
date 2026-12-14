@@ -10,8 +10,10 @@ using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
 using Verse;
+using Planetsmith.Compatibility;
 using PlanetsmithSettlements.Compatibility;
 using PlanetsmithSettlements.Land;
+using PlanetsmithSettlements.Settings;
 using PlanetsmithSettlements.Tiles;
 
 namespace PlanetsmithSettlements.Settlements;
@@ -36,6 +38,7 @@ public sealed class SettlementPlacement
 	
 	private readonly PlanetLayer layer;
 	private readonly SettlementPlanner planner;
+	private readonly SettlementOptions options;
 	private readonly float totalWeight;
 	private readonly Dictionary<Faction, FactionPlan> plans = new();
 	private readonly HashSet<int> notedTowns = new();
@@ -126,7 +129,7 @@ public sealed class SettlementPlacement
 			float share = totalWeight > 0f ? Math.Min(1f, faction.def.settlementGenerationWeight / totalWeight) : 0f;
 			bool[]? isOpen = FindOpenLand(faction.def);
 			bool MayTake(int tileId) => isOpen[tileId];
-			plans[faction] = plan = planner.AddFaction(new FactionRecipe(faction), share, isOpen == null ? null : MayTake);
+			plans[faction] = plan = planner.AddFaction(new FactionRecipe(faction, options.HarshLand), share, isOpen == null ? null : MayTake);
 		}
 		return plan;
 	}
@@ -152,6 +155,8 @@ public sealed class SettlementPlacement
 		timer.Start();
 		seed = world.info.Seed;
 		Land = new WorldLand(layer);
+		GenerationSettings settings = SettlementsMod.Addon.Active;
+		options = new SettlementOptions(settings.gathering, settings.harshLand);
 		
 		// Work out how many towns to make room for
 		// Every faction gets one however few people there are, which on a small or empty planet is
@@ -161,11 +166,21 @@ public sealed class SettlementPlacement
 		{
 			totalWeight += faction.settlementGenerationWeight;
 		}
-		planner = new SettlementPlanner(Land.Graph, Land.Survey, seed, Math.Max(settlers.Count, ExpectTowns(layer, world.info)));
+		planner = new SettlementPlanner(Land.Graph, Land.Survey, seed, Math.Max(settlers.Count, ExpectTowns(layer, world.info)), options);
 		timer.Stop();
 	}
 	
 	//// Public API
+	
+	/// <summary>
+	/// Whether the addon chooses the land for a layer's settlements rather than the game. It stands
+	/// aside for a preset of Worldbuilder's that brings its own land, which is not there yet to
+	/// be surveyed.
+	/// </summary>
+	public static bool IsWantedOn(PlanetLayer layer)
+	{
+		return layer.IsRootSurface && SettlementsMod.Addon.Active.isPlacingSettlements && !ModCompatibility.IsWorldbuilderTerrainPresetActive();
+	}
 	
 	/// <summary>Gets ready for a layer's factions. Everything is worked out afresh for every world.</summary>
 	public static void Begin(PlanetLayer layer, World world)
