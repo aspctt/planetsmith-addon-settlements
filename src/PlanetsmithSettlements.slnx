@@ -1,0 +1,6 @@
+<Solution>
+	<Project Path="PlanetsmithSettlements.csproj" />
+	<Folder Name="/tests/">
+		<Project Path="../tests/Unit/PlanetsmithSettlements.UnitTests.csproj" />
+	</Folder>
+</Solution>

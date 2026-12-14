@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<AssemblyName>PlanetsmithSettlements.UnitTests</AssemblyName>
+		<RootNamespace>PlanetsmithSettlements.UnitTests</RootNamespace>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<WarningsAsErrors>nullable</WarningsAsErrors>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<!-- Same defaults and overrides as src\PlanetsmithSettlements.csproj. -->
+	<PropertyGroup>
+		<RimWorldDir Condition="'$(RimWorldDir)' == ''">S:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+		<PackageReference Include="NUnit" Version="5.0.0" />
+		<PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+	</ItemGroup>
+
+	<!--
+		The tests run outside the game, so the engine's Unity layer is copied next to them.
+		UnityStubs is plain managed code with no engine behind it, so Vector3 and Mathf work
+		here exactly as they do in the game. The copy in the NuGet reference package has no
+		code in it, so these tests need the game installed and cannot run on GitHub. Anything
+		that needs the game's world belongs in the in-game test jobs instead.
+	-->
+	<ItemGroup>
+		<Reference Include="UnityStubs">
+			<HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<!--
+		The addon always builds as Release here. Its project writes straight into
+		Mod\1.7\Assemblies, so a Debug build from running the tests would replace the
+		shipped assembly. The build is deterministic, so Release leaves it unchanged.
+	-->
+	<ItemGroup>
+		<ProjectReference Include="..\..\src\PlanetsmithSettlements.csproj">
+			<SetConfiguration>Configuration=Release</SetConfiguration>
+		</ProjectReference>
+	</ItemGroup>
+
+</Project>
