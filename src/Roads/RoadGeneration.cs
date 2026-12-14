@@ -111,7 +111,7 @@ public static class RoadGeneration
 			{
 				continue;
 			}
-			if (VanillaExpandedFramework.IsRoadless(faction.def))
+			if (new VanillaExpandedFramework(faction.def).IsRoadless)
 			{
 				costs.Avoid(settlement.Tile.tileId);
 				continue;
@@ -172,19 +172,19 @@ public static class RoadGeneration
 	/// <summary>Plans and builds every road and railway of a layer.</summary>
 	public static void Run(PlanetLayer layer, World world)
 	{
+		// Sanity check
+		// Worldbuilder draws a preview of the planet with no settlements on it, again for every
+		// slider moved and on a thread of its own, so this comes before anything else.
+		if (Find.WorldObjects.Settlements.Count == 0)
+		{
+			return;
+		}
+		
 		// Forget the world before
 		WorldLand? land = keptLand;
 		keptLand = null;
 		ruinedLayer = null;
 		ruinedTiles.Clear();
-		
-		// Sanity check
-		// Worldbuilder draws a preview of the planet with no settlements on it, again for every
-		// slider moved, so this comes before anything that takes time.
-		if (Find.WorldObjects.Settlements.Count == 0)
-		{
-			return;
-		}
 		
 		// Plan
 		Stopwatch timer = Stopwatch.StartNew();
@@ -193,7 +193,7 @@ public static class RoadGeneration
 			land = new WorldLand(layer);
 		}
 		int seed = world.info.Seed;
-		RoadKinds kinds = new();
+		RoadKinds kinds = new(WorldTechLevel.Current);
 		RoadCosts costs = new(layer, land.Graph, land.Survey, seed);
 		List<RoadTown> towns = ListTowns(layer, land.Survey, costs, seed);
 		RoadPlanner planner = new(land.Graph, costs, land.Survey, towns, TileScale.Of(layer).Width, seed, kinds.HasRail);

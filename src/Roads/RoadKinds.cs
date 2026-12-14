@@ -30,12 +30,18 @@ public sealed class RoadKinds
 	
 	//// Public API
 	
-	public RoadKinds()
+	/// <summary>Looks the roads up. A world whose people never got as far as industry has no asphalt and no railways.</summary>
+	public RoadKinds(TechLevel worldLevel)
 	{
 		// A road some mod took out is stood in for by the next lesser one
 		for (int tier = 0; tier < roads.Length; tier++)
 		{
-			roads[tier] = DefDatabase<RoadDef>.GetNamedSilentFail(ROAD_NAMES[tier]) ?? (tier > 0 ? roads[tier - 1] : null);
+			RoadDef? road = tier >= (int)RoadTier.Asphalt && worldLevel < TechLevel.Industrial ? null : DefDatabase<RoadDef>.GetNamedSilentFail(ROAD_NAMES[tier]);
+			roads[tier] = road ?? (tier > 0 ? roads[tier - 1] : null);
+		}
+		if (worldLevel < TechLevel.Industrial)
+		{
+			return;
 		}
 		foreach (string name in RAIL_NAMES)
 		{

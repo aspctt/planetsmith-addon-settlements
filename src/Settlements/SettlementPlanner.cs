@@ -114,10 +114,10 @@ public sealed class SettlementPlanner
 	//// Private Functions
 	
 	/// <summary>How much a faction wants a tile for one reason, apart from where its home is.</summary>
-	private float WantOf(FactionRecipe recipe, LandKind kind, int tileId)
+	private float WantOf(FactionRecipe recipe, LandKind kind, int tileId, Predicate<int>? mayTake)
 	{
 		float value = land.ValueOf(kind, tileId);
-		if (value <= 0f)
+		if (value <= 0f || (mayTake != null && !mayTake(tileId)))
 		{
 			return 0f;
 		}
@@ -145,7 +145,7 @@ public sealed class SettlementPlanner
 	/// Finds the place whose surroundings hold the most of what a faction wants, away from the
 	/// homes already taken.
 	/// </summary>
-	private int FindHome(FactionRecipe recipe, float radiusInTiles, int salt)
+	private int FindHome(FactionRecipe recipe, Predicate<int>? mayTake, float radiusInTiles, int salt)
 	{
 		// Value the sampled land
 		float[] value = new float[homeSample.Count];
@@ -158,7 +158,7 @@ public sealed class SettlementPlanner
 			float total = 0f;
 			foreach (int tileId in homeSample)
 			{
-				total += WantOf(recipe, (LandKind)kind, tileId);
+				total += WantOf(recipe, (LandKind)kind, tileId, mayTake);
 			}
 			
 			// Measured against how much there is, so a rare swamp weighs as much as a common plain
@@ -166,7 +166,7 @@ public sealed class SettlementPlanner
 			float weight = recipe.Shares[kind] / mean;
 			for (int sample = 0; sample < value.Length; sample++)
 			{
-				value[sample] += weight * WantOf(recipe, (LandKind)kind, homeSample[sample]);
+				value[sample] += weight * WantOf(recipe, (LandKind)kind, homeSample[sample], mayTake);
 			}
 		}
 		
@@ -219,7 +219,7 @@ public sealed class SettlementPlanner
 	/// weighted draw rather than the best outright, so a seed's one perfect valley is not the
 	/// only place anybody ever thinks of.
 	/// </summary>
-	private int[][] DrawCandidates(FactionRecipe recipe, int home, float radiusInTiles, int keep, int salt)
+	private int[][] DrawCandidates(FactionRecipe recipe, Predicate<int>? mayTake, int home, float radiusInTiles, int keep, int salt)
 	{
 		// Draw on every core, a range of tiles at a time
 		// Each tile's place in the draw comes from its own random number, so the ranges can be
@@ -257,7 +257,7 @@ public sealed class SettlementPlanner
 					// Squared, so a faction picks the best of what it wants more pointedly. Without
 					// that, twice as good is only taken twice as often, and the best valleys stay
 					// half empty.
-					float want = WantOf(recipe, (LandKind)kind, tileId);
+					float want = WantOf(recipe, (LandKind)kind, tileId, mayTake);
 					float weight = want * want * pull;
 					if (weight > SMALLEST_WEIGHT)
 					{
@@ -332,15 +332,18 @@ public sealed class SettlementPlanner
 	/// <summary>Whether there is any land to settle at all. Without it nothing here can be asked.</summary>
 	public bool HasLand => homeSample.Count > 0;
 	
-	/// <summary>Gives a faction its home and the tiles it would take. The share is how many of all towns it is expected to get.</summary>
-	public FactionPlan AddFaction(FactionRecipe recipe, float share)
+	/// <summary>
+	/// Gives a faction its home and the tiles it would take. The share is how many of all towns it
+	/// is expected to get, and the test keeps it off tiles another mod would turn down.
+	/// </summary>
+	public FactionPlan AddFaction(FactionRecipe recipe, float share, Predicate<int>? mayTake)
 	{
 		float towns = Math.Max(1f, expectedTowns * share);
 		float homeRadius = MathF.Sqrt(land.HabitableCount * Math.Max(share, 1f / expectedTowns) / MathF.PI);
 		int salt = plans.Count;
-		int home = FindHome(recipe, homeRadius, salt);
+		int home = FindHome(recipe, mayTake, homeRadius, salt);
 		int keep = CANDIDATES + (int)(CANDIDATES_PER_TOWN * towns);
-		int[][] candidates = DrawCandidates(recipe, home, homeRadius * recipe.HomeWidth * HOME_WIDTH, keep, salt);
+		int[][] candidates = DrawCandidates(recipe, mayTake, home, homeRadius * recipe.HomeWidth * HOME_WIDTH, keep, salt);
 		FactionPlan plan = new(recipe, home, candidates, MathF.Sqrt(1.1547f * land.HabitableCount / towns));
 		plans.Add(plan);
 		return plan;

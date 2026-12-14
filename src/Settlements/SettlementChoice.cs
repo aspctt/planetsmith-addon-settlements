@@ -118,6 +118,12 @@ public sealed class SettlementChoice
 		return questions > questionsBeforeAnyRoom && planner.HasRoom(tileId, plan, 2);
 	}
 	
+	/// <summary>Whether a tile was offered at all, rather than taken for want of anything better.</summary>
+	public bool IsOffered(int tileId) => offered.ContainsKey(tileId);
+	
+	/// <summary>Whether a tile is on the kind of land the town was meant for.</summary>
+	public bool IsFirstChoice(int tileId) => offered.TryGetValue(tileId, out LandKind kind) && kind == kinds[0];
+	
 	/// <summary>Writes down where the town went in the end, which another mod may have moved since.</summary>
 	public void Settle(int tileId)
 	{
