@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The same with Rails and Roads of the Rim (Continued), which adds nineteen kinds of road and rail. -->
+<TestJob>
+	<profile>game-rails</profile>
+	<worlds>
+		<li>
+			<name>gray-30</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+			<saveAndLoad>true</saveAndLoad>
+		</li>
+		<li>
+			<name>gray-100</name>
+			<seed>gray</seed>
+			<coverage>1.0</coverage>
+		</li>
+	</worlds>
+</TestJob>

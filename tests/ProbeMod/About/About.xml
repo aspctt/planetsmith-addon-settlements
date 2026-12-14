@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Planetsmith - Settlements Addon Test Probe</name>
+	<author>aspctt</author>
+	<packageId>aspctt.planetsmithaddonsettlements.probe</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<description>Development tool for Planetsmith - Settlements Addon. It measures the settlements and roads of every world Planetsmith's test runner generates and does nothing in an ordinary game.</description>
+	<loadAfter>
+		<li>aspctt.planetsmith.testrunner</li>
+	</loadAfter>
+</ModMetaData>

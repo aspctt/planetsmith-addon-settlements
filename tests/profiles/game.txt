@@ -1,0 +1,15 @@
+# Planetsmith without the addon, with every expansion and nothing else that touches world
+# generation. What the game makes of settlements and roads by itself, for comparison.
+# One package id per line, in load order. Lines starting with # are ignored.
+# Expansions that are not installed are skipped by the test script.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+aspctt.planetsmith
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe
