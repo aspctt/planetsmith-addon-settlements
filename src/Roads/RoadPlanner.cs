@@ -333,7 +333,7 @@ public sealed class RoadPlanner
 		List<int> stations = new();
 		foreach (int town in byRank)
 		{
-			if (stations.Count < towns.Count * GREAT_TOWNS && towns[town].CanHaveRail && CountOpenSides(townTiles[town]) >= FEWEST_STATION_SIDES)
+			if (stations.Count < towns.Count * GREAT_TOWNS && towns[town].CanHaveRail && costs.Rail[townTiles[town]] > 0 && CountOpenSides(townTiles[town]) >= FEWEST_STATION_SIDES)
 			{
 				stations.Add(town);
 			}
@@ -345,6 +345,7 @@ public sealed class RoadPlanner
 	private void DrawRails()
 	{
 		// Pick the towns
+		costs.LeavePassesToRoads(graph);
 		List<int> stations = PickStations();
 		if (stations.Count < 2)
 		{

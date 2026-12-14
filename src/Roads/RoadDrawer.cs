@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using PlanetsmithSettlements.Tiles;
 
 namespace PlanetsmithSettlements.Roads;
@@ -36,6 +37,11 @@ public sealed class RoadDrawer
 	// What it adds for a railway to run next to a road it does not cross.
 	private const int RAIL_NEAR_ROAD_COST = 25;
 	
+	// The least a railway is taken to cost for every tile still to go, next to a plain one. The
+	// search heads for its goal by that instead of spreading out in all directions. A higher
+	// one would be quicker and start to miss cheaper ways round.
+	private const float LEAST_RAIL_FACTOR = 0.6f;
+	
 	// A tile of the game's planet never has more neighbours than this.
 	private const int MOST_NEIGHBORS = 6;
 	
@@ -66,6 +72,7 @@ public sealed class RoadDrawer
 	private bool[]? isNearRoad;
 	private readonly List<int> railTouched = new();
 	private readonly TileHeap railHeap = new();
+	private Vector3 railGoalCenter;
 	
 	//// Private Functions
 	
@@ -118,24 +125,11 @@ public sealed class RoadDrawer
 		return graph.FindEntry(tileId, neighbor) - graph.FirstEntry(tileId);
 	}
 	
-	/// <summary>
-	/// Whether the way between two tiles is all there is between two shores or cliffs. A tile next to
-	/// both of them would be a way round. A railway would take the place of any road there, and
-	/// cut off whoever lives beyond.
-	/// </summary>
-	private bool IsNarrow(int tileId, int entry)
-	{
-		int firstEntry = graph.FirstEntry(tileId);
-		int sides = graph.EndEntry(tileId) - firstEntry;
-		int side = entry - firstEntry;
-		return costs.Road[graph.NeighborAt(firstEntry + (side + 1) % sides)] <= 0 && costs.Road[graph.NeighborAt(firstEntry + (side + sides - 1) % sides)] <= 0;
-	}
-	
 	/// <summary>What a step of railway costs, less than 0 where there is no way.</summary>
 	private int RailStepCost(int tileId, int neighbor, int entry)
 	{
 		int road = roadByEntry[entry];
-		if (costs.Rail[neighbor] <= 0 || (road > 0 && !IsRail(road)) || IsNarrow(tileId, entry))
+		if (costs.Rail[neighbor] <= 0 || (road > 0 && !IsRail(road)))
 		{
 			return -1;
 		}
@@ -151,6 +145,13 @@ public sealed class RoadDrawer
 		return isNearRoad![neighbor] ? cost + RAIL_NEAR_ROAD_COST : cost;
 	}
 	
+	/// <summary>The least it can still cost to get from a tile to where the railway is going.</summary>
+	private int LeastRailCost(int tileId)
+	{
+		// The straight line through the planet, which is never longer than the way over it
+		return (int)((graph.CenterOf(tileId) - railGoalCenter).magnitude / graph.TileAngle * RoadCosts.PLAIN_COST * LEAST_RAIL_FACTOR);
+	}
+	
 	private void ReachByRail(int state, int cost, int parent)
 	{
 		if (railCosts![state] == TileFlood.UNREACHED)
@@ -159,7 +160,7 @@ public sealed class RoadDrawer
 		}
 		railCosts[state] = cost;
 		railParents![state] = parent;
-		railHeap.Push(cost, state);
+		railHeap.Push(cost + LeastRailCost(state / MOST_NEIGHBORS), state);
 	}
 	
 	/// <summary>Takes a railway one step on from a tile to every neighbour it can bend to.</summary>
@@ -300,6 +301,7 @@ public sealed class RoadDrawer
 		}
 		railTouched.Clear();
 		railHeap.Clear();
+		railGoalCenter = graph.CenterOf(goal);
 		
 		// Leave in every direction
 		for (int entry = graph.FirstEntry(start); entry < graph.EndEntry(start); entry++)
@@ -316,8 +318,9 @@ public sealed class RoadDrawer
 		int end = NO_STATE;
 		while (railHeap.Count > 0 && end == NO_STATE)
 		{
-			int state = railHeap.Pop(out int cost);
-			if (cost > railCosts[state])
+			int state = railHeap.Pop(out int priority);
+			int cost = railCosts[state];
+			if (priority > cost + LeastRailCost(state / MOST_NEIGHBORS))
 			{
 				continue;
 			}

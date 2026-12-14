@@ -133,6 +133,39 @@ public sealed class RoadCosts
 		}
 	}
 	
+	/// <summary>
+	/// Closes narrow passes to railways: tiles with open ground on two sides and none to walk round
+	/// them on, such as a neck of land one tile wide. Only one road or railway fits between two
+	/// tiles, and a railway there would cut off whoever lives beyond.
+	/// </summary>
+	public void LeavePassesToRoads(TileGraph graph)
+	{
+		for (int tileId = 0; tileId < Rail.Length; tileId++)
+		{
+			if (Rail[tileId] <= 0)
+			{
+				continue;
+			}
+			
+			// Count the stretches of open ground around the tile
+			// Every one starts at an open side right after a closed one.
+			int firstEntry = graph.FirstEntry(tileId);
+			int sides = graph.EndEntry(tileId) - firstEntry;
+			int stretches = 0;
+			for (int side = 0; side < sides; side++)
+			{
+				if (Road[graph.NeighborAt(firstEntry + side)] > 0 && Road[graph.NeighborAt(firstEntry + (side + sides - 1) % sides)] <= 0)
+				{
+					stretches++;
+				}
+			}
+			if (stretches > 1)
+			{
+				Rail[tileId] = 0;
+			}
+		}
+	}
+	
 	/// <summary>Has roads go round a tile, unless there is hardly any other way.</summary>
 	public void Avoid(int tileId)
 	{
