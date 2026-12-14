@@ -15,6 +15,17 @@ public class TileSearchTests
 {
 	//// Private Functions
 	
+	/// <summary>The number the game makes of a world's seed (GenText.StableStringHash).</summary>
+	private static int SeedOf(string worldSeed)
+	{
+		int hash = 23;
+		foreach (char character in worldSeed)
+		{
+			hash = hash * 31 + character;
+		}
+		return hash;
+	}
+	
 	private static int PlainStep(int tileId, int neighbor, int entry) => 100;
 	
 	//// Public API
@@ -93,6 +104,34 @@ public class TileSearchTests
 		Assert.That(flood.CostTo(land.TileAt(11, 12)), Is.EqualTo(TileFlood.UNREACHED));
 	}
 	
+	[TestCase("292")]
+	[TestCase("2030")]
+	[TestCase("8101")]
+	public void NoRandomNumberPicksATilePastTheLast(string worldSeed)
+	{
+		// These seeds once drew a 1, which is a tile too many, while looking for places to live
+		int seed = TileRandom.SeedFor(SeedOf(worldSeed), 11);
+		for (int draw = 0; draw < 20000; draw++)
+		{
+			Assert.That(TileRandom.Unit(seed, draw), Is.LessThan(1f));
+			Assert.That((int)(TileRandom.Unit(seed, draw) * 590492), Is.LessThan(590492));
+		}
+	}
+	
+	[Test]
+	public void GroupsGrowAsTheyAreJoined()
+	{
+		TileGroups groups = new(5);
+		groups.Join(0, 1);
+		groups.Join(3, 4);
+		groups.Join(1, 4);
+		Assert.That(groups.AreJoined(0, 3));
+		Assert.That(groups.AreJoined(0, 2), Is.False);
+		Assert.That(groups.SizeOf(3), Is.EqualTo(4));
+		groups.Join(0, 4);
+		Assert.That(groups.SizeOf(3), Is.EqualTo(4));
+	}
+	
 	[Test]
 	public void RandomNumbersDependOnTheirPurpose()
 	{
@@ -102,7 +141,7 @@ public class TileSearchTests
 		Assert.That(TileRandom.Unit(first, 12), Is.EqualTo(TileRandom.Unit(first, 12)));
 		for (int index = 0; index < 10000; index++)
 		{
-			Assert.That(TileRandom.Unit(first, index), Is.GreaterThan(0f).And.LessThanOrEqualTo(1f));
+			Assert.That(TileRandom.Unit(first, index), Is.GreaterThan(0f).And.LessThan(1f));
 		}
 	}
 }

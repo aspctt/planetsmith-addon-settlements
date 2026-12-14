@@ -30,6 +30,10 @@ public class RoadSection : IReportSection
 	
 	//// Constants
 	
+	// Railways are a network of their own. Nobody reaches a town by road over one, and a road
+	// that stops at the tracks ends nowhere.
+	private static readonly string[] RAILS = { "Railroad", "TOTR_Railroad" };
+	
 	// A piece shorter than this is what the addon exists to get rid of.
 	private const int SHORT_PIECE_TILES = 7;
 	
@@ -56,6 +60,7 @@ public class RoadSection : IReportSection
 	private readonly int linksOnWater;
 	private readonly int linksOnImpassable;
 	private readonly int hiddenLinks;
+	private readonly int roadlessTownsOnRoad;
 	private readonly float mountainousLinkShare;
 	
 	/// <summary>Every link and its kind of road, as one hash.</summary>
@@ -94,38 +99,15 @@ public class RoadSection : IReportSection
 		return byPriority != 0 ? byPriority : string.CompareOrdinal(first, second);
 	}
 	
-	/// <summary>
-	/// Whether a trip climbs to a greater road, comes back down and climbs again. Over a
-	/// sensible network it gets on the main road once and leaves it once.
-	/// </summary>
-	private static bool IsClimbingTwice(List<RoadLink> path)
-	{
-		int turns = 0;
-		int lastDirection = 0;
-		for (int index = 1; index < path.Count; index++)
-		{
-			int direction = Math.Sign(PriorityOf(path[index].Road) - PriorityOf(path[index - 1].Road));
-			if (direction == 0)
-			{
-				continue;
-			}
-			if (lastDirection != 0 && direction != lastDirection)
-			{
-				turns++;
-			}
-			lastDirection = direction;
-		}
-		return turns > 1;
-	}
-	
 	//// Public API
 	
 	public string Name => "roads";
 	
 	public RoadSection(WorldSurvey survey)
 	{
-		RoadNetwork network = new(survey.Roads);
-		links = network.LinkCount;
+		RoadNetwork everything = new(survey.Roads);
+		RoadNetwork network = everything.Without(RAILS);
+		links = everything.LinkCount;
 		brokenLinks = survey.BrokenLinks;
 		
 		// Look for links no road should have
@@ -165,13 +147,14 @@ public class RoadSection : IReportSection
 		sortedKinds.Sort(CompareRoads);
 		foreach (string road in sortedKinds)
 		{
-			RoadNetwork part = network.Only(road);
+			RoadNetwork part = everything.Only(road);
+			bool isRail = Array.IndexOf(RAILS, road) >= 0;
 			roads.Add(new RoadTally
 			{
 				Road = road,
 				Links = part.LinkCount,
 				Lengths = part.MeasurePieces(),
-				Ends = network.ClassifyEnds(road, survey.SettlementTiles),
+				Ends = (isRail ? everything : network).ClassifyEnds(road, survey.SettlementTiles),
 			});
 		}
 		
@@ -208,6 +191,10 @@ public class RoadSection : IReportSection
 		foreach (SurveyedSettlement settlement in survey.Settlements)
 		{
 			int linksHere = network.LinksAt(settlement.TileId);
+			if (everything.LinksAt(settlement.TileId) > 0 && survey.RulesOf(settlement.Faction.def).IsRoadless)
+			{
+				roadlessTownsOnRoad++;
+			}
 			if (linksHere > 0)
 			{
 				onRoad.Add(settlement.TileId);
@@ -247,7 +234,7 @@ public class RoadSection : IReportSection
 					changes++;
 				}
 			}
-			if (IsClimbingTwice(path))
+			if (RoadNetwork.IsClimbingTwice(path, PriorityOf))
 			{
 				climbingTwice++;
 			}
@@ -275,6 +262,7 @@ public class RoadSection : IReportSection
 		writer.Property("linksOnWater", linksOnWater);
 		writer.Property("linksOnImpassable", linksOnImpassable);
 		writer.Property("hiddenLinks", hiddenLinks);
+		writer.Property("roadlessTownsOnRoad", roadlessTownsOnRoad);
 		
 		writer.BeginObject("trips");
 		writer.Property("count", trips);
@@ -301,7 +289,7 @@ public class RoadSection : IReportSection
 			writer.Property("pieces", road.Lengths.Count);
 			writer.Property("shortPieces", shortPieces);
 			writer.Property("shortest", road.Lengths[0]);
-			writer.Property("median", road.Lengths[road.Lengths.Count / 2]);
+			writer.Property("median", (road.Lengths[(road.Lengths.Count - 1) / 2] + road.Lengths[road.Lengths.Count / 2]) / 2f);
 			writer.Property("longest", road.Lengths[^1]);
 			writer.Property("endsAtSettlement", road.Ends.AtSettlement);
 			writer.Property("endsAtJunction", road.Ends.AtJunction);

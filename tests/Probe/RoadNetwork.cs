@@ -144,6 +144,20 @@ public class RoadNetwork
 		return linksByTile.TryGetValue(tile, out List<RoadLink>? list) ? list.Count : 0;
 	}
 	
+	/// <summary>The same world without some kinds of road.</summary>
+	public RoadNetwork Without(ICollection<string> roads)
+	{
+		List<RoadLink> part = new();
+		foreach (RoadLink link in links)
+		{
+			if (!roads.Contains(link.Road))
+			{
+				part.Add(link);
+			}
+		}
+		return new RoadNetwork(part);
+	}
+	
 	/// <summary>The same world with nothing but one kind of road.</summary>
 	public RoadNetwork Only(string road)
 	{
@@ -218,6 +232,26 @@ public class RoadNetwork
 			}
 		}
 		return ends;
+	}
+	
+	/// <summary>
+	/// Whether a trip gets onto a greater road, off it and onto one again. Over a sensible network
+	/// it climbs to the main road once at the most.
+	/// </summary>
+	public static bool IsClimbingTwice(List<RoadLink> path, Func<string, int> priorityOf)
+	{
+		int climbs = 0;
+		int lastDirection = 0;
+		for (int index = 1; index < path.Count; index++)
+		{
+			int direction = Math.Sign(priorityOf(path[index].Road) - priorityOf(path[index - 1].Road));
+			if (direction > 0 && lastDirection <= 0)
+			{
+				climbs++;
+			}
+			lastDirection = direction != 0 ? direction : lastDirection;
+		}
+		return climbs > 1;
 	}
 	
 	/// <summary>The shortest road between two tiles as its links, or null where there is none.</summary>

@@ -67,6 +67,21 @@ public class RoadNetworkTests
 		Assert.That(ends.InTheWild, Is.EqualTo(1));
 	}
 	
+	[TestCase("highway dirt highway dirt", false)]
+	[TestCase("dirt highway dirt", false)]
+	[TestCase("dirt highway dirt highway", true)]
+	[TestCase("path dirt highway path dirt", true)]
+	public void ATripClimbsTwiceOnlyWhenItGetsOnAgain(string roads, bool isTwice)
+	{
+		List<RoadLink> path = new();
+		foreach (string road in roads.Split(' '))
+		{
+			path.Add(new RoadLink(path.Count, path.Count + 1, road));
+		}
+		int PriorityOf(string road) => road switch { "path" => 1, "dirt" => 2, _ => 3 };
+		Assert.That(RoadNetwork.IsClimbingTwice(path, PriorityOf), Is.EqualTo(isTwice));
+	}
+	
 	[Test]
 	public void APathFollowsTheRoads()
 	{

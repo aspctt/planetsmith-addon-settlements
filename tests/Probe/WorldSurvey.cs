@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
+using PlanetsmithSettlements.Compatibility;
 using PlanetsmithSettlements.Tiles;
 
 namespace PlanetsmithSettlements.Probe;
@@ -74,12 +75,14 @@ public class WorldSurvey
 	// Tiles the game would let a faction settle: land with a biome to build in that is not
 	// impassable.
 	public readonly bool[] IsHabitable;
-	public readonly int HabitableCount;
 	
 	// Links that are only known to one of their two tiles, known to both as different roads or
 	// listed more than once. The game draws and saves a link from one side and travels it from
 	// either, so all of these would look and play differently depending on the side.
 	public readonly int BrokenLinks;
+	
+	// What mods have to say about the land and roads of each kind of faction.
+	private readonly Dictionary<FactionDef, VanillaExpandedFramework> rules = new();
 	
 	//// Private Functions
 	
@@ -138,10 +141,6 @@ public class WorldSurvey
 		{
 			Tile tile = Layer[tileId];
 			IsHabitable[tileId] = IsSettleable(tile);
-			if (IsHabitable[tileId])
-			{
-				HabitableCount++;
-			}
 			if (tile is not SurfaceTile { potentialRoads: not null } surfaceTile)
 			{
 				continue;
@@ -164,6 +163,16 @@ public class WorldSurvey
 				}
 			}
 		}
+	}
+	
+	/// <summary>The rules Vanilla Expanded Framework holds a faction to, which are none without it.</summary>
+	public VanillaExpandedFramework RulesOf(FactionDef faction)
+	{
+		if (!rules.TryGetValue(faction, out VanillaExpandedFramework? found))
+		{
+			rules[faction] = found = new VanillaExpandedFramework(faction);
+		}
+		return found;
 	}
 	
 	public LandTraits TraitsOf(int tileId)

@@ -1,0 +1,18 @@
+# The same as placement-mods, without the addon.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+oskarpotocki.vanillafactionsexpanded.core
+aspctt.planetsmith
+regrowth.botr.core
+oskarpotocki.vfe.insectoid2
+oskarpotocki.vfe.medieval2
+oskarpotocki.vfe.pirates
+smashphil.vehicleframework
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

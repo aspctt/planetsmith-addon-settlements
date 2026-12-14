@@ -91,6 +91,7 @@ public class SettlementSection : IReportSection
 	private readonly float closest;
 	private readonly float kinShare;
 	private readonly float kinByChance;
+	private readonly int onForbiddenLand;
 	
 	/// <summary>Where every settlement stands and whose it is, as one hash.</summary>
 	public readonly string SettlementFingerprint;
@@ -148,6 +149,10 @@ public class SettlementSection : IReportSection
 			}
 			LandTraits traits = survey.TraitsOf(settlement.TileId);
 			string biome = survey.Layer[settlement.TileId].PrimaryBiome.defName;
+			if (!survey.RulesOf(settlement.Faction.def).Allows(survey.Layer[settlement.TileId]))
+			{
+				onForbiddenLand++;
+			}
 			settled.Add(traits, biome);
 			tally.Land.Add(traits, biome);
 			hash = Fingerprint.Add(hash, settlement.TileId);
@@ -206,6 +211,9 @@ public class SettlementSection : IReportSection
 		writer.Property("closest", closest);
 		writer.Property("kinShare", kinShare);
 		writer.Property("kinByChance", kinByChance);
+		
+		// Towns where a mod's rules for their faction do not let them be, which has to stay at zero
+		writer.Property("onForbiddenLand", onForbiddenLand);
 		
 		// The share of settlements on every kind of land, against the share of the land itself
 		writer.BeginObject("settled");

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The same world twice in a row, then both worlds again in a new game and in the opposite order. A seed has to give the same settlements and roads every time. -->
+<!-- The same worlds over and over, then once more in a new game and in the opposite order. A seed has to give the same settlements and roads every time. The full planet is made so often because the game's faction step once came out otherwise on it about every third time. -->
 <TestJob>
 	<profile>rails</profile>
 	<checkReversedOrder>true</checkReversedOrder>
@@ -14,6 +14,12 @@
 			<name>ember-30</name>
 			<seed>ember</seed>
 			<coverage>0.3</coverage>
+		</li>
+		<li>
+			<name>ember-100</name>
+			<seed>ember</seed>
+			<coverage>1.0</coverage>
+			<repeats>8</repeats>
 		</li>
 	</worlds>
 </TestJob>

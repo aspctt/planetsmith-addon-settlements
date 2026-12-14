@@ -33,7 +33,7 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 6.0529766,
+			"seconds": 4.88715,
 			"planetsmithMilliseconds": 186,
 			"passes": [
 				{
@@ -54,7 +54,7 @@
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 15
+					"milliseconds": 14
 				},
 				{
 					"pass": "Continentality",
@@ -66,7 +66,7 @@
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 6
+					"milliseconds": 7
 				},
 				{
 					"pass": "Monsoon",
@@ -803,7 +803,7 @@
 			"bannedBiomeTiles": 0,
 			"roundTrip": {
 				"isChecked": true,
-				"seconds": 1.4378113,
+				"seconds": 1.2606319,
 				"tilesChecked": 119904,
 				"tilesChanged": 0,
 				"elevation": 0,
@@ -841,6 +841,7 @@
 				"closest": 1.7952665,
 				"kinShare": 0.17508417,
 				"kinByChance": 0.12615956,
+				"onForbiddenLand": 0,
 				"settled": {
 					"river": 0.04040404,
 					"seaCoast": 0.04040404,
@@ -1064,12 +1065,13 @@
 				"linksOnWater": 24,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 107,
+				"roadlessTownsOnRoad": 0,
 				"trips": {
 					"count": 111,
 					"medianLinks": 105,
 					"medianDetour": 1.4359028,
 					"changesPer100Links": 3.637219,
-					"climbingTwice": 0.6666667
+					"climbingTwice": 0.6036036
 				},
 				"kinds": [
 					{
@@ -1078,7 +1080,7 @@
 						"pieces": 28,
 						"shortPieces": 7,
 						"shortest": 2,
-						"median": 15,
+						"median": 14,
 						"longest": 64,
 						"endsAtSettlement": 25,
 						"endsAtJunction": 17,
@@ -1091,7 +1093,7 @@
 						"pieces": 32,
 						"shortPieces": 5,
 						"shortest": 2,
-						"median": 18,
+						"median": 16.5,
 						"longest": 63,
 						"endsAtSettlement": 18,
 						"endsAtJunction": 20,
@@ -1138,11 +1140,11 @@
 					"farthest90": 9999
 				},
 				"byRoad": {
-					"factionsWithin5": 5.716,
-					"factionsWithin10": 6.8433332,
+					"factionsWithin5": 5.708,
+					"factionsWithin10": 6.840667,
 					"factionsWithin15": 6.978,
 					"reachingAll": 0.85333335,
-					"medianFarthest": 6.3525,
+					"medianFarthest": 6.39375,
 					"farthest90": 9999
 				}
 			},
@@ -1170,8 +1172,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 2.169983,
-			"planetsmithMilliseconds": 95,
+			"seconds": 2.0235424,
+			"planetsmithMilliseconds": 81,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -1179,19 +1181,19 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 3
+					"milliseconds": 4
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 6
+					"milliseconds": 5
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 23
+					"milliseconds": 21
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 13
+					"milliseconds": 14
 				},
 				{
 					"pass": "Continentality",
@@ -1219,7 +1221,7 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 12
+					"milliseconds": 5
 				},
 				{
 					"pass": "BasinLakes",
@@ -1231,7 +1233,7 @@
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 25
+					"milliseconds": 19
 				}
 			],
 			"tileFingerprint": "0666435b30d87dae",
@@ -1962,6 +1964,7 @@
 				"closest": 1.709435,
 				"kinShare": 0.16666667,
 				"kinByChance": 0.123290546,
+				"onForbiddenLand": 0,
 				"settled": {
 					"river": 0.030612245,
 					"seaCoast": 0.040816326,
@@ -2185,12 +2188,13 @@
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
+				"roadlessTownsOnRoad": 0,
 				"trips": {
 					"count": 280,
 					"medianLinks": 215.5,
 					"medianDetour": 1.7902042,
 					"changesPer100Links": 3.8045871,
-					"climbingTwice": 0.875
+					"climbingTwice": 0.8428571
 				},
 				"kinds": [
 					{
@@ -2212,7 +2216,7 @@
 						"pieces": 28,
 						"shortPieces": 8,
 						"shortest": 2,
-						"median": 18,
+						"median": 17.5,
 						"longest": 90,
 						"endsAtSettlement": 21,
 						"endsAtJunction": 16,
@@ -2225,7 +2229,7 @@
 						"pieces": 30,
 						"shortPieces": 4,
 						"shortest": 3,
-						"median": 22,
+						"median": 20,
 						"longest": 74,
 						"endsAtSettlement": 18,
 						"endsAtJunction": 18,
@@ -2298,8 +2302,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 1.8784198,
-			"planetsmithMilliseconds": 102,
+			"seconds": 1.8610926,
+			"planetsmithMilliseconds": 88,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -2311,7 +2315,7 @@
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 7
+					"milliseconds": 8
 				},
 				{
 					"pass": "Orography",
@@ -2323,11 +2327,11 @@
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 5
+					"milliseconds": 6
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 2
+					"milliseconds": 3
 				},
 				{
 					"pass": "Seasonality",
@@ -2351,15 +2355,15 @@
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 18
+					"milliseconds": 0
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 4
+					"milliseconds": 3
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 14
+					"milliseconds": 16
 				}
 			],
 			"tileFingerprint": "e730f2931b824cdd",
@@ -3150,6 +3154,7 @@
 				"closest": 3.0856197,
 				"kinShare": 0.14432989,
 				"kinByChance": 0.12564433,
+				"onForbiddenLand": 0,
 				"settled": {
 					"river": 0.041237112,
 					"seaCoast": 0.06185567,
@@ -3368,12 +3373,13 @@
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 22,
+				"roadlessTownsOnRoad": 0,
 				"trips": {
 					"count": 217,
 					"medianLinks": 231,
 					"medianDetour": 1.6965393,
 					"changesPer100Links": 2.5142288,
-					"climbingTwice": 0.77880186
+					"climbingTwice": 0.70046085
 				},
 				"kinds": [
 					{
@@ -3395,7 +3401,7 @@
 						"pieces": 32,
 						"shortPieces": 4,
 						"shortest": 3,
-						"median": 21,
+						"median": 19.5,
 						"longest": 96,
 						"endsAtSettlement": 18,
 						"endsAtJunction": 23,
@@ -3408,7 +3414,7 @@
 						"pieces": 32,
 						"shortPieces": 4,
 						"shortest": 3,
-						"median": 16,
+						"median": 15.5,
 						"longest": 152,
 						"endsAtSettlement": 17,
 						"endsAtJunction": 22,
@@ -3421,7 +3427,7 @@
 						"pieces": 2,
 						"shortPieces": 0,
 						"shortest": 31,
-						"median": 144,
+						"median": 87.5,
 						"longest": 144,
 						"endsAtSettlement": 0,
 						"endsAtJunction": 0,
@@ -3442,7 +3448,7 @@
 					"farthest90": 10.18875
 				},
 				"byRoad": {
-					"factionsWithin5": 6.716,
+					"factionsWithin5": 6.714667,
 					"factionsWithin10": 7.918,
 					"factionsWithin15": 7.934,
 					"reachingAll": 0.9913333,
@@ -3468,8 +3474,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 10.528116,
-			"planetsmithMilliseconds": 519,
+			"seconds": 10.705053,
+			"planetsmithMilliseconds": 504,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -3481,19 +3487,19 @@
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 30
+					"milliseconds": 31
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 127
+					"milliseconds": 116
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 98
+					"milliseconds": 95
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 36
+					"milliseconds": 38
 				},
 				{
 					"pass": "OceanCurrents",
@@ -3505,7 +3511,7 @@
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 10
+					"milliseconds": 11
 				},
 				{
 					"pass": "RainfallTotal",
@@ -3517,7 +3523,7 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 52
+					"milliseconds": 53
 				},
 				{
 					"pass": "BasinLakes",
@@ -3525,11 +3531,11 @@
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 34
+					"milliseconds": 32
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 71
+					"milliseconds": 67
 				}
 			],
 			"tileFingerprint": "29ba9599ee1fc879",
@@ -4464,6 +4470,7 @@
 				"closest": 1.665638,
 				"kinShare": 0.12296297,
 				"kinByChance": 0.12509775,
+				"onForbiddenLand": 0,
 				"settled": {
 					"river": 0.062222224,
 					"seaCoast": 0.024444444,
@@ -4692,12 +4699,13 @@
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 349,
+				"roadlessTownsOnRoad": 0,
 				"trips": {
 					"count": 243,
 					"medianLinks": 800,
 					"medianDetour": 2.2288444,
 					"changesPer100Links": 2.1658988,
-					"climbingTwice": 0.9259259
+					"climbingTwice": 0.909465
 				},
 				"kinds": [
 					{
@@ -4779,7 +4787,7 @@
 					"farthest90": 14.685
 				},
 				"byRoad": {
-					"factionsWithin5": 5.984667,
+					"factionsWithin5": 5.9826665,
 					"factionsWithin10": 7.708667,
 					"factionsWithin15": 7.824,
 					"reachingAll": 0.9626667,
@@ -4805,8 +4813,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 10.623917,
-			"planetsmithMilliseconds": 477,
+			"seconds": 10.669496,
+			"planetsmithMilliseconds": 460,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -4818,15 +4826,15 @@
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 32
+					"milliseconds": 31
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 114
+					"milliseconds": 105
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 91
+					"milliseconds": 84
 				},
 				{
 					"pass": "Continentality",
@@ -4834,7 +4842,7 @@
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 23
+					"milliseconds": 22
 				},
 				{
 					"pass": "Seasonality",
@@ -4842,7 +4850,7 @@
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 9
+					"milliseconds": 10
 				},
 				{
 					"pass": "RainfallTotal",
@@ -4854,19 +4862,19 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 43
+					"milliseconds": 42
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 9
+					"milliseconds": 8
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 27
+					"milliseconds": 28
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 69
+					"milliseconds": 70
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -5757,6 +5765,7 @@
 				"closest": 1.656879,
 				"kinShare": 0.12840985,
 				"kinByChance": 0.12392015,
+				"onForbiddenLand": 0,
 				"settled": {
 					"river": 0.045908183,
 					"seaCoast": 0.045908183,
@@ -5995,12 +6004,13 @@
 				"linksOnWater": 99,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 444,
+				"roadlessTownsOnRoad": 0,
 				"trips": {
 					"count": 107,
 					"medianLinks": 535,
 					"medianDetour": 1.9133307,
 					"changesPer100Links": 3.5015657,
-					"climbingTwice": 0.9626168
+					"climbingTwice": 0.94392526
 				},
 				"kinds": [
 					{
@@ -6048,7 +6058,7 @@
 						"pieces": 18,
 						"shortPieces": 1,
 						"shortest": 5,
-						"median": 155,
+						"median": 153,
 						"longest": 493,
 						"endsAtSettlement": 0,
 						"endsAtJunction": 1,
@@ -6082,7 +6092,7 @@
 					"farthest90": 11.9625
 				},
 				"byRoad": {
-					"factionsWithin5": 6.469333,
+					"factionsWithin5": 6.468,
 					"factionsWithin10": 7.686,
 					"factionsWithin15": 7.719333,
 					"reachingAll": 0.95,
@@ -6108,8 +6118,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 11.227913,
-			"planetsmithMilliseconds": 581,
+			"seconds": 11.367322,
+			"planetsmithMilliseconds": 608,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -6117,19 +6127,19 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 15
+					"milliseconds": 16
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 25
+					"milliseconds": 26
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 123
+					"milliseconds": 133
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 86
+					"milliseconds": 91
 				},
 				{
 					"pass": "Continentality",
@@ -6137,15 +6147,15 @@
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 22
+					"milliseconds": 23
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 11
+					"milliseconds": 10
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 11
+					"milliseconds": 10
 				},
 				{
 					"pass": "RainfallTotal",
@@ -6157,19 +6167,19 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 49
+					"milliseconds": 53
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 98
+					"milliseconds": 101
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 33
+					"milliseconds": 35
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 71
+					"milliseconds": 73
 				}
 			],
 			"tileFingerprint": "52a8510cd99419dd",
@@ -7084,6 +7094,7 @@
 				"closest": 1.7480465,
 				"kinShare": 0.12950699,
 				"kinByChance": 0.12352264,
+				"onForbiddenLand": 0,
 				"settled": {
 					"river": 0.050772626,
 					"seaCoast": 0.030905077,
@@ -7322,12 +7333,13 @@
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 242,
+				"roadlessTownsOnRoad": 0,
 				"trips": {
 					"count": 174,
 					"medianLinks": 416,
 					"medianDetour": 1.7800626,
 					"changesPer100Links": 3.3039842,
-					"climbingTwice": 0.94827586
+					"climbingTwice": 0.9310345
 				},
 				"kinds": [
 					{
@@ -7375,7 +7387,7 @@
 						"pieces": 26,
 						"shortPieces": 1,
 						"shortest": 4,
-						"median": 121,
+						"median": 109,
 						"longest": 650,
 						"endsAtSettlement": 0,
 						"endsAtJunction": 5,
@@ -7409,8 +7421,8 @@
 					"farthest90": 14.97375
 				},
 				"byRoad": {
-					"factionsWithin5": 6.058,
-					"factionsWithin10": 7.78,
+					"factionsWithin5": 6.0573335,
+					"factionsWithin10": 7.7786665,
 					"factionsWithin15": 7.932,
 					"reachingAll": 0.98333335,
 					"medianFarthest": 6.290625,

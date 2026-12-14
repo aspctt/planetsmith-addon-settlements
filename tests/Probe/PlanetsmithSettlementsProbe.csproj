@@ -26,11 +26,13 @@
 	</PropertyGroup>
 
 	<!--
-		The addon's own view of the tiles, taken in as source. The probe also measures worlds
-		made without the addon, so it cannot lean on its DLL.
+		The addon's own view of the tiles and of Vanilla Expanded Framework's rules, taken in as
+		source. The probe also measures worlds made without the addon, so it cannot lean on
+		its DLL.
 	-->
 	<ItemGroup>
 		<Compile Include="..\..\src\Tiles\TileGraph.cs" Link="Tiles\TileGraph.cs" />
+		<Compile Include="..\..\src\Compatibility\VanillaExpandedFramework.cs" Link="Compatibility\VanillaExpandedFramework.cs" />
 	</ItemGroup>
 
 	<!--

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings that stretch the addon: hardly any people and very many, a frozen and a scorching planet, a world without the Empire and planets of other sizes. -->
+<!-- Settings that stretch the addon: hardly any people and very many, a frozen and a scorching planet, a world without the Empire, planets of other sizes and a small one with hardly anybody on it. A nudist tribe has to find its warm winters. -->
 <TestJob>
 	<profile>rails</profile>
 	<worlds>
@@ -64,6 +64,21 @@
 			<seed>ember</seed>
 			<coverage>1.0</coverage>
 			<planetSize>5</planetSize>
+		</li>
+		<li>
+			<name>small-and-empty</name>
+			<seed>ember</seed>
+			<coverage>1.0</coverage>
+			<planetSize>7</planetSize>
+			<population>AlmostNone</population>
+		</li>
+		<li>
+			<name>nudists</name>
+			<seed>gray</seed>
+			<coverage>1.0</coverage>
+			<withFactions>
+				<li>NudistTribe</li>
+			</withFactions>
 		</li>
 	</worlds>
 </TestJob>

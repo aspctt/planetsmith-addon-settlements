@@ -96,7 +96,10 @@ public class TravelSection : IReportSection
 		return ticks;
 	}
 	
-	/// <summary>What the road from a tile to each of its neighbours does to the time, 1 without one.</summary>
+	/// <summary>
+	/// What the road from a tile to each of its neighbours does to the time, 1 without one. The game
+	/// asks the tile a caravan leaves, and a biome without roads keeps any it has to itself.
+	/// </summary>
 	private static float[] RoadMultipliers(WorldSurvey survey)
 	{
 		float[] multipliers = new float[survey.Graph.EntryCount];
@@ -104,8 +107,17 @@ public class TravelSection : IReportSection
 		foreach (RoadLink link in survey.Roads)
 		{
 			float multiplier = DefDatabase<RoadDef>.GetNamed(link.Road).movementCostMultiplier;
-			multipliers[survey.Graph.FindEntry(link.First, link.Second)] = multiplier;
-			multipliers[survey.Graph.FindEntry(link.Second, link.First)] = multiplier;
+			
+			// The walk goes backwards, so the entry from a tile to its neighbour stands for leaving
+			// the neighbour
+			if (survey.Layer[link.First].PrimaryBiome.allowRoads)
+			{
+				multipliers[survey.Graph.FindEntry(link.Second, link.First)] = multiplier;
+			}
+			if (survey.Layer[link.Second].PrimaryBiome.allowRoads)
+			{
+				multipliers[survey.Graph.FindEntry(link.First, link.Second)] = multiplier;
+			}
 		}
 		return multipliers;
 	}

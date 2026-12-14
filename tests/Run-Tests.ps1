@@ -40,6 +40,10 @@ Import-Module (Join-Path $PlanetsmithDir "tests\Harness.psm1") -Force
 #### Constants
 
 $REPO_ROOT = Split-Path $PSScriptRoot -Parent
+
+# Full paths, since a build reads a relative one from its project's folder
+$BUILD_PATHS = "-p:PlanetsmithDir=$((Resolve-Path $PlanetsmithDir).Path)", "-p:RimWorldDir=$((Resolve-Path $GameDir).Path)"
+
 $ADDON_ID = "aspctt.planetsmithaddonsettlements"
 $ADDON_TEST_ID = "aspctt.planetsmithaddonsettlements.testbuild"
 
@@ -52,6 +56,14 @@ $LIST_KEYS = @{ biomes = "biome"; factions = "faction"; kinds = "road" }
 # an absolute amount for shares close to nothing
 $RELATIVE_TOLERANCE = 0.05
 $ABSOLUTE_TOLERANCE = 0.01
+
+# The kinds of road that need telling apart here
+$HIGHWAY = "AncientAsphaltHighway"
+$SHORT_ROADS = "DirtPath", "DirtRoad"
+
+# How many fewer starts may reach every faction than in the game's own world. A colony lives off
+# its neighbours, so gathering factions into regions must not cost more than this.
+$REACH_MARGIN = 0.10
 
 #### Private Functions
 
@@ -97,18 +109,70 @@ function Compare-World($Old, $New) {
 	}
 }
 
-# Reports roads no world should have, whoever laid them, and returns whether there were none
-function Test-Worlds($Worlds) {
+# Reports what no world should have, and returns whether there was nothing. The game's own worlds
+# only have to come out whole. The addon's also have to keep its promises.
+function Test-Worlds($Worlds, [bool]$IsAddonActive) {
 	$isSound = $true
 	foreach ($world in $Worlds) {
-		foreach ($fault in "brokenLinks", "linksOnImpassable") {
-			if ($world.roads.$fault -gt 0) {
-				Write-Host "$($world.name) #$($world.repeat): $fault $($world.roads.$fault)." -ForegroundColor Red
-				$isSound = $false
+		$faults = [ordered]@{
+			"links known to only one of their tiles" = $world.roads.brokenLinks
+			"links over impassable ground" = $world.roads.linksOnImpassable
+		}
+		if ($IsAddonActive) {
+			$faults["links over water"] = $world.roads.linksOnWater
+			$faults["links in biomes without roads"] = $world.roads.hiddenLinks
+			$faults["roads into towns that want none"] = $world.roads.roadlessTownsOnRoad
+			$faults["towns on land their faction's rules forbid"] = $world.settlements.onForbiddenLand
+			
+			# Only a highway may run out in the wild, and only paths and dirt roads may be short
+			foreach ($kind in $world.roads.kinds) {
+				if ($kind.road -ne $HIGHWAY) {
+					$faults["$($kind.road) ends in the wild"] = $kind.endsInTheWild
+				}
+				if ($SHORT_ROADS -notcontains $kind.road) {
+					$faults["short pieces of $($kind.road)"] = $kind.shortPieces
+				}
 			}
+		}
+		foreach ($fault in $faults.GetEnumerator() | Where-Object Value -gt 0) {
+			Write-Host "$($world.name) #$($world.repeat): $($fault.Value) $($fault.Key)." -ForegroundColor Red
+			$isSound = $false
 		}
 		if ($world.PSObject.Properties["reload"] -and -not ($world.reload.settlementsKept -and $world.reload.roadsKept)) {
 			Write-Host "$($world.name) #$($world.repeat): settlements or roads changed over a save, with $($world.reload.linksBefore) links before and $($world.reload.linksAfter) after." -ForegroundColor Red
+			$isSound = $false
+		}
+	}
+	return $isSound
+}
+
+# Reports a world the addon left to the game, and returns whether there was none
+# Its patches go on while the game loads, before anybody watches for errors. Without them every
+# world would be the game's own and pass.
+function Test-AddonActivity($Worlds, [string]$LogPath) {
+	$log = Get-Content $LogPath
+	$count = @($Worlds).Count
+	$isSound = $true
+	foreach ($line in "Loaded and patched", "Chose the land for [1-9]", "Joined \d+ settlements") {
+		$expected = $line -eq "Loaded and patched" ? 1 : $count
+		$found = @($log | Select-String "\[Planetsmith - Settlements Addon\] $line").Count
+		if ($found -lt $expected) {
+			Write-Host "The log says '$line' $found times, and should $expected times. The addon left something to the game." -ForegroundColor Red
+			$isSound = $false
+		}
+	}
+	return $isSound
+}
+
+# Reports worlds where factions are much harder to reach than in the game's own, which the game
+# job recorded, and returns whether there were none
+function Test-Reach($Worlds) {
+	$game = Get-Content (Join-Path $PSScriptRoot "baselines\game.json") -Raw | ConvertFrom-Json
+	$isSound = $true
+	foreach ($world in $Worlds | Where-Object repeat -eq 1) {
+		$own = $game.worlds | Where-Object { $_.tileFingerprint -eq $world.tileFingerprint -and $_.travel.factions -eq $world.travel.factions } | Select-Object -First 1
+		if ($own -and $world.travel.offRoad.reachingAll -lt $own.travel.offRoad.reachingAll - $REACH_MARGIN) {
+			Write-Host "$($world.name): $(Format-Share $world.travel.offRoad.reachingAll) of the starts reach every faction within 15 days, against $(Format-Share $own.travel.offRoad.reachingAll) in the game's own world." -ForegroundColor Red
 			$isSound = $false
 		}
 	}
@@ -147,7 +211,8 @@ function Show-Worlds($Worlds) {
 		@{ Label = "Passed through"; Expression = { Format-Share $_.roads.settlementsPassedThrough } },
 		@{ Label = "Dead ends"; Expression = { $_.roads.deadEnds } },
 		@{ Label = "In the wild"; Expression = { $_.roads.deadEndsInTheWild } },
-		@{ Label = "Trip"; Expression = { "{0:F0}" -f $_.roads.trips.medianLinks } },
+		@{ Label = "Trips"; Expression = { $_.roads.trips.count } },
+		@{ Label = "Length"; Expression = { "{0:F0}" -f $_.roads.trips.medianLinks } },
 		@{ Label = "Changes/100"; Expression = { "{0:F1}" -f $_.roads.trips.changesPer100Links } },
 		@{ Label = "Climbs twice"; Expression = { Format-Share $_.roads.trips.climbingTwice } },
 		@{ Label = "Detour"; Expression = { "{0:F2}" -f $_.roads.trips.medianDetour } }
@@ -184,8 +249,8 @@ Assert-CanRun
 # The probe references the runner, which Planetsmith's part builds.
 Write-Step "Building"
 Install-Planetsmith $harness
-Invoke-Build (Join-Path $REPO_ROOT "src\PlanetsmithSettlements.csproj")
-Invoke-Build (Join-Path $PSScriptRoot "Probe\PlanetsmithSettlementsProbe.csproj")
+Invoke-Build (Join-Path $REPO_ROOT "src\PlanetsmithSettlements.csproj") $BUILD_PATHS
+Invoke-Build (Join-Path $PSScriptRoot "Probe\PlanetsmithSettlementsProbe.csproj") $BUILD_PATHS
 Install-TestBuild $harness (Join-Path $REPO_ROOT "Mod") "planetsmith-settlements-test-build" $ADDON_ID $ADDON_TEST_ID
 Install-TestMod $harness (Join-Path $PSScriptRoot "ProbeMod") "planetsmith-settlements-test-probe"
 
@@ -197,7 +262,11 @@ $results = Invoke-Job $harness $jobDocument "Player.log"
 $resultsCopy = Save-Results $harness $resultsName
 $isFailed = -not (Test-Run $results)
 Show-Worlds $results.worlds
-if (-not (Test-Worlds $results.worlds)) {
+$isAddonActive = $results.mods -contains $ADDON_TEST_ID
+if (-not (Test-Worlds $results.worlds $isAddonActive)) {
+	$isFailed = $true
+}
+if ($isAddonActive -and -not ((Test-AddonActivity $results.worlds (Join-Path $harness.OutputRoot "Player.log")) -and (Test-Reach $results.worlds))) {
 	$isFailed = $true
 }
 
@@ -219,7 +288,7 @@ if ($jobDocument.SelectSingleNode("/TestJob/checkReversedOrder")?.InnerText -eq 
 	Write-Step "Starting RimWorld again, with the worlds in the opposite order"
 	$reversedResults = Invoke-Job $harness (Get-ReversedJob $jobDocument) "Player-reversed.log"
 	Save-Results $harness "$resultsName-reversed" | Out-Null
-	if (-not (Test-Run $reversedResults) -or -not (Test-Worlds $reversedResults.worlds)) {
+	if (-not (Test-Run $reversedResults) -or -not (Test-Worlds $reversedResults.worlds $isAddonActive)) {
 		$isFailed = $true
 	}
 	foreach ($world in $results.worlds | Where-Object repeat -eq 1) {
@@ -263,8 +332,8 @@ else {
 	Write-Host "No baseline for '$Job' yet." -ForegroundColor Yellow
 }
 
-# Keep this run as the baseline when asked, or when there is none yet
-if ($results.isComplete -and ($UpdateBaseline -or -not (Test-Path $baselinePath))) {
+# Keep this run as the baseline when asked, or when there is none yet and nothing is wrong with it
+if ($results.isComplete -and -not ($isFailed -and -not $UpdateBaseline) -and ($UpdateBaseline -or -not (Test-Path $baselinePath))) {
 	Copy-Item $resultsCopy $baselinePath -Force
 	Write-Host "Saved as the baseline for '$Job'."
 }

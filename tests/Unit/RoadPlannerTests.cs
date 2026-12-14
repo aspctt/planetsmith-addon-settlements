@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using PlanetsmithSettlements.Roads;
+using PlanetsmithSettlements.Tiles;
 
 namespace PlanetsmithSettlements.UnitTests;
 
@@ -25,11 +26,16 @@ public class RoadPlannerTests
 	
 	private static (int, int) PairOf(PlannedRoad road) => (Math.Min(road.First, road.Second), Math.Max(road.First, road.Second));
 	
+	/// <summary>How many ways by road there are from every tile. A railway is none.</summary>
 	private static Dictionary<int, int> CountLinks(RoadPlanner plan)
 	{
 		Dictionary<int, int> links = new();
 		foreach (PlannedRoad road in plan.Roads)
 		{
+			if (road.Tier == RoadTier.Rail)
+			{
+				continue;
+			}
 			links[road.First] = links.GetValueOrDefault(road.First) + 1;
 			links[road.Second] = links.GetValueOrDefault(road.Second) + 1;
 		}
@@ -70,6 +76,64 @@ public class RoadPlannerTests
 		foreach ((int tileId, int count) in CountLinks(plan))
 		{
 			Assert.That(count > 1 || ends.Contains(tileId), $"A road ends on tile {tileId} for no reason.");
+		}
+	}
+	
+	[Test]
+	public void TheRoadsOfAPlainHangTogether([Range(1, 8)] int seed)
+	{
+		// A town a highway went past used to stay a few tiles away from it, with all that lay beyond
+		FlatLand land = new(SIZE, SIZE);
+		List<RoadTown> towns = land.Scatter(TOWNS, ROOM, seed, 8);
+		RoadPlanner plan = land.Plan(towns, seed, true);
+		TileGroups groups = new(land.Graph.TileCount);
+		foreach (PlannedRoad road in plan.Roads)
+		{
+			if (road.Tier != RoadTier.Rail)
+			{
+				groups.Join(road.First, road.Second);
+			}
+		}
+		Dictionary<int, int> links = CountLinks(plan);
+		int first = plan.Roads[0].First;
+		foreach (RoadTown town in towns)
+		{
+			Assert.That(!links.ContainsKey(town.TileId) || groups.AreJoined(first, town.TileId), $"The town on tile {town.TileId} has a road that leads nowhere else.");
+		}
+	}
+	
+	[Test]
+	public void RailwaysNeverTurnSharply([Range(1, 8)] int seed)
+	{
+		// Next to each other around a tile, two ways make a bend no train could take
+		FlatLand land = new(SIZE, SIZE);
+		List<RoadTown> towns = land.Scatter(TOWNS, ROOM, seed);
+		HashSet<int> stations = new();
+		foreach (RoadTown town in towns)
+		{
+			stations.Add(town.TileId);
+		}
+		Dictionary<int, List<int>> ways = new();
+		foreach (PlannedRoad road in land.Plan(towns, seed, true).Roads)
+		{
+			if (road.Tier != RoadTier.Rail)
+			{
+				continue;
+			}
+			foreach ((int tileId, int neighbor) in new[] { (road.First, road.Second), (road.Second, road.First) })
+			{
+				if (!ways.TryGetValue(tileId, out List<int>? list))
+				{
+					ways[tileId] = list = new List<int>();
+				}
+				list.Add(neighbor);
+			}
+		}
+		Assert.That(ways, Is.Not.Empty);
+		foreach ((int tileId, List<int> list) in ways)
+		{
+			bool isBend = list.Count == 2 && !stations.Contains(tileId);
+			Assert.That(!isBend || land.Graph.FindEntry(list[0], list[1]) < 0, $"The railway on tile {tileId} turns back on itself.");
 		}
 	}
 	

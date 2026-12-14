@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The planets of the placement-mods job without the addon, to tell what the mods do from what the addon does. -->
+<TestJob>
+	<profile>game-placement-mods</profile>
+	<worlds>
+		<li>
+			<name>gray-30</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+		</li>
+		<li>
+			<name>ember-30</name>
+			<seed>ember</seed>
+			<coverage>0.3</coverage>
+		</li>
+		<li>
+			<name>gray-100</name>
+			<seed>gray</seed>
+			<coverage>1.0</coverage>
+		</li>
+	</worlds>
+</TestJob>
