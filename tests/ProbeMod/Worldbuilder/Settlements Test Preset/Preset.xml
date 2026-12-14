@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A Worldbuilder preset that brings settlements of its own. The probe fills it with some of the settlements of the world made before it. -->
+<worldPreset>
+	<name>Settlements Test Preset</name>
+	<description>Keeps the settlements of a world.</description>
+</worldPreset>

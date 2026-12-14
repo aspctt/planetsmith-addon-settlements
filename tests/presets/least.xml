@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every slider at its lowest, without railways. -->
+<planetsmithPreset>
+	<settings>
+		<addons>
+			<aspctt.planetsmithaddonsettlements>
+				<gathering>0</gathering>
+				<harshLand>0</harshLand>
+				<roadDensity>0.5</roadDensity>
+				<brokenHighways>0</brokenHighways>
+				<layRailways>False</layRailways>
+			</aspctt.planetsmithaddonsettlements>
+		</addons>
+	</settings>
+</planetsmithPreset>

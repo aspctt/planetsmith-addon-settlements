@@ -26,6 +26,7 @@ public static class ProbeStartup
 		report.sections.Add(new SettlementSection(survey));
 		report.sections.Add(new RoadSection(survey));
 		report.sections.Add(new TravelSection(survey));
+		PresetTowns.Fill();
 	}
 	
 	private static void OnWorldReloaded(World world, WorldReport report)

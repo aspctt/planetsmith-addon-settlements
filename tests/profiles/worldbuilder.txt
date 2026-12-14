@@ -1,0 +1,16 @@
+# The addon with Worldbuilder, which has two road sliders of its own and presets that can bring
+# settlements. Vanilla Expanded Framework is Worldbuilder's dependency.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+oskarpotocki.vanillafactionsexpanded.core
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+ferny.worldbuilder
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

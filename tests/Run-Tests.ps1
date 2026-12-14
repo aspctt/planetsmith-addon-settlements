@@ -61,6 +61,18 @@ $ABSOLUTE_TOLERANCE = 0.01
 $HIGHWAY = "AncientAsphaltHighway"
 $SHORT_ROADS = "DirtPath", "DirtRoad"
 
+# The presets that leave the settlements or the roads of a world to the game, and the one that
+# leaves it both
+$PRESETS_WITHOUT_SETTLEMENTS = "nothing", "roads-only"
+$PRESETS_WITHOUT_ROADS = "nothing", "settlements-only"
+$PRESET_WITHOUT_ADDON = "nothing"
+
+# The preset that gathers factions as closely as they go, which puts some out of reach by choice
+$PRESET_GATHERED = "most"
+
+# The mod that decides which of the game's own worlds another compares with, as it adds roads
+$RAILS_ID = "mlie.railsandroadsoftherim"
+
 # How many fewer starts may reach every faction than in the game's own world. A colony lives off
 # its neighbours, so gathering factions into regions must not cost more than this.
 $REACH_MARGIN = 0.10
@@ -121,11 +133,10 @@ function Test-Worlds($Worlds, [bool]$IsAddonActive) {
 			"links known to only one of their tiles" = $world.roads.brokenLinks
 			"links over impassable ground" = $world.roads.linksOnImpassable
 		}
-		if ($IsAddonActive) {
+		if ($IsAddonActive -and $world.preset -notin $PRESETS_WITHOUT_ROADS) {
 			$faults["links over water"] = $world.roads.linksOnWater
 			$faults["links in biomes without roads"] = $world.roads.hiddenLinks
 			$faults["roads into towns that want none"] = $world.roads.roadlessTownsOnRoad
-			$faults["towns on land their faction's rules forbid"] = $world.settlements.onForbiddenLand
 			
 			# Only a highway may run out in the wild, and only paths and dirt roads may be short
 			foreach ($kind in $world.roads.kinds) {
@@ -136,6 +147,9 @@ function Test-Worlds($Worlds, [bool]$IsAddonActive) {
 					$faults["short pieces of $($kind.road)"] = $kind.shortPieces
 				}
 			}
+		}
+		if ($IsAddonActive -and $world.preset -notin $PRESETS_WITHOUT_SETTLEMENTS) {
+			$faults["towns on land their faction's rules forbid"] = $world.settlements.onForbiddenLand
 		}
 		foreach ($fault in $faults.GetEnumerator() | Where-Object Value -gt 0) {
 			Write-Host "$($world.name) #$($world.repeat): $($fault.Value) $($fault.Key)." -ForegroundColor Red
@@ -149,18 +163,35 @@ function Test-Worlds($Worlds, [bool]$IsAddonActive) {
 	return $isSound
 }
 
-# Reports a world the addon left to the game, and returns whether there was none
-# Its patches go on while the game loads, before anybody watches for errors. Without them every
-# world would be the game's own and pass.
+# Reports a world the addon left to the game without being told to, and returns whether there was
+# none. Its patches go on while the game loads, before anybody watches for errors. Without them
+# every world would be the game's own and pass.
 function Test-AddonActivity($Worlds, [string]$LogPath) {
 	$log = Get-Content $LogPath
-	$count = @($Worlds).Count
+	$expectations = [ordered]@{
+		"Loaded and patched" = 1
+		"Chose the land for [1-9]" = @($Worlds | Where-Object preset -notin $PRESETS_WITHOUT_SETTLEMENTS).Count
+		"Joined \d+ settlements" = @($Worlds | Where-Object preset -notin $PRESETS_WITHOUT_ROADS).Count
+	}
 	$isSound = $true
-	foreach ($line in "Loaded and patched", "Chose the land for [1-9]", "Joined \d+ settlements") {
-		$expected = $line -eq "Loaded and patched" ? 1 : $count
-		$found = @($log | Select-String "\[Planetsmith - Settlements Addon\] $line").Count
-		if ($found -lt $expected) {
-			Write-Host "The log says '$line' $found times, and should $expected times. The addon left something to the game." -ForegroundColor Red
+	foreach ($expectation in $expectations.GetEnumerator()) {
+		$found = @($log | Select-String "\[Planetsmith - Settlements Addon\] $($expectation.Key)").Count
+		if ($found -ne $expectation.Value) {
+			Write-Host "The log says '$($expectation.Key)' $found times, and should $($expectation.Value) times. The addon did not do what it was set to." -ForegroundColor Red
+			$isSound = $false
+		}
+	}
+	return $isSound
+}
+
+# Reports worlds that differ from the game's own although the addon was switched off for them, and
+# returns whether there were none
+function Test-Unchanged($Worlds, [string]$GameJob) {
+	$game = Get-Content (Join-Path $PSScriptRoot "baselines\$GameJob.json") -Raw | ConvertFrom-Json
+	$isSound = $true
+	foreach ($world in $Worlds | Where-Object preset -eq $PRESET_WITHOUT_ADDON) {
+		if (-not ($game.worlds | Where-Object { $_.tileFingerprint -eq $world.tileFingerprint -and (Get-Fingerprint $_) -eq (Get-Fingerprint $world) })) {
+			Write-Host "$($world.name): not the world the game makes by itself, with the addon switched off." -ForegroundColor Red
 			$isSound = $false
 		}
 	}
@@ -173,7 +204,7 @@ function Test-AddonActivity($Worlds, [string]$LogPath) {
 function Test-Reach($Worlds) {
 	$game = Get-Content (Join-Path $PSScriptRoot "baselines\game.json") -Raw | ConvertFrom-Json
 	$isSound = $true
-	foreach ($world in $Worlds | Where-Object repeat -eq 1) {
+	foreach ($world in $Worlds | Where-Object { $_.repeat -eq 1 -and $_.preset -notin $PRESETS_WITHOUT_SETTLEMENTS -and $_.preset -ne $PRESET_GATHERED }) {
 		$own = $game.worlds | Where-Object { $_.tileFingerprint -eq $world.tileFingerprint -and $_.travel.factions -eq $world.travel.factions -and [math]::Abs($_.settlements.count - $world.settlements.count) -le $world.settlements.count * $SETTLEMENT_MARGIN } | Select-Object -First 1
 		if ($own -and $world.travel.offRoad.reachingAll -lt $own.travel.offRoad.reachingAll - $REACH_MARGIN) {
 			Write-Host "$($world.name): $(Format-Share $world.travel.offRoad.reachingAll) of the starts reach every faction within 15 days, against $(Format-Share $own.travel.offRoad.reachingAll) in the game's own world." -ForegroundColor Red
@@ -257,6 +288,7 @@ Invoke-Build (Join-Path $REPO_ROOT "src\PlanetsmithSettlements.csproj") $BUILD_P
 Invoke-Build (Join-Path $PSScriptRoot "Probe\PlanetsmithSettlementsProbe.csproj") $BUILD_PATHS
 Install-TestBuild $harness (Join-Path $REPO_ROOT "Mod") "planetsmith-settlements-test-build" $ADDON_ID $ADDON_TEST_ID
 Install-TestMod $harness (Join-Path $PSScriptRoot "ProbeMod") "planetsmith-settlements-test-probe"
+Install-Presets $harness
 
 # Run the job
 Write-Step "Running job '$Job' with profile '$($jobDocument.TestJob.profile)'"
@@ -270,8 +302,12 @@ $isAddonActive = $results.mods -contains $ADDON_TEST_ID
 if (-not (Test-Worlds $results.worlds $isAddonActive)) {
 	$isFailed = $true
 }
-if ($isAddonActive -and -not ((Test-AddonActivity $results.worlds (Join-Path $harness.OutputRoot "Player.log")) -and (Test-Reach $results.worlds))) {
-	$isFailed = $true
+if ($isAddonActive) {
+	$gameJob = $results.mods -contains $RAILS_ID ? "game-rails" : "game"
+	$checks = (Test-AddonActivity $results.worlds (Join-Path $harness.OutputRoot "Player.log")), (Test-Reach $results.worlds), (Test-Unchanged $results.worlds $gameJob)
+	if ($checks -contains $false) {
+		$isFailed = $true
+	}
 }
 
 # Check that repeats of a world came out identical

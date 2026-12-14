@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Both halves of the addon switched off, which has to leave the game's own world. -->
+<planetsmithPreset>
+	<settings>
+		<addons>
+			<aspctt.planetsmithaddonsettlements>
+				<placeSettlements>False</placeSettlements>
+				<layRoads>False</layRoads>
+			</aspctt.planetsmithaddonsettlements>
+		</addons>
+	</settings>
+</planetsmithPreset>

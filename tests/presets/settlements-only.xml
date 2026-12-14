@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The addon's settlements with the game's roads between them. -->
+<planetsmithPreset>
+	<settings>
+		<addons>
+			<aspctt.planetsmithaddonsettlements>
+				<layRoads>False</layRoads>
+			</aspctt.planetsmithaddonsettlements>
+		</addons>
+	</settings>
+</planetsmithPreset>

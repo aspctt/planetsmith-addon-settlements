@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A world with Worldbuilder, and the same one from a preset that keeps every second settlement of it. Roads that still went to the others would end in the wild. -->
+<TestJob>
+	<profile>worldbuilder</profile>
+	<worlds>
+		<li>
+			<name>own-towns</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+		</li>
+		<li>
+			<name>preset-towns</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+			<planetType>Settlements Test Preset</planetType>
+		</li>
+	</worlds>
+</TestJob>

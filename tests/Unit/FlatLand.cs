@@ -86,9 +86,12 @@ public class FlatLand
 	public RoadCosts Costs() => new((int[])road.Clone(), (int[])rail.Clone());
 	
 	/// <summary>Plans the roads between towns on this land, with or without railways.</summary>
-	public RoadPlanner Plan(List<RoadTown> towns, int seed, bool hasRails)
+	public RoadPlanner Plan(List<RoadTown> towns, int seed, bool hasRails) => Plan(towns, seed, new RoadOptions(1f, 1f, 0.5f, hasRails));
+	
+	/// <summary>Plans the roads between towns on this land as the player asked for them.</summary>
+	public RoadPlanner Plan(List<RoadTown> towns, int seed, RoadOptions options)
 	{
-		RoadPlanner planner = new(Graph, Costs(), null, towns, 1f, seed, hasRails);
+		RoadPlanner planner = new(Graph, Costs(), null, towns, 1f, seed, options);
 		planner.Plan();
 		return planner;
 	}

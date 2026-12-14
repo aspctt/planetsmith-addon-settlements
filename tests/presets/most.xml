@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every slider at its highest. -->
+<planetsmithPreset>
+	<settings>
+		<addons>
+			<aspctt.planetsmithaddonsettlements>
+				<gathering>1</gathering>
+				<harshLand>2</harshLand>
+				<roadDensity>2</roadDensity>
+				<brokenHighways>1</brokenHighways>
+			</aspctt.planetsmithaddonsettlements>
+		</addons>
+	</settings>
+</planetsmithPreset>

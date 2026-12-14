@@ -6,12 +6,14 @@
 ./tests/Run-Tests.ps1                 # the baseline job, three planets at two coverages
 ./tests/Run-Tests.ps1 -Job game       # the same planets without the addon
 ./tests/Run-Tests.ps1 -Job game-rails # the same with Rails and Roads of the Rim
+./tests/Run-Tests.ps1 -Job settings   # the settings at their ends, and each half of the addon off
 ./tests/Run-Tests.ps1 -UpdateBaseline # keep this run as the new baseline
 ```
 
 ## Layout
 
 - `jobs/` holds the jobs, each a mod profile and the worlds to make. The format is Planetsmith's.
+- `presets/` holds Planetsmith presets with the addon's settings in them, which a world in a job can name.
 - `profiles/` holds the mod lists, one package id per line in load order.
 - `baselines/` holds the last accepted result of each job. The first run of a job saves one.
 - `Probe/` is the source of the mod that measures the worlds, and `ProbeMod/` the mod folder it builds into. It works with and without the addon, so the game's own worlds can be measured the same way.
@@ -24,4 +26,4 @@ Settlements are counted by the land they are on, next to the share of that land 
 
 A piece is all the road of one kind that hangs together, and its length runs from end to end along the longest way through it. A trip goes by road between two random settlements. It climbs twice when it gets onto a greater road, off it and onto one again.
 
-Errors from any mod fail a run, and so do roads known to only one of their two tiles, roads over impassable ground and settlements or roads that a save does not bring back.
+A world made with the addon switched off in its preset has to be the very one the game job recorded. Errors from any mod fail a run, and so do roads known to only one of their two tiles, roads over impassable ground and settlements or roads that a save does not bring back.
