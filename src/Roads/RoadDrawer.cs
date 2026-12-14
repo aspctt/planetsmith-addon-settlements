@@ -20,43 +20,43 @@ namespace PlanetsmithSettlements.Roads;
 public sealed class RoadDrawer
 {
 	//// Constants
-
+	
 	// What a step along an existing road costs next to building it.
 	private const float REUSE_FACTOR = 0.3f;
-
+	
 	// What it adds to touch a tile that already has a road without being on it, which keeps new
 	// roads from brushing past old ones. Crossing a road is worth a longer way round to a railway.
 	private const int BESIDE_ROAD_COST = 10;
 	private const int CROSSING_COST = 120;
-
+	
 	// Trains bend gently: a turn of one side of the tile costs a little, a sharper one is out.
 	private const int TURN_COST = 15;
 	private const int SHARPEST_TURN = 2;
-
+	
 	// What it adds for a railway to run next to a road it does not cross.
 	private const int RAIL_NEAR_ROAD_COST = 25;
-
+	
 	// A tile of the game's planet never has more neighbours than this.
 	private const int MOST_NEIGHBORS = 6;
-
+	
 	private const int UNREACHED = int.MaxValue;
 	private const int NO_STATE = -1;
-
+	
 	//// References and State
-
+	
 	private readonly TileGraph graph;
 	private readonly RoadCosts costs;
 	private readonly TileFlood flood;
 	private readonly bool[] isTown;
-
+	
 	// The road on the way to each neighbour, one above its tier so that 0 is none.
 	private readonly byte[] roadByEntry;
 	private readonly byte[] linksAt;
 	private readonly List<PlannedRoad> roads = new();
-
+	
 	// The shortest each tier may be. A piece that comes out shorter goes down until it fits.
 	private readonly float[] shortestByTier;
-
+	
 	// The search for railways keeps a state for every tile and the neighbour it was entered
 	// from. Made when first needed, since most planets have none.
 	private int[]? railCosts;
@@ -64,16 +64,16 @@ public sealed class RoadDrawer
 	private bool[]? isNearRoad;
 	private readonly List<int> railTouched = new();
 	private readonly TileHeap railHeap = new();
-
+	
 	//// Private Functions
-
+	
 	private static bool IsRail(int road) => road - 1 == (int)RoadTier.Rail;
-
+	
 	private static int MeanPrice(int[] prices, int tileId, int neighbor)
 	{
 		return (prices[tileId] + prices[neighbor]) / 2;
 	}
-
+	
 	private void Paint(int first, int second, RoadTier tier)
 	{
 		byte road = (byte)((int)tier + 1);
@@ -83,7 +83,7 @@ public sealed class RoadDrawer
 		linksAt[second]++;
 		roads.Add(new PlannedRoad(first, second, tier));
 	}
-
+	
 	/// <summary>Cuts out the loops of a path that comes back to a tile it has been on.</summary>
 	private static List<int> CutLoops(List<int> path)
 	{
@@ -105,13 +105,13 @@ public sealed class RoadDrawer
 		}
 		return straight;
 	}
-
+	
 	/// <summary>The place of a tile among another's neighbours.</summary>
 	private int SideOf(int tileId, int neighbor)
 	{
 		return graph.FindEntry(tileId, neighbor) - graph.FirstEntry(tileId);
 	}
-
+	
 	/// <summary>What a step of railway costs, less than 0 where there is no way.</summary>
 	private int RailStepCost(int tileId, int neighbor, int entry)
 	{
@@ -131,7 +131,7 @@ public sealed class RoadDrawer
 		}
 		return isNearRoad![neighbor] ? cost + RAIL_NEAR_ROAD_COST : cost;
 	}
-
+	
 	private void ReachByRail(int state, int cost, int parent)
 	{
 		if (railCosts![state] == UNREACHED)
@@ -142,7 +142,7 @@ public sealed class RoadDrawer
 		railParents![state] = parent;
 		railHeap.Push(cost, state);
 	}
-
+	
 	/// <summary>Takes a railway one step on from a tile to every neighbour it can bend to.</summary>
 	private void GoOnByRail(int state, int cost)
 	{
@@ -173,9 +173,9 @@ public sealed class RoadDrawer
 			}
 		}
 	}
-
+	
 	//// Public API
-
+	
 	public RoadDrawer(TileGraph graph, RoadCosts costs, TileFlood flood, IReadOnlyList<int> towns, float[] shortestByTier)
 	{
 		this.graph = graph;
@@ -190,11 +190,11 @@ public sealed class RoadDrawer
 			isTown[tileId] = true;
 		}
 	}
-
+	
 	public IReadOnlyList<PlannedRoad> Roads => roads;
-
+	
 	public bool HasRoad(int tileId) => linksAt[tileId] > 0;
-
+	
 	/// <summary>The tiles of the cheapest road from one tile to the first the test accepts, or null without any.</summary>
 	public List<int>? FindRoad(int start, TileFlood.StopTest isGoal)
 	{
@@ -212,11 +212,11 @@ public sealed class RoadDrawer
 			}
 			return linksAt[neighbor] > 0 && !isTown[neighbor] ? cost + BESIDE_ROAD_COST : cost;
 		}
-
+		
 		int goal = flood.Search(start, StepCost, isGoal);
 		return goal < 0 ? null : flood.PathTo(goal);
 	}
-
+	
 	/// <summary>The same over ground that has no road at all, for one that is to strike out on its own.</summary>
 	public List<int>? FindNewRoad(int start, TileFlood.StopTest isGoal)
 	{
@@ -224,11 +224,11 @@ public sealed class RoadDrawer
 		{
 			return costs.Road[neighbor] <= 0 || linksAt[neighbor] > 0 ? -1 : MeanPrice(costs.Road, tileId, neighbor);
 		}
-
+		
 		int goal = flood.Search(start, StepCost, isGoal);
 		return goal < 0 ? null : flood.PathTo(goal);
 	}
-
+	
 	/// <summary>What a path costs to build from nothing.</summary>
 	public int PriceOf(List<int> path)
 	{
@@ -239,7 +239,7 @@ public sealed class RoadDrawer
 		}
 		return price;
 	}
-
+	
 	/// <summary>Looks at where the roads are, for railways to keep clear of. Call it once the roads they have to mind are drawn.</summary>
 	public void PrepareRails()
 	{
@@ -259,7 +259,7 @@ public sealed class RoadDrawer
 			}
 		}
 	}
-
+	
 	/// <summary>The tiles of the cheapest railway between two tiles that bends no sharper than trains can, or null without one.</summary>
 	public List<int>? FindRail(int start, int goal)
 	{
@@ -268,7 +268,7 @@ public sealed class RoadDrawer
 		{
 			throw new InvalidOperationException("The roads have to be read before any railway is laid.");
 		}
-
+		
 		// Clear what the search before touched
 		foreach (int state in railTouched)
 		{
@@ -276,7 +276,7 @@ public sealed class RoadDrawer
 		}
 		railTouched.Clear();
 		railHeap.Clear();
-
+		
 		// Leave in every direction
 		for (int entry = graph.FirstEntry(start); entry < graph.EndEntry(start); entry++)
 		{
@@ -287,7 +287,7 @@ public sealed class RoadDrawer
 				ReachByRail(neighbor * MOST_NEIGHBORS + SideOf(neighbor, start), step, NO_STATE);
 			}
 		}
-
+		
 		// Go on from each tile by the way it was entered
 		int end = NO_STATE;
 		while (railHeap.Count > 0 && end == NO_STATE)
@@ -310,7 +310,7 @@ public sealed class RoadDrawer
 		{
 			return null;
 		}
-
+		
 		// Read the way back
 		List<int> path = new();
 		for (int state = end; state != NO_STATE; state = railParents[state])
@@ -321,7 +321,7 @@ public sealed class RoadDrawer
 		path.Reverse();
 		return path;
 	}
-
+	
 	/// <summary>
 	/// Lays a road along a path, leaving alone what is there already. Every stretch between
 	/// existing roads is a road of its own, and goes down to the tier its length earns.
@@ -339,7 +339,7 @@ public sealed class RoadDrawer
 				start++;
 				continue;
 			}
-
+			
 			// Find where the new stretch ends and what it is worth
 			int end = start;
 			while (end < straight.Count - 1 && roadByEntry[graph.FindEntry(straight[end], straight[end + 1])] == 0)
@@ -358,7 +358,7 @@ public sealed class RoadDrawer
 			start = end;
 		}
 	}
-
+	
 	/// <summary>Carries an existing road on over new ground in its own tier, however short the new part is.</summary>
 	public void Extend(List<int> path, RoadTier tier)
 	{

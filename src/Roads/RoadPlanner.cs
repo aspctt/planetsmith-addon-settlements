@@ -23,36 +23,36 @@ namespace PlanetsmithSettlements.Roads;
 public sealed class RoadPlanner
 {
 	//// Constants
-
+	
 	private const int RUIN_PURPOSE = 41;
 	private const int BROKEN_PURPOSE = 42;
-
+	
 	// How much of the network each tier takes up, from paths to highways. Paths get whatever is
 	// left over.
 	private static readonly float[] NETWORK_SHARES = { 0f, 0.30f, 0.22f, 0.16f, 0.14f };
-
+	
 	// The shortest a line of each tier may be, the longest, and how far it may stray from a
 	// straight one, from paths up to highways and rails. Lengths are counted in the mean spacing
 	// of towns, so they fit any population.
 	private static readonly float[] SHORTEST_LINES = { 0f, 0.45f, 1.3f, 2.6f, 5f, 5f };
 	private static readonly float[] LONGEST_LINES = { float.MaxValue, float.MaxValue, float.MaxValue, 10f, 16f, 16f };
 	private static readonly float[] LARGEST_DETOURS = { 9f, 9f, 3f, 1.8f, 1.45f, 1.45f };
-
+	
 	// Highways and railways are long in plain tiles as well. The shortest one a planet allows is
 	// somewhere between the first two.
 	private const float LEAST_GREAT_LINE = 60f;
 	private const float MOST_LEAST_GREAT_LINE = 200f;
 	private const float LONGEST_GREAT_LINE = 600f;
-
+	
 	// Which part of the towns, the greatest first, the greater lines may end at.
 	private const float GREAT_TOWNS = 0.12f;
 	private const float ASPHALT_TOWNS = 0.4f;
-
+	
 	// How good a way through a third town has to be to make a direct road pointless. The higher,
 	// the fewer links stay.
 	private const float ROAD_DETOUR_EXPONENT = 3f;
 	private const float RAIL_DETOUR_EXPONENT = 8f;
-
+	
 	// The most a link may cost that keeps a single town connected, next to the link in the
 	// middle, and how much more for every doubling of the towns it serves.
 	private const float ROAD_TREE_LIMIT = 2.2f;
@@ -60,40 +60,40 @@ public sealed class RoadPlanner
 	private const float RAIL_TREE_LIMIT = 1.6f;
 	private const float RAIL_EXTRA_LIMIT = 0.8f;
 	private const float RAIL_TREE_GROWTH = 0.4f;
-
+	
 	// How much easier the busiest links are to travel than empty ones.
 	private const float ROAD_BUSY_DISCOUNT = 0.45f;
 	private const float RAIL_BUSY_DISCOUNT = 0.3f;
-
+	
 	// How much of the railway links that are worth having gets built.
 	private const float RAIL_NETWORK_SHARE = 0.7f;
-
+	
 	// A great road goes through a town on its way when that costs at most this much more than
 	// passing it by. Lesser ones always go through.
 	private const float HIGHWAY_DETOUR = 1.10f;
 	private const float ASPHALT_DETOUR = 1.15f;
-
+	
 	// How important the towns are falls off with their rank by this power, as it does on Earth.
 	private const float RANK_POWER = -0.8f;
-
+	
 	// How many highways run out at a dead city, out of those that could. The ones between two
 	// towns of the Empire are kept whole.
 	private const float BROKEN_SHARE = 0.5f;
-
+	
 	// How far past the last town a broken highway goes on, and how far its end is from any
 	// other town, in mean spacings.
 	private const float NEAREST_RUIN = 0.6f;
 	private const float FARTHEST_RUIN = 1.6f;
 	private const float RUIN_DISTANCE = 0.4f;
-
+	
 	// How far it may turn from where it was going, as the cosine of the angle.
 	private const float RUIN_DIRECTION = 0.25f;
-
+	
 	// What a tile of open plain costs, to turn costs into distances.
 	private const float PLAIN_COST = 100f;
-
+	
 	//// References and State
-
+	
 	private readonly TileGraph graph;
 	private readonly RoadCosts costs;
 	private readonly LandSurvey? land;
@@ -109,12 +109,12 @@ public sealed class RoadPlanner
 	private readonly float[] longestLines = new float[LONGEST_LINES.Length];
 	private readonly List<int> ruins = new();
 	private readonly int[] costToTown;
-
+	
 	/// <summary>How far one town is from the next on average, in tiles.</summary>
 	public readonly float Spacing;
-
+	
 	//// Private Functions
-
+	
 	/// <summary>Ranks the towns, the greatest first, and shares importance out by rank.</summary>
 	private void RankTowns()
 	{
@@ -123,13 +123,13 @@ public sealed class RoadPlanner
 		{
 			order[town] = town;
 		}
-
+		
 		int CompareByImportance(int first, int second)
 		{
 			int byImportance = towns[second].Importance.CompareTo(towns[first].Importance);
 			return byImportance != 0 ? byImportance : towns[first].TileId.CompareTo(towns[second].TileId);
 		}
-
+		
 		Array.Sort(order, CompareByImportance);
 		for (int rank = 0; rank < order.Length; rank++)
 		{
@@ -137,7 +137,7 @@ public sealed class RoadPlanner
 			importance[order[rank]] = MathF.Pow(rank + 1, RANK_POWER);
 		}
 	}
-
+	
 	/// <summary>
 	/// Works out how long lines have to be on this planet. Mods make planets with fewer and wider
 	/// tiles. Counted in tiles alone a highway there would go round half of the world, and
@@ -160,25 +160,25 @@ public sealed class RoadPlanner
 			}
 		}
 	}
-
+	
 	private RoadTierRules RulesFor(RoadTier tier, int[] tiles)
 	{
 		float DistanceBetween(int first, int second) => graph.DistanceInTiles(tiles[first], tiles[second]);
 		return new RoadTierRules(shortestLines[(int)tier], longestLines[(int)tier], LARGEST_DETOURS[(int)tier], DistanceBetween);
 	}
-
+	
 	private List<int>? FindRoadBetween(int firstTown, int secondTown)
 	{
 		int goal = townTiles[secondTown];
 		bool IsGoal(int tileId, int cost) => tileId == goal;
 		return drawer.FindRoad(townTiles[firstTown], IsGoal);
 	}
-
+	
 	private static void Append(List<int> path, List<int> leg)
 	{
 		path.AddRange(path.Count == 0 ? leg : leg.GetRange(1, leg.Count - 1));
 	}
-
+	
 	/// <summary>
 	/// Finds the tiles of a line from town to town. A great road leaves out a town on the way
 	/// when going through it would cost too much more than passing by.
@@ -196,7 +196,7 @@ public sealed class RoadPlanner
 			{
 				break;
 			}
-
+			
 			// See whether the next town is better reached without this one
 			if (stop < line.Count - 1 && largestDetour < float.MaxValue)
 			{
@@ -213,7 +213,7 @@ public sealed class RoadPlanner
 		}
 		return path.Count > 1 ? path : null;
 	}
-
+	
 	/// <summary>How good a place for a city a tile is, whoever built it.</summary>
 	private float RuinValueOf(int tileId)
 	{
@@ -223,7 +223,7 @@ public sealed class RoadPlanner
 		}
 		return 0.1f + Math.Max(land.ValueOf(LandKind.River, tileId), Math.Max(land.ValueOf(LandKind.Shore, tileId), land.ValueOf(LandKind.Farmland, tileId)));
 	}
-
+	
 	/// <summary>
 	/// Carries a highway on past its last town to a place worth a city with no city there. The
 	/// way keeps off other roads, or it would turn back along the highway it came from.
@@ -235,7 +235,7 @@ public sealed class RoadPlanner
 		int before = path[Math.Max(0, path.Count - 1 - (int)Spacing)];
 		Vector3 heading = (graph.CenterOf(town) - graph.CenterOf(before)).normalized;
 		int ruinSeed = TileRandom.SeedFor(seed, RUIN_PURPOSE + 100 * number);
-
+		
 		// Look over the land ahead for the best place
 		// The search goes on over everything in reach and only judges, so it never finds a goal.
 		int best = -1;
@@ -260,7 +260,7 @@ public sealed class RoadPlanner
 		{
 			return;
 		}
-
+		
 		// Build the road there
 		// It belongs to the highway, so it stays one however short it is by itself.
 		bool IsRuin(int tileId, int cost) => tileId == best;
@@ -271,7 +271,7 @@ public sealed class RoadPlanner
 			ruins.Add(best);
 		}
 	}
-
+	
 	/// <summary>Draws the highways and breaks some. Only one end ever is broken, and never one at a town of the Empire.</summary>
 	private void DrawHighways(List<TownLine> highways)
 	{
@@ -285,7 +285,7 @@ public sealed class RoadPlanner
 			{
 				line.Reverse();
 			}
-
+			
 			List<int>? path = FindLine(line, HIGHWAY_DETOUR);
 			if (path == null)
 			{
@@ -299,7 +299,7 @@ public sealed class RoadPlanner
 			}
 		}
 	}
-
+	
 	/// <summary>The greatest towns that could run a railway, the greatest first.</summary>
 	private List<int> PickStations()
 	{
@@ -318,7 +318,7 @@ public sealed class RoadPlanner
 		}
 		return stations;
 	}
-
+	
 	/// <summary>Plans and draws the railways, a network of their own between the greatest towns.</summary>
 	private void DrawRails()
 	{
@@ -337,7 +337,7 @@ public sealed class RoadPlanner
 			stationImportance[station] = importance[stations[station]];
 			isEnd[station] = true;
 		}
-
+		
 		// Plan the lines
 		TownGraph network = TownGraph.FromTiles(graph, flood, tiles, costs.Rail);
 		float median = network.MedianCost();
@@ -349,7 +349,7 @@ public sealed class RoadPlanner
 		{
 		}
 		List<TownLine> lines = network.TakeLines(RoadTier.Rail, RulesFor(RoadTier.Rail, tiles), network.TotalLength() * RAIL_NETWORK_SHARE, isEnd, MayJoin, OnTaken);
-
+		
 		// Draw them, each whole or not at all
 		drawer.PrepareRails();
 		foreach (TownLine line in lines)
@@ -371,7 +371,7 @@ public sealed class RoadPlanner
 			}
 		}
 	}
-
+	
 	/// <summary>Joins up the towns a line went past without stopping.</summary>
 	private void DrawSpurs(TownGraph network)
 	{
@@ -384,7 +384,7 @@ public sealed class RoadPlanner
 			}
 		}
 	}
-
+	
 	/// <summary>
 	/// Picks the lines of every tier, the greatest first. Every town a line touches becomes a
 	/// place for lesser ones to split off.
@@ -411,7 +411,7 @@ public sealed class RoadPlanner
 					_ => true,
 				};
 			}
-
+			
 			RoadTier planned = tier;
 			bool MayJoin(int first, int second)
 			{
@@ -422,7 +422,7 @@ public sealed class RoadPlanner
 				}
 				return planned <= RoadTown.GreatestBetween(towns[first], towns[second]);
 			}
-
+			
 			void OnTaken(TownLine line)
 			{
 				foreach (int town in line.Towns)
@@ -431,20 +431,20 @@ public sealed class RoadPlanner
 					isEnd[town] = true;
 				}
 			}
-
+			
 			linesByTier[(int)tier] = network.TakeLines(tier, RulesFor(tier, townTiles), totalLength * NETWORK_SHARES[(int)tier], isEnd, MayJoin, OnTaken);
 		}
 		return linesByTier;
 	}
-
+	
 	//// Public API
-
+	
 	/// <summary>The roads, ready to be put on the planet.</summary>
 	public IReadOnlyList<PlannedRoad> Roads => drawer.Roads;
-
+	
 	/// <summary>The tiles where broken highways run out.</summary>
 	public IReadOnlyList<int> Ruins => ruins;
-
+	
 	/// <summary>Gets ready to plan. The land is only asked for where a ruined city might have stood, and may be left out.</summary>
 	public RoadPlanner(TileGraph graph, RoadCosts costs, LandSurvey? land, IReadOnlyList<RoadTown> towns, float tileWidth, int seed, bool hasRails)
 	{
@@ -462,7 +462,7 @@ public sealed class RoadPlanner
 			townTiles[town] = towns[town].TileId;
 		}
 		costToTown = new int[graph.TileCount];
-
+		
 		// The spacing of a six-sided pattern with one town for each share of the open land
 		Spacing = MathF.Sqrt(1.1547f * Math.Max(1, costs.OpenCount) / Math.Max(1, towns.Count));
 		MeasureLines(tileWidth);
@@ -470,7 +470,7 @@ public sealed class RoadPlanner
 		flood = new TileFlood(graph);
 		drawer = new RoadDrawer(graph, costs, flood, townTiles, shortestLines);
 	}
-
+	
 	/// <summary>Plans everything, once. With fewer than two towns there is nothing to join.</summary>
 	public void Plan()
 	{
@@ -479,7 +479,7 @@ public sealed class RoadPlanner
 		{
 			return;
 		}
-
+		
 		// Join up the towns on the small graph
 		// The spread over the land that finds the links also says how far every tile is from a
 		// town, which is gone once the next search starts.
@@ -493,7 +493,7 @@ public sealed class RoadPlanner
 		network.Prune(ROAD_DETOUR_EXPONENT, TreeLimit, median * ROAD_TREE_LIMIT);
 		network.SendTraffic(importance, Spacing, ROAD_BUSY_DISCOUNT);
 		List<TownLine>[] linesByTier = PickLines(network);
-
+		
 		// Draw them from the greatest down, so what is lesser gives way
 		// The railways come right after the highways, as they bend less than any road.
 		DrawHighways(linesByTier[(int)RoadTier.Highway]);
@@ -511,7 +511,7 @@ public sealed class RoadPlanner
 				}
 			}
 		}
-
+		
 		// What nobody took are the paths
 		foreach (TownLink link in network.Links)
 		{
