@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Where each kind of faction settles. A faction gets the recipe that fits it most closely: one
+	that names it, then one for its category, then one for its role, then one for its tech level.
+
+	lands: how much of the faction settles on each kind of land. The numbers only count against
+	each other. The kinds are River, Shore, Farmland, Pasture, Stronghold (a foot of the mountains),
+	Swamp, Desert, Cold, Forest, Mountains, Pollution and Anywhere.
+	bearableTemperature and likedTemperature: the yearly means it puts up with and the ones it
+	likes, before its genes.
+	homeWidth: how far it spreads from its home region.
+	bestRoad: the greatest road to its own towns, out of Path, Dirt, Stone, Asphalt and Highway.
+
+	Factions and categories from mods that are not there are simply never asked for.
+-->
+<Defs>
+	<!-- People who live off the land: fields, flocks and rivers -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Tribes</defName>
+		<maxTechLevel>Neolithic</maxTechLevel>
+		<lands>
+			<River>28</River>
+			<Shore>4</Shore>
+			<Farmland>36</Farmland>
+			<Pasture>24</Pasture>
+			<Anywhere>8</Anywhere>
+		</lands>
+		<bearableTemperature>-10~36</bearableTemperature>
+		<likedTemperature>6~27</likedTemperature>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Farmers with walls -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Medieval</defName>
+		<minTechLevel>Medieval</minTechLevel>
+		<maxTechLevel>Medieval</maxTechLevel>
+		<lands>
+			<River>32</River>
+			<Shore>16</Shore>
+			<Farmland>32</Farmland>
+			<Pasture>4</Pasture>
+			<Stronghold>10</Stronghold>
+			<Anywhere>6</Anywhere>
+		</lands>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Traders and farmers, who need water to ship over -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Industrial</defName>
+		<minTechLevel>Industrial</minTechLevel>
+		<maxTechLevel>Industrial</maxTechLevel>
+		<lands>
+			<River>34</River>
+			<Shore>28</Shore>
+			<Farmland>22</Farmland>
+			<Pasture>4</Pasture>
+			<Stronghold>4</Stronghold>
+			<Anywhere>8</Anywhere>
+		</lands>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- People who can feed themselves nearly anywhere and care about getting around -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Spacers</defName>
+		<minTechLevel>Spacer</minTechLevel>
+		<maxTechLevel>Archotech</maxTechLevel>
+		<lands>
+			<River>24</River>
+			<Shore>34</Shore>
+			<Farmland>14</Farmland>
+			<Stronghold>14</Stronghold>
+			<Anywhere>14</Anywhere>
+		</lands>
+		<bearableTemperature>-25~40</bearableTemperature>
+		<likedTemperature>-2~27</likedTemperature>
+		<homeWidth>1.4</homeWidth>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Hideouts in the hills and by the sea, spread wide, with little to farm. Nobody builds them a road -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Raiders</defName>
+		<roles>
+			<li>Raider</li>
+		</roles>
+		<lands>
+			<River>10</River>
+			<Shore>20</Shore>
+			<Pasture>10</Pasture>
+			<Stronghold>45</Stronghold>
+			<Anywhere>15</Anywhere>
+		</lands>
+		<bearableTemperature>-18~38</bearableTemperature>
+		<likedTemperature>-2~28</likedTemperature>
+		<homeWidth>1.8</homeWidth>
+		<bestRoad>Dirt</bestRoad>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- The best harbours and rivers there are -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Empire</defName>
+		<categories>
+			<li>Empire</li>
+		</categories>
+		<lands>
+			<River>40</River>
+			<Shore>35</Shore>
+			<Farmland>12</Farmland>
+			<Stronghold>10</Stronghold>
+			<Anywhere>3</Anywhere>
+		</lands>
+		<homeWidth>1.2</homeWidth>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Vanilla Factions Expanded - Medieval 2: seafarers from the cold coasts -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Vikings</defName>
+		<categories>
+			<li>VFEM2_Vikings</li>
+		</categories>
+		<lands>
+			<Shore>50</Shore>
+			<River>20</River>
+			<Forest>15</Forest>
+			<Farmland>8</Farmland>
+			<Anywhere>7</Anywhere>
+		</lands>
+		<bearableTemperature>-22~18</bearableTemperature>
+		<likedTemperature>-8~9</likedTemperature>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Vanilla Factions Expanded - Classical: city builders that only count as tribes by tech level -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Republics</defName>
+		<factions>
+			<li>VFEC_CentralRepublic</li>
+			<li>VFEC_WesternRepublic</li>
+			<li>VFEC_EasternRepublic</li>
+		</factions>
+		<lands>
+			<River>30</River>
+			<Shore>30</Shore>
+			<Farmland>28</Farmland>
+			<Stronghold>6</Stronghold>
+			<Anywhere>6</Anywhere>
+		</lands>
+		<homeWidth>1.2</homeWidth>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Vanilla Factions Expanded - Settlers: ranchers on the open range -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Settlers</defName>
+		<factions>
+			<li>SettlerCivil</li>
+			<li>SettlerRough</li>
+		</factions>
+		<lands>
+			<River>20</River>
+			<Farmland>16</Farmland>
+			<Pasture>54</Pasture>
+			<Anywhere>10</Anywhere>
+		</lands>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- The same frontier's bandits, and savage kingdoms, who are raiders but only say so through a meme -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Bandits</defName>
+		<factions>
+			<li>SettlerSavage</li>
+			<li>VFEM2_KingdomSavage</li>
+		</factions>
+		<lands>
+			<River>10</River>
+			<Shore>8</Shore>
+			<Pasture>20</Pasture>
+			<Stronghold>42</Stronghold>
+			<Anywhere>20</Anywhere>
+		</lands>
+		<homeWidth>1.6</homeWidth>
+		<bestRoad>Dirt</bestRoad>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+
+	<!-- Hives under the mountains, where the insects are a faction with towns of its own -->
+	<PlanetsmithSettlements.SettlementRecipeDef>
+		<defName>PlanetsmithSettlements_Insects</defName>
+		<factions>
+			<li>Insect</li>
+		</factions>
+		<lands>
+			<Mountains>75</Mountains>
+			<Stronghold>10</Stronghold>
+			<Anywhere>15</Anywhere>
+		</lands>
+		<bearableTemperature>-20~50</bearableTemperature>
+		<likedTemperature>5~40</likedTemperature>
+		<bestRoad>Path</bestRoad>
+	</PlanetsmithSettlements.SettlementRecipeDef>
+</Defs>

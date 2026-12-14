@@ -1,0 +1,53 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// Copyright (C) 2026 aspctt
+
+//// Dependencies
+
+using RimWorld;
+using Verse;
+
+namespace PlanetsmithSettlements.Roads;
+
+/// <summary>
+/// Which of the game's roads stands for each tier. Found by name: what a road def says about
+/// itself is no help, as the game calls its highways ancient only, and so do the road mods with
+/// everything players can build themselves.
+/// </summary>
+public sealed class RoadKinds
+{
+	//// Constants
+	
+	// From paths to highways.
+	private static readonly string[] ROAD_NAMES = { "DirtPath", "DirtRoad", "StoneRoad", "AncientAsphaltRoad", "AncientAsphaltHighway" };
+	
+	// The railway of Rails and Roads of the Rim, or the one of Trains of the Rim.
+	private static readonly string[] RAIL_NAMES = { "Railroad", "TOTR_Railroad" };
+	
+	//// References and State
+	
+	private readonly RoadDef?[] roads = new RoadDef?[ROAD_NAMES.Length];
+	private readonly RoadDef? rail;
+	
+	//// Public API
+	
+	public RoadKinds()
+	{
+		// A road some mod took out is stood in for by the next lesser one
+		for (int tier = 0; tier < roads.Length; tier++)
+		{
+			roads[tier] = DefDatabase<RoadDef>.GetNamedSilentFail(ROAD_NAMES[tier]) ?? (tier > 0 ? roads[tier - 1] : null);
+		}
+		foreach (string name in RAIL_NAMES)
+		{
+			rail ??= DefDatabase<RoadDef>.GetNamedSilentFail(name);
+		}
+	}
+	
+	public bool HasRail => rail != null;
+	
+	/// <summary>The road that stands for a tier, or null when the game has nothing like it.</summary>
+	public RoadDef? RoadFor(RoadTier tier)
+	{
+		return tier == RoadTier.Rail ? rail : roads[(int)tier];
+	}
+}

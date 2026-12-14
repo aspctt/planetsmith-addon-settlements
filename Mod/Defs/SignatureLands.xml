@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	Land that people of one kind are drawn to whatever faction they form. It takes over a share
+	of the faction's recipe, less where only some of its people are of that kind.
+-->
+<Defs>
+	<!-- Pigs like it wet. They are also the only ones with the stomach for it -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Pigs</defName>
+		<xenotypes>
+			<li>Pigskin</li>
+			<li>VRE_Boarskin</li>
+		</xenotypes>
+		<share>0.6</share>
+		<lands>
+			<Swamp>1</Swamp>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Bred for the desert -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Impids</defName>
+		<xenotypes>
+			<li>Impid</li>
+		</xenotypes>
+		<share>0.55</share>
+		<lands>
+			<Desert>1</Desert>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Bred for an icy planet, in their own fur -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Yttakin</defName>
+		<xenotypes>
+			<li>Yttakin</li>
+		</xenotypes>
+		<share>0.5</share>
+		<lands>
+			<Cold>1</Cold>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- At home where nobody else can breathe -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Wasters</defName>
+		<xenotypes>
+			<li>Waster</li>
+		</xenotypes>
+		<share>0.5</share>
+		<lands>
+			<Pollution>1</Pollution>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Underground by preference -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Dirtmoles</defName>
+		<xenotypes>
+			<li>Dirtmole</li>
+		</xenotypes>
+		<share>0.6</share>
+		<lands>
+			<Mountains>1</Mountains>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Herders of the cold plains -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Neanderthals</defName>
+		<xenotypes>
+			<li>Neanderthal</li>
+		</xenotypes>
+		<share>0.35</share>
+		<lands>
+			<Pasture>2</Pasture>
+			<Cold>1</Cold>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Vanilla Races Expanded - Saurid: bred for planets without humidity -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Saurids</defName>
+		<xenotypes>
+			<li>VRESaurids_Saurid</li>
+		</xenotypes>
+		<share>0.5</share>
+		<lands>
+			<Desert>1</Desert>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Faction - Elves: dark elves live underground -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_DarkElves</defName>
+		<xenotypes>
+			<li>TOV_DarkElf</li>
+		</xenotypes>
+		<share>0.7</share>
+		<lands>
+			<Mountains>1</Mountains>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Faction - Elves: wild elves live in the woods -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_WildElves</defName>
+		<xenotypes>
+			<li>TOV_WildElf</li>
+		</xenotypes>
+		<share>0.7</share>
+		<lands>
+			<Forest>1</Forest>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Genetics! Mushkin: damp and shady -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Mushkin</defName>
+		<xenotypes>
+			<li>BGM_Mushkin</li>
+		</xenotypes>
+		<share>0.5</share>
+		<lands>
+			<Swamp>1</Swamp>
+			<Forest>1</Forest>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Rimsenal - Feral: the ruins of a fallen civilization -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Ferals</defName>
+		<factions>
+			<li>Feral</li>
+		</factions>
+		<share>0.4</share>
+		<lands>
+			<Pollution>1</Pollution>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Herds before fields -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Ranchers</defName>
+		<memes>
+			<li>Rancher</li>
+		</memes>
+		<share>0.4</share>
+		<lands>
+			<Pasture>1</Pasture>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Mountains before sky -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_Tunnelers</defName>
+		<memes>
+			<li>Tunneler</li>
+		</memes>
+		<share>0.45</share>
+		<lands>
+			<Mountains>2</Mountains>
+			<Stronghold>1</Stronghold>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+
+	<!-- Among the trees they are bound to -->
+	<PlanetsmithSettlements.SignatureLandDef>
+		<defName>PlanetsmithSettlements_TreeConnection</defName>
+		<memes>
+			<li>TreeConnection</li>
+		</memes>
+		<share>0.45</share>
+		<lands>
+			<Forest>1</Forest>
+		</lands>
+	</PlanetsmithSettlements.SignatureLandDef>
+</Defs>
