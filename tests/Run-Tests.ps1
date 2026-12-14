@@ -65,6 +65,9 @@ $SHORT_ROADS = "DirtPath", "DirtRoad"
 # its neighbours, so gathering factions into regions must not cost more than this.
 $REACH_MARGIN = 0.10
 
+# How far the number of settlements may be apart for two worlds to count as equally settled
+$SETTLEMENT_MARGIN = 0.25
+
 #### Private Functions
 
 # Writes every number of a section under a path of its own, so two reports can be compared
@@ -165,12 +168,13 @@ function Test-AddonActivity($Worlds, [string]$LogPath) {
 }
 
 # Reports worlds where factions are much harder to reach than in the game's own, which the game
-# job recorded, and returns whether there were none
+# job recorded, and returns whether there were none. Only the same planet with about as many
+# people on it compares, since a handful of settlements leaves most factions out of reach anywhere.
 function Test-Reach($Worlds) {
 	$game = Get-Content (Join-Path $PSScriptRoot "baselines\game.json") -Raw | ConvertFrom-Json
 	$isSound = $true
 	foreach ($world in $Worlds | Where-Object repeat -eq 1) {
-		$own = $game.worlds | Where-Object { $_.tileFingerprint -eq $world.tileFingerprint -and $_.travel.factions -eq $world.travel.factions } | Select-Object -First 1
+		$own = $game.worlds | Where-Object { $_.tileFingerprint -eq $world.tileFingerprint -and $_.travel.factions -eq $world.travel.factions -and [math]::Abs($_.settlements.count - $world.settlements.count) -le $world.settlements.count * $SETTLEMENT_MARGIN } | Select-Object -First 1
 		if ($own -and $world.travel.offRoad.reachingAll -lt $own.travel.offRoad.reachingAll - $REACH_MARGIN) {
 			Write-Host "$($world.name): $(Format-Share $world.travel.offRoad.reachingAll) of the starts reach every faction within 15 days, against $(Format-Share $own.travel.offRoad.reachingAll) in the game's own world." -ForegroundColor Red
 			$isSound = $false
