@@ -1,0 +1,57 @@
+name: Bug report
+description: Crash, error, odd settlements or roads, or another problem with the Settlements Addon
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what you saw instead. A screenshot of the planet helps with settlement and road problems.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      description: Shown as "Mod version" when Planetsmith - Settlements Addon is selected in the mod list.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: planetsmith
+    attributes:
+      label: Planetsmith version
+      description: Shown the same way when Planetsmith is selected.
+      placeholder: 2.2.1
+    validations:
+      required: true
+  - type: dropdown
+    id: roads
+    attributes:
+      label: Road mod
+      options:
+        - None
+        - Roads of the Rim (Continued)
+        - Rails and Roads of the Rim (Continued)
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mod list
+      description: The other mods you play with, or at least the ones that touch world generation, factions or roads, such as Worldbuilder, Vanilla Expanded Framework or World Tech Level. Say whether the problem stays with only Harmony, Planetsmith and the addon.
+    validations:
+      required: true
+  - type: input
+    id: world
+    attributes:
+      label: World
+      description: The seed, the planet coverage and the population, for a problem with a generated world.
+      placeholder: gray, 30%, normal
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: On Windows, attach `Player.log` from `%USERPROFILE%\AppData\LocalLow\Ludeon Studios\RimWorld by Ludeon Studios`, or paste a log link shared from HugsLib. The log starts over with each launch, so attach it before playing again.
+    validations:
+      required: true

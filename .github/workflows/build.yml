@@ -1,0 +1,49 @@
+# Builds the addon on every push and pull request, so code that no longer compiles shows up
+# before it reaches a release.
+#
+# GitHub has no copy of RimWorld, so this build references the game and Harmony through
+# NuGet packages of the same versions (UseReferencePackages in
+# src/PlanetsmithSettlements.csproj). It only shows that the code compiles. The DLL that
+# ships is built against the game itself and committed under Mod/1.7/Assemblies.
+
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Windows, where the mod is built, so this build matches the local one
+    runs-on: windows-latest
+    steps:
+      # The two repositories sit side by side, as they do locally, so the project finds
+      # Planetsmith's DLL without any extra setting
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          path: planetsmith-addon-settlements
+
+      # The oldest Planetsmith the addon supports. Raise it when the addon starts to need
+      # something newer.
+      - name: Check out Planetsmith
+        uses: actions/checkout@v7
+        with:
+          repository: aspctt/planetsmith
+          ref: 2.2.1
+          path: planetsmith
+          sparse-checkout: Mod/1.7/Assemblies
+
+      # The SDK the mod is built with locally. LangVersion is latest, so an older SDK could
+      # reject code that builds here.
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Build against the reference packages
+        run: dotnet build planetsmith-addon-settlements/src/PlanetsmithSettlements.csproj -c Release -p:UseReferencePackages=true
