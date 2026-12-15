@@ -2,15 +2,15 @@
 <ModMetaData>
 	<name>Planetsmith - Settlements Addon</name>
 	<author>aspctt</author>
-	<modVersion>0.1.0</modVersion>
+	<modVersion>1.0.0</modVersion>
 	<packageId>aspctt.planetsmithaddonsettlements</packageId>
 	<url>https://github.com/aspctt/planetsmith-addon-settlements</url>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
-	<description>An addon for Planetsmith that takes over where factions settle and how roads are laid while a world is generated. Settlements go to land that suits the faction, and roads form one network, from long highways down to dirt paths.
+	<description>An addon for Planetsmith that takes over where factions settle and how roads are laid while a world is generated. Factions settle on land that suits their people, and the roads between them form one network, from long highways down to dirt paths. Everything can be set for each planet behind the Planetsmith button on the world creation page.
 
-Supports Roads of the Rim (Continued) and Rails and Roads of the Rim (Continued).</description>
+Needs Planetsmith 2.3.0 or newer. Supports Roads of the Rim (Continued), Rails and Roads of the Rim (Continued), Worldbuilder and World Tech Level.</description>
 	<modDependencies>
 		<li>
 			<packageId>brrainz.harmony</packageId>
