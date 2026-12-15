@@ -28,6 +28,12 @@ public sealed class RoadKinds
 	private readonly RoadDef?[] roads = new RoadDef?[ROAD_NAMES.Length];
 	private readonly RoadDef? rail;
 	
+	/// <summary>
+	/// Whether there are asphalt roads and highways. Without them the lesser roads would stand in,
+	/// and a stone road a planet long that runs out where a city never stood makes no sense.
+	/// </summary>
+	public readonly bool HasGreatRoads;
+	
 	//// Private Functions
 	
 	private static RoadDef? FindRail()
@@ -47,6 +53,8 @@ public sealed class RoadKinds
 	/// <summary>Looks the roads up. A world whose people never got as far as industry has no asphalt and no railways.</summary>
 	public RoadKinds(TechLevel worldLevel)
 	{
+		HasGreatRoads = worldLevel >= TechLevel.Industrial;
+		
 		// A road some mod took out is stood in for by the next lesser one
 		for (int tier = 0; tier < roads.Length; tier++)
 		{

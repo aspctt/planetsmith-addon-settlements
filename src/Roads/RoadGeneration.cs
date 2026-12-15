@@ -246,7 +246,7 @@ public static class RoadGeneration
 		int seed = world.info.Seed;
 		GenerationSettings settings = SettlementsMod.Addon.Active;
 		RoadKinds kinds = new(WorldTechLevel.Current);
-		RoadOptions options = new(settings.roadDensity * Worldbuilder.SettlementRoadDensity, Worldbuilder.AncientRoadDensity, settings.brokenHighways, settings.isLayingRailways && kinds.HasRail);
+		RoadOptions options = new(settings.roadDensity * Worldbuilder.SettlementRoadDensity, kinds.HasGreatRoads ? Worldbuilder.AncientRoadDensity : 0f, settings.brokenHighways, settings.isLayingRailways && kinds.HasRail);
 		RoadCosts costs = new(layer, land.Graph, land.Survey, seed);
 		List<RoadTown> towns = ListTowns(layer, land.Survey, costs, settings.harshLand, seed);
 		RoadPlanner planner = new(land.Graph, costs, land.Survey, towns, TileScale.Of(layer).Width, seed, options);

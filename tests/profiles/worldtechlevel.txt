@@ -1,0 +1,16 @@
+# The addon with World Tech Level, which knows nothing about roads, and with Rails and Roads of the
+# Rim (Continued).
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+m00nl1ght.worldtechlevel
+aspctt.planetsmith
+mlie.railsandroadsoftherim
+aspctt.planetsmithaddonsettlements
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

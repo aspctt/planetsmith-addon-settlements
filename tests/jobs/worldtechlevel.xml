@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Worlds that never got past a tech level. Below industry there is no asphalt and no railway. -->
+<TestJob>
+	<profile>worldtechlevel</profile>
+	<worlds>
+		<li>
+			<name>medieval</name>
+			<seed>ember</seed>
+			<coverage>0.3</coverage>
+			<techLevel>Medieval</techLevel>
+		</li>
+		<li>
+			<name>industrial</name>
+			<seed>ember</seed>
+			<coverage>0.3</coverage>
+			<techLevel>Industrial</techLevel>
+		</li>
+		<li>
+			<name>neolithic-full</name>
+			<seed>ember</seed>
+			<coverage>1.0</coverage>
+			<techLevel>Neolithic</techLevel>
+		</li>
+	</worlds>
+</TestJob>
