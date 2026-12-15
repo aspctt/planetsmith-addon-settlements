@@ -34,7 +34,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: aspctt/planetsmith
-          ref: 2.2.1
+          ref: 2.3.0
           path: planetsmith
           sparse-checkout: Mod/1.7/Assemblies
 
