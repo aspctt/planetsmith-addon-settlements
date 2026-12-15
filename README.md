@@ -8,14 +8,45 @@
 
 ## Description
 
-An addon for [Planetsmith](https://github.com/aspctt/planetsmith) that takes over settlement placement and road generation when a world is made. It is in development and there is no release yet.
+An addon for [Planetsmith](https://github.com/aspctt/planetsmith) that takes over where factions settle and how roads are laid when a world is made. RimWorld drops settlements almost anywhere and rolls a new kind of road for every stretch between two of them. Here people settle where they could make a living, and the roads between them form one network. It is in development and there is no release yet.
 
-## Planned
+## Features
 
-* **Settlements on land that suits them**: rivers, coasts and farmland for most factions, and other ground for those that would pick it.
-* **One road network** instead of random roads, from long highways down to dirt paths, with lesser roads splitting off greater ones.
-* **Roads that lead somewhere**: they end at a settlement or pass through it on the way to the next one. Places deep in the mountains may go without.
-* **Long railways** with Rails and Roads of the Rim (Continued).
+* **Settlements on land that suits them**: rivers, coasts and farmland for most factions. Pigs take the swamps, impids the desert, yttakin the cold and wasters the ground nobody else wants.
+* **Factions with a home region**, gathered loosely enough that a colony still has everybody within reach.
+* **One road network**, from long highways down to dirt paths. A road keeps its kind from end to end and lesser roads split off greater ones.
+* **Roads that lead somewhere**: they end at a settlement or pass through it on the way to the next one. The exceptions are broken highways, which run out where a city used to be.
+* **Highways to the Empire** with Royalty installed.
+* **Long railways** with Rails and Roads of the Rim (Continued) or Trains of the Rim.
+* **Settings for every planet** behind the Planetsmith button on the world creation page: settlements, roads and railways on or off, the number of roads, how many highways are broken, how closely factions gather and how much harsh land gets settled. Planetsmith's presets keep them too.
+* **A map mode** that shows what each tile has to offer a settlement.
+
+Worlds keep their settlements and roads when the addon is removed, since it only uses what the game and the road mods already have.
+
+## Compatibility
+
+Works on any planet, including Alien Worlds planet types and worlds Planetsmith leaves alone. Factions from other mods get a recipe by their role and tech level, and mods can write their own (see [below](#recipes)). Land rules from Vanilla Expanded Framework are followed, Worldbuilder's road sliders work here too, and with World Tech Level there is no asphalt and no railway before its time.
+
+## Recipes
+
+Where a faction settles is a def, so a mod or a player can change it:
+
+```xml
+<PlanetsmithSettlements.SettlementRecipeDef MayRequire="aspctt.planetsmithaddonsettlements">
+	<defName>MyFaction_Settlements</defName>
+	<factions>
+		<li>MyFaction</li>
+	</factions>
+	<lands>
+		<River>3</River>
+		<Mountains>5</Mountains>
+		<Anywhere>1</Anywhere>
+	</lands>
+	<bestRoad>Stone</bestRoad>
+</PlanetsmithSettlements.SettlementRecipeDef>
+```
+
+The numbers under `lands` are shares and need not add up to anything. The kinds of land are River, Shore, Farmland, Pasture, Stronghold, Swamp, Desert, Cold, Forest, Mountains, Pollution and Anywhere. `bestRoad` is the greatest road the faction gets: Path, Dirt, Stone, Asphalt or Highway. The addon's own recipes in [SettlementRecipes.xml](./Mod/Defs/SettlementRecipes.xml) show the rest, and [SignatureLands.xml](./Mod/Defs/SignatureLands.xml) ties land to xenotypes and memes instead.
 
 ## Dependencies
 
