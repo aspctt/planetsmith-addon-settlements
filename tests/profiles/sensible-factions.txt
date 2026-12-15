@@ -1,0 +1,15 @@
+# The addon with Sensible Factions (Legacy), which hands the settlements out among the factions
+# again once the world is made.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+boots.sensiblefactions
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

@@ -70,6 +70,10 @@ $PRESET_WITHOUT_ADDON = "nothing"
 # The preset that gathers factions as closely as they go, which puts some out of reach by choice
 $PRESET_GATHERED = "most"
 
+# Mods that hand the settlements to other factions once the world is made, grouping them their own
+# way. How many factions a colony can reach is theirs to answer for then.
+$FACTION_MOVERS = "theroundhead.factionsredistributed", "boots.sensiblefactions"
+
 # The mod that decides which of the game's own worlds another compares with, as it adds roads
 $RAILS_ID = "mlie.railsandroadsoftherim"
 
@@ -310,7 +314,8 @@ if (-not (Test-Worlds $results.worlds $isAddonActive)) {
 }
 if ($isAddonActive) {
 	$gameJob = $results.mods -contains $RAILS_ID ? "game-rails" : "game"
-	$checks = (Test-AddonActivity $results.worlds (Join-Path $harness.OutputRoot "Player.log")), (Test-Reach $results.worlds), (Test-Unchanged $results.worlds $gameJob)
+	$isReachOurs = -not ($results.mods | Where-Object { $FACTION_MOVERS -contains $_.ToLowerInvariant() })
+	$checks = (Test-AddonActivity $results.worlds (Join-Path $harness.OutputRoot "Player.log")), (-not $isReachOurs -or (Test-Reach $results.worlds)), (Test-Unchanged $results.worlds $gameJob)
 	if ($checks -contains $false) {
 		$isFailed = $true
 	}

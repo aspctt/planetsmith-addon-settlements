@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Factions Redistributed hands the settlements to other factions after the roads are laid. The towns and roads have to stay where they are. -->
+<TestJob>
+	<profile>factions-redistributed</profile>
+	<worlds>
+		<li>
+			<name>gray-30</name>
+			<seed>gray</seed>
+			<coverage>0.3</coverage>
+			<saveAndLoad>true</saveAndLoad>
+		</li>
+		<li>
+			<name>ember-100</name>
+			<seed>ember</seed>
+			<coverage>1.0</coverage>
+		</li>
+	</worlds>
+</TestJob>

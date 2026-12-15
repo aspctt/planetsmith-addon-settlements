@@ -1,0 +1,15 @@
+# The addon with Factions Redistributed, which hands every settlement to a faction of its
+# choosing once the world is made, on the tiles the settlements already stood on.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+theroundhead.factionsredistributed
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe

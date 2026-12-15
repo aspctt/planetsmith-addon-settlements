@@ -1,0 +1,14 @@
+# The addon with Roads of the Rim (Continued), which adds roads players build themselves.
+brrainz.harmony
+taranchuk.fastergameloading
+ludeon.rimworld
+ludeon.rimworld.royalty
+ludeon.rimworld.ideology
+ludeon.rimworld.biotech
+ludeon.rimworld.anomaly
+ludeon.rimworld.odyssey
+aspctt.planetsmith
+aspctt.planetsmithaddonsettlements
+mlie.roadsoftherim
+aspctt.planetsmith.testrunner
+aspctt.planetsmithaddonsettlements.probe
