@@ -40,14 +40,21 @@ public static class Patch_WorldGenStep_Factions
 		}
 	}
 	
-	/// <summary>Runs even when the step fails, so a broken world never leaves its choices to the next.</summary>
+	/// <summary>
+	/// Runs even when the step fails, so a broken world never leaves its choices to the next. The
+	/// land is only kept for roads that will use it: nothing else lets go of it again, and it holds
+	/// on to the whole planet.
+	/// </summary>
 	[HarmonyFinalizer]
-	public static void OnFactionsFinished()
+	public static void OnFactionsFinished(PlanetLayer layer)
 	{
 		SettlementPlacement? placement = SettlementPlacement.End();
 		if (placement != null)
 		{
-			RoadGeneration.KeepLand(placement.Land);
+			if (RoadGeneration.IsWantedOn(layer))
+			{
+				RoadGeneration.KeepLand(placement.Land);
+			}
 			Log.Message($"[Planetsmith - Settlements Addon] {placement.Describe()}");
 		}
 	}

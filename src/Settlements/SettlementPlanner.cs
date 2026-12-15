@@ -51,6 +51,10 @@ public sealed class SettlementPlanner
 	private const float LEFT_IN_SWAMP = 0.2f;
 	private const float LEFT_IN_DESERT = 0.3f;
 	
+	// How much polluted and cold land takes away from everything else a tile offers with no harsh
+	// land settled at all. As usual and above, it takes away nothing.
+	private const float MOST_HARSH_AVERSION = 0.9f;
+	
 	// How much of the home region's pull reaches the far end of the planet when factions gather as
 	// closely as they can. Halfway there it is a sixth.
 	private const float LEAST_PULL = 1f / 36f;
@@ -107,6 +111,7 @@ public sealed class SettlementPlanner
 	private readonly int awayEvery;
 	private readonly float swampAversion;
 	private readonly float desertAversion;
+	private readonly float harshAversion;
 	private readonly List<int> homeSample = new();
 	private readonly List<FactionPlan> plans = new();
 	
@@ -144,6 +149,16 @@ public sealed class SettlementPlanner
 			ground *= 1f - desertAversion * (1f - recipe.Shares[(int)LandKind.Desert]);
 		}
 		
+		// With less harsh land than usual, cold and polluted land goes the same way
+		if (harshAversion > 0f && kind != LandKind.Pollution)
+		{
+			ground *= 1f - harshAversion * land.ValueOf(LandKind.Pollution, tileId) * (1f - recipe.Shares[(int)LandKind.Pollution]);
+		}
+		if (harshAversion > 0f && kind != LandKind.Cold)
+		{
+			ground *= 1f - harshAversion * land.ValueOf(LandKind.Cold, tileId) * (1f - recipe.Shares[(int)LandKind.Cold]);
+		}
+		
 		// Steep ground is only for those after it
 		float flatness = kind is LandKind.Mountains or LandKind.Stronghold ? 1f : land.Hills[tileId] switch { Hilliness.Flat => 1f, Hilliness.SmallHills => 0.9f, Hilliness.LargeHills => 0.55f, _ => 0.15f };
 		return value * comfort * ground * flatness;
@@ -159,7 +174,9 @@ public sealed class SettlementPlanner
 		float[] value = new float[homeSample.Count];
 		for (int kind = 0; kind < LandSurvey.KIND_COUNT; kind++)
 		{
-			if (recipe.Shares[kind] <= 0f || (LandKind)kind == LandKind.Anywhere)
+			// Land that is only anywhere says nothing about a home, unless the faction wants nothing else.
+			// That happens to people made for harsh land when none of it is to be settled.
+			if (recipe.Shares[kind] <= 0f || ((LandKind)kind == LandKind.Anywhere && recipe.Shares[kind] < 1f))
 			{
 				continue;
 			}
@@ -320,6 +337,7 @@ public sealed class SettlementPlanner
 		awayEvery = (int)MathF.Round(Mathf.Lerp(AWAY_EVERY, AWAY_EVERY_GATHERED, options.Gathering * 2f - 1f));
 		swampAversion = 1f - Math.Min(1f, LEFT_IN_SWAMP * options.HarshLand);
 		desertAversion = 1f - Math.Min(1f, LEFT_IN_DESERT * options.HarshLand);
+		harshAversion = MOST_HARSH_AVERSION * Math.Max(0f, 1f - options.HarshLand);
 		
 		// Pick the land every faction looks at for a home
 		int sampleSeed = TileRandom.SeedFor(seed, HOME_SAMPLE_PURPOSE);

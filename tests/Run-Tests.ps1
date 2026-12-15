@@ -185,12 +185,18 @@ function Test-AddonActivity($Worlds, [string]$LogPath) {
 }
 
 # Reports worlds that differ from the game's own although the addon was switched off for them, and
-# returns whether there were none
+# returns whether there were none. A world whose land the game job has no record of only gets a
+# warning: Planetsmith or the game changed, and the game job wants running again.
 function Test-Unchanged($Worlds, [string]$GameJob) {
 	$game = Get-Content (Join-Path $PSScriptRoot "baselines\$GameJob.json") -Raw | ConvertFrom-Json
 	$isSound = $true
 	foreach ($world in $Worlds | Where-Object preset -eq $PRESET_WITHOUT_ADDON) {
-		if (-not ($game.worlds | Where-Object { $_.tileFingerprint -eq $world.tileFingerprint -and (Get-Fingerprint $_) -eq (Get-Fingerprint $world) })) {
+		$own = @($game.worlds | Where-Object tileFingerprint -eq $world.tileFingerprint)
+		if ($own.Count -eq 0) {
+			Write-Host "$($world.name): the $GameJob job has no world with this land. Run it again to compare." -ForegroundColor Yellow
+			continue
+		}
+		if (-not ($own | Where-Object { (Get-Fingerprint $_) -eq (Get-Fingerprint $world) })) {
 			Write-Host "$($world.name): not the world the game makes by itself, with the addon switched off." -ForegroundColor Red
 			$isSound = $false
 		}

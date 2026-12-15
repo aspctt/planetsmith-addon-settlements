@@ -16,7 +16,7 @@
 			<Swamp>1</Swamp>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Bred for the desert -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Impids</defName>
@@ -28,7 +28,7 @@
 			<Desert>1</Desert>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Bred for an icy planet, in their own fur -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Yttakin</defName>
@@ -40,7 +40,7 @@
 			<Cold>1</Cold>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- At home where nobody else can breathe -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Wasters</defName>
@@ -52,7 +52,7 @@
 			<Pollution>1</Pollution>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Underground by preference -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Dirtmoles</defName>
@@ -64,7 +64,7 @@
 			<Mountains>1</Mountains>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Herders of the cold plains -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Neanderthals</defName>
@@ -77,7 +77,7 @@
 			<Cold>1</Cold>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Vanilla Races Expanded - Saurid: bred for planets without humidity -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Saurids</defName>
@@ -89,7 +89,7 @@
 			<Desert>1</Desert>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Faction - Elves: dark elves live underground -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_DarkElves</defName>
@@ -101,7 +101,7 @@
 			<Mountains>1</Mountains>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Faction - Elves: wild elves live in the woods -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_WildElves</defName>
@@ -113,7 +113,7 @@
 			<Forest>1</Forest>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Genetics! Mushkin: damp and shady -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Mushkin</defName>
@@ -126,7 +126,7 @@
 			<Forest>1</Forest>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Rimsenal - Feral: the ruins of a fallen civilization -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Ferals</defName>
@@ -138,7 +138,7 @@
 			<Pollution>1</Pollution>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Herds before fields -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Ranchers</defName>
@@ -150,7 +150,7 @@
 			<Pasture>1</Pasture>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Mountains before sky -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_Tunnelers</defName>
@@ -163,7 +163,7 @@
 			<Stronghold>1</Stronghold>
 		</lands>
 	</PlanetsmithSettlements.SignatureLandDef>
-
+	
 	<!-- Among the trees they are bound to -->
 	<PlanetsmithSettlements.SignatureLandDef>
 		<defName>PlanetsmithSettlements_TreeConnection</defName>

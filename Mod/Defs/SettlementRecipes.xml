@@ -3,7 +3,7 @@
 	Where each kind of faction settles. A faction gets the recipe that fits it most closely: one
 	that names it, then one for its category, then one for its role, then one for its tech level.
 	Of two that fit equally well, the one loaded last is taken.
-
+	
 	lands: how much of the faction settles on each kind of land. The numbers only count against
 	each other. The kinds are River, Shore, Farmland, Pasture, Stronghold (a foot of the mountains),
 	Swamp, Desert, Cold, Forest, Mountains, Pollution and Anywhere.
@@ -11,7 +11,7 @@
 	likes, before its genes.
 	homeWidth: how far it spreads from its home region.
 	bestRoad: the greatest road to its own towns, out of Path, Dirt, Stone, Asphalt and Highway.
-
+	
 	Factions and categories from mods that are not there are simply never asked for.
 -->
 <Defs>
@@ -29,7 +29,7 @@
 		<bearableTemperature>-10~36</bearableTemperature>
 		<likedTemperature>6~27</likedTemperature>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Farmers with walls -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Medieval</defName>
@@ -44,7 +44,7 @@
 			<Anywhere>6</Anywhere>
 		</lands>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Traders and farmers, who need water to ship over -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Industrial</defName>
@@ -59,7 +59,7 @@
 			<Anywhere>8</Anywhere>
 		</lands>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- People who can feed themselves nearly anywhere and care about getting around -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Spacers</defName>
@@ -76,7 +76,7 @@
 		<likedTemperature>-2~27</likedTemperature>
 		<homeWidth>1.4</homeWidth>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Hideouts in the hills and by the sea, spread wide, with little to farm. Nobody builds them a road -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Raiders</defName>
@@ -95,7 +95,7 @@
 		<homeWidth>1.8</homeWidth>
 		<bestRoad>Dirt</bestRoad>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- The best harbours and rivers there are -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Empire</defName>
@@ -111,7 +111,7 @@
 		</lands>
 		<homeWidth>1.2</homeWidth>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Vanilla Factions Expanded - Medieval 2: seafarers from the cold coasts -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Vikings</defName>
@@ -128,7 +128,7 @@
 		<bearableTemperature>-22~18</bearableTemperature>
 		<likedTemperature>-8~9</likedTemperature>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Vanilla Factions Expanded - Classical: city builders that only count as tribes by tech level -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Republics</defName>
@@ -146,7 +146,7 @@
 		</lands>
 		<homeWidth>1.2</homeWidth>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Vanilla Factions Expanded - Settlers: ranchers on the open range -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Settlers</defName>
@@ -161,7 +161,7 @@
 			<Anywhere>10</Anywhere>
 		</lands>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- The same frontier's bandits, and savage kingdoms, who are raiders but only say so through a meme -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Bandits</defName>
@@ -179,7 +179,7 @@
 		<homeWidth>1.6</homeWidth>
 		<bestRoad>Dirt</bestRoad>
 	</PlanetsmithSettlements.SettlementRecipeDef>
-
+	
 	<!-- Hives under the mountains, where the insects are a faction with towns of its own -->
 	<PlanetsmithSettlements.SettlementRecipeDef>
 		<defName>PlanetsmithSettlements_Insects</defName>

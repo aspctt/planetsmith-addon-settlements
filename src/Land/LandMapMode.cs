@@ -3,6 +3,7 @@
 
 //// Dependencies
 
+using System;
 using System.Collections.Generic;
 using RimWorld.Planet;
 using UnityEngine;
@@ -48,9 +49,15 @@ public sealed class LandMapMode : AddonMapMode
 	private static readonly Color32 POOR_LAND = new(150, 150, 135, 255);
 	private static readonly Color32 NO_LAND = new(60, 60, 65, 255);
 	
+	// What a tile shows that is no kind of land in particular, or no land anybody can live on.
+	private const byte POOR = 254;
+	private const byte NONE = 255;
+	
 	//// References and State
 	
-	private LandSurvey? survey;
+	// What each tile shows, as a place in LOOKS. A byte a tile rather than the survey, which is a
+	// hundred times the size and would stay in memory after the mode is switched off.
+	private byte[] shown = Array.Empty<byte>();
 	
 	//// Public API
 	
@@ -58,29 +65,35 @@ public sealed class LandMapMode : AddonMapMode
 	
 	public override void BeginBuild(PlanetLayer layer)
 	{
-		survey = new WorldLand(layer).Survey;
+		LandSurvey survey = new WorldLand(layer).Survey;
+		shown = new byte[layer.TilesCount];
+		for (int tileId = 0; tileId < shown.Length; tileId++)
+		{
+			shown[tileId] = survey.Appeal[tileId] <= 0f ? NONE : POOR;
+			for (int look = 0; look < LOOKS.Length && shown[tileId] == POOR; look++)
+			{
+				if (survey.ValueOf(LOOKS[look].Kind, tileId) >= LOOKS[look].Least)
+				{
+					shown[tileId] = (byte)look;
+				}
+			}
+		}
 	}
 	
 	public override Color32? ColorFor(int tileIndex, Tile tile)
 	{
-		// Sanity checks
-		if (survey == null || tile.WaterCovered)
+		// Sanity check
+		if (tile.WaterCovered || tileIndex >= shown.Length)
 		{
 			return null;
 		}
-		if (survey.Appeal[tileIndex] <= 0f)
-		{
-			return NO_LAND;
-		}
 		
-		foreach (Look look in LOOKS)
+		return shown[tileIndex] switch
 		{
-			if (survey.ValueOf(look.Kind, tileIndex) >= look.Least)
-			{
-				return look.Color;
-			}
-		}
-		return POOR_LAND;
+			NONE => NO_LAND,
+			POOR => POOR_LAND,
+			_ => LOOKS[shown[tileIndex]].Color,
+		};
 	}
 	
 	public override void AddLegendRows(List<LegendRow> rows)

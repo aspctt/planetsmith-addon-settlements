@@ -35,8 +35,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 7.540129,
-			"planetsmithMilliseconds": 207,
+			"seconds": 6.63404,
+			"planetsmithMilliseconds": 205,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -44,19 +44,19 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 15
+					"milliseconds": 12
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 14
+					"milliseconds": 10
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 45
+					"milliseconds": 51
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 16
+					"milliseconds": 14
 				},
 				{
 					"pass": "Continentality",
@@ -64,7 +64,7 @@
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 10
+					"milliseconds": 8
 				},
 				{
 					"pass": "Seasonality",
@@ -84,11 +84,11 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 27
+					"milliseconds": 24
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 15
+					"milliseconds": 14
 				},
 				{
 					"pass": "Swampiness",
@@ -96,7 +96,7 @@
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 36
+					"milliseconds": 43
 				}
 			],
 			"tileFingerprint": "e6bd379b20e4fed5",
@@ -1189,8 +1189,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 2,
-			"seconds": 2.5307643,
-			"planetsmithMilliseconds": 152,
+			"seconds": 2.874485,
+			"planetsmithMilliseconds": 101,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -1198,15 +1198,15 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 5
+					"milliseconds": 3
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 19
+					"milliseconds": 8
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 47
+					"milliseconds": 20
 				},
 				{
 					"pass": "MoistureAdvection",
@@ -1238,7 +1238,7 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 14
+					"milliseconds": 11
 				},
 				{
 					"pass": "BasinLakes",
@@ -1250,7 +1250,7 @@
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 40
+					"milliseconds": 32
 				}
 			],
 			"tileFingerprint": "e6bd379b20e4fed5",
@@ -2343,8 +2343,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 2.2579377,
-			"planetsmithMilliseconds": 139,
+			"seconds": 2.450377,
+			"planetsmithMilliseconds": 210,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -2352,15 +2352,15 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 5
+					"milliseconds": 3
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 30
+					"milliseconds": 15
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 39
+					"milliseconds": 56
 				},
 				{
 					"pass": "MoistureAdvection",
@@ -2368,7 +2368,7 @@
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 5
+					"milliseconds": 8
 				},
 				{
 					"pass": "OceanCurrents",
@@ -2380,7 +2380,7 @@
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 3
+					"milliseconds": 8
 				},
 				{
 					"pass": "RainfallTotal",
@@ -2392,7 +2392,7 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 12
+					"milliseconds": 34
 				},
 				{
 					"pass": "BasinLakes",
@@ -2400,11 +2400,11 @@
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 3
+					"milliseconds": 4
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 23
+					"milliseconds": 63
 				}
 			],
 			"tileFingerprint": "0666435b30d87dae",
@@ -3491,8 +3491,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 1,
-			"seconds": 9.987704,
-			"planetsmithMilliseconds": 625,
+			"seconds": 9.563924,
+			"planetsmithMilliseconds": 615,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -3504,19 +3504,19 @@
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 59
+					"milliseconds": 35
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 219
+					"milliseconds": 126
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 89
+					"milliseconds": 91
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 37
+					"milliseconds": 135
 				},
 				{
 					"pass": "OceanCurrents",
@@ -3524,7 +3524,7 @@
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 12
+					"milliseconds": 11
 				},
 				{
 					"pass": "Monsoon",
@@ -3540,11 +3540,11 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 44
+					"milliseconds": 46
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 9
+					"milliseconds": 8
 				},
 				{
 					"pass": "Swampiness",
@@ -3552,7 +3552,7 @@
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 73
+					"milliseconds": 80
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -4436,26 +4436,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -4466,45 +4466,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -4512,23 +4517,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -4540,234 +4540,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -4775,20 +4775,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -4809,8 +4809,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 2,
-			"seconds": 8.933562,
-			"planetsmithMilliseconds": 507,
+			"seconds": 9.176862,
+			"planetsmithMilliseconds": 540,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -4818,35 +4818,35 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 14
+					"milliseconds": 15
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 33
+					"milliseconds": 43
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 115
+					"milliseconds": 137
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 97
+					"milliseconds": 94
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 33
+					"milliseconds": 37
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 24
+					"milliseconds": 26
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 11
+					"milliseconds": 12
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 10
+					"milliseconds": 13
 				},
 				{
 					"pass": "RainfallTotal",
@@ -4854,23 +4854,23 @@
 				},
 				{
 					"pass": "Aridity",
-					"milliseconds": 2
+					"milliseconds": 3
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 46
+					"milliseconds": 48
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 9
+					"milliseconds": 10
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 27
+					"milliseconds": 30
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 86
+					"milliseconds": 72
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -5754,26 +5754,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -5784,45 +5784,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -5830,23 +5835,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -5858,234 +5858,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -6093,20 +6093,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -6127,8 +6127,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 3,
-			"seconds": 9.533706,
-			"planetsmithMilliseconds": 571,
+			"seconds": 9.414559,
+			"planetsmithMilliseconds": 534,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -6136,35 +6136,35 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 14
+					"milliseconds": 15
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 37
+					"milliseconds": 42
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 121
+					"milliseconds": 129
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 89
+					"milliseconds": 86
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 40
+					"milliseconds": 36
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 24
+					"milliseconds": 25
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 16
+					"milliseconds": 11
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 11
+					"milliseconds": 9
 				},
 				{
 					"pass": "RainfallTotal",
@@ -6172,23 +6172,23 @@
 				},
 				{
 					"pass": "Aridity",
-					"milliseconds": 3
+					"milliseconds": 2
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 54
+					"milliseconds": 47
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 60
+					"milliseconds": 13
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 31
+					"milliseconds": 35
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 71
+					"milliseconds": 84
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -7072,26 +7072,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -7102,45 +7102,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -7148,23 +7153,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -7176,234 +7176,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -7411,20 +7411,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -7445,8 +7445,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 4,
-			"seconds": 10.372996,
-			"planetsmithMilliseconds": 631,
+			"seconds": 9.893296,
+			"planetsmithMilliseconds": 765,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -7454,7 +7454,7 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 16
+					"milliseconds": 15
 				},
 				{
 					"pass": "Climate",
@@ -7462,15 +7462,15 @@
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 180
+					"milliseconds": 146
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 86
+					"milliseconds": 225
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 39
+					"milliseconds": 40
 				},
 				{
 					"pass": "OceanCurrents",
@@ -7478,11 +7478,11 @@
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 12
+					"milliseconds": 13
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 10
+					"milliseconds": 12
 				},
 				{
 					"pass": "RainfallTotal",
@@ -7494,19 +7494,19 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 50
+					"milliseconds": 55
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 8
+					"milliseconds": 9
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 39
+					"milliseconds": 37
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 120
+					"milliseconds": 142
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -8390,26 +8390,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -8420,45 +8420,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -8466,23 +8471,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -8494,234 +8494,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -8729,20 +8729,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -8763,8 +8763,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 5,
-			"seconds": 9.520797,
-			"planetsmithMilliseconds": 598,
+			"seconds": 8.341927,
+			"planetsmithMilliseconds": 552,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -8772,31 +8772,31 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 14
+					"milliseconds": 15
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 42
-				},
-				{
-					"pass": "Orography",
-					"milliseconds": 123
-				},
-				{
-					"pass": "MoistureAdvection",
-					"milliseconds": 92
-				},
-				{
-					"pass": "Continentality",
 					"milliseconds": 31
 				},
 				{
+					"pass": "Orography",
+					"milliseconds": 154
+				},
+				{
+					"pass": "MoistureAdvection",
+					"milliseconds": 89
+				},
+				{
+					"pass": "Continentality",
+					"milliseconds": 46
+				},
+				{
 					"pass": "OceanCurrents",
-					"milliseconds": 24
+					"milliseconds": 26
 				},
 				{
 					"pass": "Seasonality",
-					"milliseconds": 11
+					"milliseconds": 10
 				},
 				{
 					"pass": "Monsoon",
@@ -8812,19 +8812,19 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 70
+					"milliseconds": 52
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 32
+					"milliseconds": 10
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 38
+					"milliseconds": 32
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 109
+					"milliseconds": 75
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -9708,26 +9708,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -9738,45 +9738,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -9784,23 +9789,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -9812,234 +9812,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -10047,20 +10047,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -10081,8 +10081,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 6,
-			"seconds": 11.568048,
-			"planetsmithMilliseconds": 739,
+			"seconds": 7.9058075,
+			"planetsmithMilliseconds": 467,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -10090,35 +10090,35 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 15
-				},
-				{
-					"pass": "Climate",
-					"milliseconds": 35
-				},
-				{
-					"pass": "Orography",
-					"milliseconds": 131
-				},
-				{
-					"pass": "MoistureAdvection",
-					"milliseconds": 95
-				},
-				{
-					"pass": "Continentality",
-					"milliseconds": 59
-				},
-				{
-					"pass": "OceanCurrents",
-					"milliseconds": 42
-				},
-				{
-					"pass": "Seasonality",
 					"milliseconds": 14
 				},
 				{
-					"pass": "Monsoon",
+					"pass": "Climate",
+					"milliseconds": 33
+				},
+				{
+					"pass": "Orography",
+					"milliseconds": 98
+				},
+				{
+					"pass": "MoistureAdvection",
+					"milliseconds": 86
+				},
+				{
+					"pass": "Continentality",
+					"milliseconds": 38
+				},
+				{
+					"pass": "OceanCurrents",
+					"milliseconds": 28
+				},
+				{
+					"pass": "Seasonality",
 					"milliseconds": 11
+				},
+				{
+					"pass": "Monsoon",
+					"milliseconds": 9
 				},
 				{
 					"pass": "RainfallTotal",
@@ -10126,23 +10126,23 @@
 				},
 				{
 					"pass": "Aridity",
-					"milliseconds": 3
+					"milliseconds": 2
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 71
+					"milliseconds": 42
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 11
+					"milliseconds": 10
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 37
+					"milliseconds": 27
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 215
+					"milliseconds": 69
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -11026,26 +11026,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -11056,45 +11056,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -11102,23 +11107,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -11130,234 +11130,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -11365,20 +11365,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -11399,8 +11399,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 7,
-			"seconds": 9.321312,
-			"planetsmithMilliseconds": 636,
+			"seconds": 7.89185,
+			"planetsmithMilliseconds": 406,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -11408,27 +11408,27 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 15
+					"milliseconds": 13
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 52
+					"milliseconds": 29
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 221
+					"milliseconds": 92
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 108
+					"milliseconds": 79
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 35
+					"milliseconds": 29
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 26
+					"milliseconds": 18
 				},
 				{
 					"pass": "Seasonality",
@@ -11436,7 +11436,7 @@
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 11
+					"milliseconds": 9
 				},
 				{
 					"pass": "RainfallTotal",
@@ -11448,19 +11448,19 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 46
+					"milliseconds": 35
 				},
 				{
 					"pass": "BasinLakes",
-					"milliseconds": 8
+					"milliseconds": 7
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 29
+					"milliseconds": 21
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 73
+					"milliseconds": 62
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -12344,26 +12344,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -12374,45 +12374,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -12420,23 +12425,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -12448,234 +12448,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -12683,20 +12683,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		},
@@ -12717,8 +12717,8 @@
 			"similarClimateTo": "",
 			"similarityMargin": 1,
 			"repeat": 8,
-			"seconds": 8.982084,
-			"planetsmithMilliseconds": 458,
+			"seconds": 8.445219,
+			"planetsmithMilliseconds": 426,
 			"passes": [
 				{
 					"pass": "SeaLevel",
@@ -12726,27 +12726,27 @@
 				},
 				{
 					"pass": "StormTrack",
-					"milliseconds": 15
+					"milliseconds": 13
 				},
 				{
 					"pass": "Climate",
-					"milliseconds": 27
+					"milliseconds": 31
 				},
 				{
 					"pass": "Orography",
-					"milliseconds": 111
+					"milliseconds": 104
 				},
 				{
 					"pass": "MoistureAdvection",
-					"milliseconds": 88
+					"milliseconds": 76
 				},
 				{
 					"pass": "Continentality",
-					"milliseconds": 33
+					"milliseconds": 31
 				},
 				{
 					"pass": "OceanCurrents",
-					"milliseconds": 21
+					"milliseconds": 19
 				},
 				{
 					"pass": "Seasonality",
@@ -12754,7 +12754,7 @@
 				},
 				{
 					"pass": "Monsoon",
-					"milliseconds": 10
+					"milliseconds": 9
 				},
 				{
 					"pass": "RainfallTotal",
@@ -12766,7 +12766,7 @@
 				},
 				{
 					"pass": "Drainage",
-					"milliseconds": 42
+					"milliseconds": 38
 				},
 				{
 					"pass": "BasinLakes",
@@ -12774,11 +12774,11 @@
 				},
 				{
 					"pass": "Swampiness",
-					"milliseconds": 26
+					"milliseconds": 22
 				},
 				{
 					"pass": "Biome",
-					"milliseconds": 65
+					"milliseconds": 63
 				}
 			],
 			"tileFingerprint": "08669f178ee40774",
@@ -13662,26 +13662,26 @@
 			"errors": [
 			],
 			"settlements": {
-				"fingerprint": "b51cbe0fab8b002a",
+				"fingerprint": "e53aeca0d50a7e91",
 				"count": 494,
 				"habitableTiles": 299384,
-				"meanNearest": 14.799222,
-				"closest": 6.9157786,
-				"kinShare": 0.18218623,
-				"kinByChance": 0.12557998,
+				"meanNearest": 14.839037,
+				"closest": 5.6614885,
+				"kinShare": 0.19298245,
+				"kinByChance": 0.12870881,
 				"onForbiddenLand": 0,
 				"settled": {
-					"river": 0.2165992,
+					"river": 0.22064777,
 					"seaCoast": 0.17408907,
-					"lakeShore": 0.032388665,
-					"desert": 0.09919028,
+					"lakeShore": 0.03846154,
+					"desert": 0.0951417,
 					"ice": 0,
-					"tundra": 0.085020244,
-					"swamp": 0.04453441,
-					"barren": 0.016194332,
-					"polluted": 0.078947365,
-					"mountainous": 0.032388665,
-					"harsh": 0.21862349
+					"tundra": 0.08097166,
+					"swamp": 0.048582997,
+					"barren": 0.012145749,
+					"polluted": 0.08299595,
+					"mountainous": 0.02631579,
+					"harsh": 0.22267206
 				},
 				"land": {
 					"river": 0.046328463,
@@ -13692,45 +13692,50 @@
 					"tundra": 0.13235176,
 					"swamp": 0.011704032,
 					"barren": 0.018598188,
-					"polluted": 0.053947438,
+					"polluted": 0.05395412,
 					"mountainous": 0.12732477,
-					"harsh": 0.38749233
+					"harsh": 0.38750234
 				},
 				"biomes": [
 					{
 						"biome": "TemperateForest",
-						"settlements": 165,
+						"settlements": 178,
 						"landShare": 0.17566738
 					},
 					{
 						"biome": "Grasslands",
-						"settlements": 90,
+						"settlements": 84,
 						"landShare": 0.11880394
 					},
 					{
 						"biome": "TropicalRainforest",
-						"settlements": 55,
+						"settlements": 52,
 						"landShare": 0.09125404
 					},
 					{
-						"biome": "Desert",
-						"settlements": 43,
-						"landShare": 0.24174638
-					},
-					{
 						"biome": "BorealForest",
-						"settlements": 42,
+						"settlements": 43,
 						"landShare": 0.09853232
 					},
 					{
+						"biome": "Desert",
+						"settlements": 40,
+						"landShare": 0.24174638
+					},
+					{
 						"biome": "Tundra",
-						"settlements": 42,
+						"settlements": 40,
 						"landShare": 0.13235176
 					},
 					{
 						"biome": "AridShrubland",
-						"settlements": 21,
+						"settlements": 20,
 						"landShare": 0.02560257
+					},
+					{
+						"biome": "TemperateSwamp",
+						"settlements": 11,
+						"landShare": 0.0028157816
 					},
 					{
 						"biome": "ColdBog",
@@ -13738,23 +13743,18 @@
 						"landShare": 0.006109211
 					},
 					{
-						"biome": "TemperateSwamp",
-						"settlements": 8,
-						"landShare": 0.0028157816
-					},
-					{
-						"biome": "Scarlands",
-						"settlements": 7,
-						"landShare": 0.008794725
-					},
-					{
 						"biome": "ExtremeDesert",
-						"settlements": 6,
+						"settlements": 7,
 						"landShare": 0.024483606
 					},
 					{
+						"biome": "Scarlands",
+						"settlements": 5,
+						"landShare": 0.008794725
+					},
+					{
 						"biome": "TropicalSwamp",
-						"settlements": 4,
+						"settlements": 3,
 						"landShare": 0.0027790396
 					},
 					{
@@ -13766,234 +13766,234 @@
 				"factions": [
 					{
 						"faction": "Empire",
-						"settlements": 69,
-						"kinShare": 0.14975846,
-						"river": 0.3478261,
-						"seaCoast": 0.36231884,
-						"lakeShore": 0.028985508,
+						"settlements": 65,
+						"kinShare": 0.18461539,
+						"river": 0.3846154,
+						"seaCoast": 0.30769232,
+						"lakeShore": 0.07692308,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.014492754,
+						"tundra": 0.015384615,
 						"swamp": 0,
-						"barren": 0.014492754,
-						"polluted": 0.014492754,
+						"barren": 0.015384615,
+						"polluted": 0.015384615,
 						"mountainous": 0,
-						"harsh": 0.028985508
+						"harsh": 0.03076923
 					},
 					{
 						"faction": "OutlanderCivil",
-						"settlements": 73,
-						"kinShare": 0.16438356,
-						"river": 0.34246576,
-						"seaCoast": 0.2739726,
-						"lakeShore": 0.02739726,
-						"desert": 0.04109589,
+						"settlements": 82,
+						"kinShare": 0.20731707,
+						"river": 0.35365853,
+						"seaCoast": 0.29268292,
+						"lakeShore": 0.024390243,
+						"desert": 0.06097561,
 						"ice": 0,
 						"tundra": 0,
 						"swamp": 0,
-						"barren": 0.01369863,
-						"polluted": 0.01369863,
-						"mountainous": 0.01369863,
-						"harsh": 0.06849315
+						"barren": 0,
+						"polluted": 0.024390243,
+						"mountainous": 0,
+						"harsh": 0.085365854
 					},
 					{
 						"faction": "OutlanderRoughPig",
-						"settlements": 55,
-						"kinShare": 0.11515152,
-						"river": 0.21818182,
-						"seaCoast": 0.16363636,
-						"lakeShore": 0.12727273,
+						"settlements": 53,
+						"kinShare": 0.11949685,
+						"river": 0.18867925,
+						"seaCoast": 0.18867925,
+						"lakeShore": 0.13207547,
 						"desert": 0,
 						"ice": 0,
-						"tundra": 0.036363635,
-						"swamp": 0.4,
+						"tundra": 0.018867925,
+						"swamp": 0.4528302,
 						"barren": 0,
-						"polluted": 0.12727273,
-						"mountainous": 0.018181818,
-						"harsh": 0.47272727
+						"polluted": 0.11320755,
+						"mountainous": 0.018867925,
+						"harsh": 0.5283019
 					},
 					{
 						"faction": "PirateWaster",
 						"settlements": 61,
-						"kinShare": 0.13661203,
-						"river": 0.114754096,
+						"kinShare": 0.10928962,
+						"river": 0.08196721,
 						"seaCoast": 0.19672132,
-						"lakeShore": 0.016393442,
-						"desert": 0.08196721,
-						"ice": 0,
-						"tundra": 0.016393442,
-						"swamp": 0,
-						"barren": 0.016393442,
-						"polluted": 0.32786885,
-						"mountainous": 0,
-						"harsh": 0.37704918
-					},
-					{
-						"faction": "PirateYttakin",
-						"settlements": 58,
-						"kinShare": 0.29310346,
-						"river": 0.05172414,
-						"seaCoast": 0.12068965,
-						"lakeShore": 0,
-						"desert": 0.03448276,
-						"ice": 0,
-						"tundra": 0.39655173,
-						"swamp": 0,
-						"barren": 0.03448276,
-						"polluted": 0.01724138,
-						"mountainous": 0,
-						"harsh": 0.0862069
-					},
-					{
-						"faction": "TribeCivil",
-						"settlements": 71,
-						"kinShare": 0.22535211,
-						"river": 0.2535211,
-						"seaCoast": 0.09859155,
-						"lakeShore": 0,
-						"desert": 0.028169014,
-						"ice": 0,
-						"tundra": 0.028169014,
-						"swamp": 0,
-						"barren": 0.014084507,
-						"polluted": 0.056338027,
-						"mountainous": 0,
-						"harsh": 0.08450704
-					},
-					{
-						"faction": "TribeRoughNeanderthal",
-						"settlements": 46,
-						"kinShare": 0.0942029,
-						"river": 0.1521739,
-						"seaCoast": 0.10869565,
-						"lakeShore": 0.04347826,
-						"desert": 0.02173913,
-						"ice": 0,
-						"tundra": 0.23913044,
-						"swamp": 0,
-						"barren": 0,
-						"polluted": 0.04347826,
-						"mountainous": 0.2826087,
-						"harsh": 0.06521739
-					},
-					{
-						"faction": "TribeSavageImpid",
-						"settlements": 61,
-						"kinShare": 0.2568306,
-						"river": 0.18032786,
-						"seaCoast": 0.016393442,
 						"lakeShore": 0.032786883,
-						"desert": 0.59016395,
+						"desert": 0.06557377,
 						"ice": 0,
 						"tundra": 0.032786883,
 						"swamp": 0,
-						"barren": 0.032786883,
-						"polluted": 0.04918033,
-						"mountainous": 0.016393442,
-						"harsh": 0.6229508
+						"barren": 0.016393442,
+						"polluted": 0.37704918,
+						"mountainous": 0,
+						"harsh": 0.4262295
+					},
+					{
+						"faction": "PirateYttakin",
+						"settlements": 54,
+						"kinShare": 0.30864197,
+						"river": 0.055555556,
+						"seaCoast": 0.12962963,
+						"lakeShore": 0,
+						"desert": 0.018518519,
+						"ice": 0,
+						"tundra": 0.42592594,
+						"swamp": 0,
+						"barren": 0.037037037,
+						"polluted": 0.018518519,
+						"mountainous": 0,
+						"harsh": 0.074074075
+					},
+					{
+						"faction": "TribeCivil",
+						"settlements": 80,
+						"kinShare": 0.2375,
+						"river": 0.275,
+						"seaCoast": 0.1,
+						"lakeShore": 0,
+						"desert": 0.0375,
+						"ice": 0,
+						"tundra": 0.025,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.025,
+						"mountainous": 0,
+						"harsh": 0.0625
+					},
+					{
+						"faction": "TribeRoughNeanderthal",
+						"settlements": 41,
+						"kinShare": 0.11382114,
+						"river": 0.14634146,
+						"seaCoast": 0.07317073,
+						"lakeShore": 0.048780486,
+						"desert": 0.048780486,
+						"ice": 0,
+						"tundra": 0.24390244,
+						"swamp": 0,
+						"barren": 0,
+						"polluted": 0.048780486,
+						"mountainous": 0.29268292,
+						"harsh": 0.09756097
+					},
+					{
+						"faction": "TribeSavageImpid",
+						"settlements": 58,
+						"kinShare": 0.22413793,
+						"river": 0.15517241,
+						"seaCoast": 0.03448276,
+						"lakeShore": 0.01724138,
+						"desert": 0.55172414,
+						"ice": 0,
+						"tundra": 0.01724138,
+						"swamp": 0,
+						"barren": 0.03448276,
+						"polluted": 0.06896552,
+						"mountainous": 0,
+						"harsh": 0.5862069
 					}
 				]
 			},
 			"roads": {
-				"fingerprint": "52d9636e03274a71",
-				"links": 15091,
+				"fingerprint": "4964a843e31aaf35",
+				"links": 14299,
 				"networks": 8,
-				"largestNetworkShare": 0.9667662,
-				"settlementsOnRoad": 0.9676113,
-				"settlementsPassedThrough": 0.66945606,
-				"deadEnds": 160,
-				"deadEndsInTheWild": 2,
-				"mountainousLinkShare": 0.012524021,
+				"largestNetworkShare": 0.96408427,
+				"settlementsOnRoad": 0.96153843,
+				"settlementsPassedThrough": 0.65894735,
+				"deadEnds": 163,
+				"deadEndsInTheWild": 1,
+				"mountainousLinkShare": 0.010700049,
 				"brokenLinks": 0,
 				"linksOnWater": 0,
 				"linksOnImpassable": 0,
 				"hiddenLinks": 0,
 				"roadlessTownsOnRoad": 0,
 				"trips": {
-					"count": 364,
-					"medianLinks": 516.5,
-					"medianDetour": 1.6921628,
-					"changesPer100Links": 1.0921593,
-					"climbingTwice": 0.7032967
+					"count": 350,
+					"medianLinks": 553,
+					"medianDetour": 1.6907439,
+					"changesPer100Links": 1.0156208,
+					"climbingTwice": 0.79714286
 				},
 				"kinds": [
 					{
 						"road": "DirtPath",
-						"links": 1392,
-						"pieces": 79,
-						"shortPieces": 12,
+						"links": 1114,
+						"pieces": 84,
+						"shortPieces": 13,
 						"shortest": 2,
-						"median": 14,
-						"longest": 177,
-						"endsAtSettlement": 111,
-						"endsAtJunction": 54,
+						"median": 12,
+						"longest": 67,
+						"endsAtSettlement": 104,
+						"endsAtJunction": 70,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "DirtRoad",
-						"links": 3634,
-						"pieces": 95,
+						"links": 3667,
+						"pieces": 81,
 						"shortPieces": 0,
 						"shortest": 13,
-						"median": 29,
-						"longest": 119,
-						"endsAtSettlement": 113,
-						"endsAtJunction": 91,
+						"median": 34,
+						"longest": 259,
+						"endsAtSettlement": 100,
+						"endsAtJunction": 75,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "StoneRoad",
-						"links": 2809,
-						"pieces": 20,
+						"links": 2890,
+						"pieces": 32,
 						"shortPieces": 0,
-						"shortest": 38,
-						"median": 75,
-						"longest": 383,
-						"endsAtSettlement": 29,
-						"endsAtJunction": 23,
+						"shortest": 36,
+						"median": 77,
+						"longest": 268,
+						"endsAtSettlement": 37,
+						"endsAtJunction": 32,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltRoad",
-						"links": 2373,
-						"pieces": 9,
+						"links": 2232,
+						"pieces": 8,
 						"shortPieces": 0,
-						"shortest": 124,
-						"median": 245,
-						"longest": 474,
-						"endsAtSettlement": 17,
+						"shortest": 86,
+						"median": 165,
+						"longest": 609,
+						"endsAtSettlement": 16,
 						"endsAtJunction": 4,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "Railroad",
-						"links": 2638,
-						"pieces": 2,
+						"links": 2188,
+						"pieces": 3,
 						"shortPieces": 0,
-						"shortest": 321,
-						"median": 898,
-						"longest": 1475,
-						"endsAtSettlement": 19,
+						"shortest": 166,
+						"median": 319,
+						"longest": 1515,
+						"endsAtSettlement": 21,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
 						"endsInTheWild": 0
 					},
 					{
 						"road": "AncientAsphaltHighway",
-						"links": 2245,
-						"pieces": 3,
+						"links": 2208,
+						"pieces": 4,
 						"shortPieces": 0,
-						"shortest": 413,
-						"median": 723,
-						"longest": 787,
-						"endsAtSettlement": 7,
+						"shortest": 317,
+						"median": 417.5,
+						"longest": 743,
+						"endsAtSettlement": 10,
 						"endsAtJunction": 0,
 						"endsAtOtherRoad": 0,
-						"endsInTheWild": 2
+						"endsInTheWild": 1
 					}
 				]
 			},
@@ -14001,20 +14001,20 @@
 				"factions": 8,
 				"starts": 1500,
 				"offRoad": {
-					"factionsWithin5": 5.122,
-					"factionsWithin10": 7.5726666,
-					"factionsWithin15": 7.732,
-					"reachingAll": 0.9293333,
-					"medianFarthest": 7.54875,
-					"farthest90": 13.40625
+					"factionsWithin5": 5.0073333,
+					"factionsWithin10": 7.48,
+					"factionsWithin15": 7.7386665,
+					"reachingAll": 0.9166667,
+					"medianFarthest": 8.0025,
+					"farthest90": 14.355
 				},
 				"byRoad": {
-					"factionsWithin5": 6.83,
-					"factionsWithin10": 7.7373333,
-					"factionsWithin15": 7.756,
+					"factionsWithin5": 6.706,
+					"factionsWithin10": 7.7426667,
+					"factionsWithin15": 7.78,
 					"reachingAll": 0.95,
-					"medianFarthest": 5.0655,
-					"farthest90": 8.394375
+					"medianFarthest": 5.32125,
+					"farthest90": 9.351375
 				}
 			}
 		}

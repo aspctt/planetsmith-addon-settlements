@@ -98,9 +98,9 @@ public static class RoadGeneration
 	/// Lists where the settlements are and whose. Those on the world, unless a preset of
 	/// Worldbuilder's is going to put others in their place, as the roads would then lead nowhere.
 	/// </summary>
-	private static List<(PlanetTile Tile, Faction Faction)> ListSettlements()
+	private static List<(PlanetTile Tile, Faction Faction)> ListSettlements(PlanetLayer layer)
 	{
-		if (Worldbuilder.PresetTowns() is { } presetTowns)
+		if (Worldbuilder.PresetTowns(layer) is { } presetTowns)
 		{
 			return presetTowns;
 		}
@@ -121,7 +121,7 @@ public static class RoadGeneration
 		List<RoadTown> towns = new();
 		Dictionary<Faction, int> factions = new();
 		Dictionary<Faction, FactionRecipe> recipes = new();
-		foreach ((PlanetTile tile, Faction faction) in ListSettlements())
+		foreach ((PlanetTile tile, Faction faction) in ListSettlements(layer))
 		{
 			if (tile.Layer != layer)
 			{
@@ -246,7 +246,8 @@ public static class RoadGeneration
 		int seed = world.info.Seed;
 		GenerationSettings settings = SettlementsMod.Addon.Active;
 		RoadKinds kinds = new(WorldTechLevel.Current);
-		RoadOptions options = new(settings.roadDensity * Worldbuilder.SettlementRoadDensity, kinds.HasGreatRoads ? Worldbuilder.AncientRoadDensity : 0f, settings.brokenHighways, settings.isLayingRailways && kinds.HasRail);
+		// Past twice the usual there are no more roads to be had, as measured for the settings
+		RoadOptions options = new(Math.Min(GenerationSettings.MOST_ROAD_DENSITY, settings.roadDensity * Worldbuilder.SettlementRoadDensity), kinds.HasGreatRoads ? Worldbuilder.AncientRoadDensity : 0f, settings.brokenHighways, settings.isLayingRailways && kinds.HasRail);
 		RoadCosts costs = new(layer, land.Graph, land.Survey, seed);
 		List<RoadTown> towns = ListTowns(layer, land.Survey, costs, settings.harshLand, seed);
 		RoadPlanner planner = new(land.Graph, costs, land.Survey, towns, TileScale.Of(layer).Width, seed, options);

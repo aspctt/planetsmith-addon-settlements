@@ -38,6 +38,8 @@ public static class Worldbuilder
 	private const string TOWN_TILE_FIELD = "tileID";
 	private const string TOWN_FACTION_FIELD = "faction";
 	
+	private const int ERROR_KEY = 0x5e7701;
+	
 	//// Private Functions
 	
 	private static object? Read(object? holder, string field) => holder?.GetType().GetField(field, PUBLIC_INSTANCE)?.GetValue(holder);
@@ -61,9 +63,10 @@ public static class Worldbuilder
 	/// <summary>
 	/// The settlements a preset will put in place of the ones on the world, or null when there is no
 	/// such preset. It finds the faction of each by its kind, the first there is, and leaves out
-	/// those whose faction this world does not have.
+	/// those whose faction this world does not have and those on tiles the layer has not got, as a
+	/// preset made on a larger planet would bring.
 	/// </summary>
-	public static List<(PlanetTile Tile, Faction Faction)>? PresetTowns()
+	public static List<(PlanetTile Tile, Faction Faction)>? PresetTowns(PlanetLayer layer)
 	{
 		// Sanity check
 		object? preset = GenTypes.GetTypeInAnyAssembly(PRESETS_TYPE)?.GetProperty(PRESET_PROPERTY, PUBLIC_STATIC)?.GetValue(null);
@@ -73,14 +76,23 @@ public static class Worldbuilder
 		}
 		
 		List<(PlanetTile, Faction)> towns = new();
+		int listed = 0;
 		foreach (object town in saved)
 		{
 			object? def = Read(town, TOWN_FACTION_FIELD);
 			bool IsItsFaction(Faction faction) => faction.def == def && !faction.IsPlayer;
-			if (Read(town, TOWN_TILE_FIELD) is PlanetTile tile && Find.FactionManager.AllFactionsListForReading.Find(IsItsFaction) is { } owner)
+			listed++;
+			if (Read(town, TOWN_TILE_FIELD) is PlanetTile { Valid: true } tile && tile.tileId < layer.TilesCount && Find.FactionManager.AllFactionsListForReading.Find(IsItsFaction) is { } owner)
 			{
 				towns.Add((tile, owner));
 			}
+		}
+		
+		// Say so when Worldbuilder keeps its settlements in some other way by now
+		// An error, since a test run then fails on it and a player has something to report.
+		if (listed > 0 && towns.Count == 0)
+		{
+			Log.ErrorOnce($"[Planetsmith - Settlements Addon] None of the {listed} settlements of the Worldbuilder preset could be read, so they get no roads.", ERROR_KEY);
 		}
 		return towns;
 	}
