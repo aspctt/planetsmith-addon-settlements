@@ -6,6 +6,15 @@
 	<img alt="License" src="https://img.shields.io/badge/License-GPL--3.0--or--later-red">
 </p>
 
+<p align="center" style="text-align: center;">
+	<a alt="Buy Me a Coffee" href="https://buymeacoffee.com/aspctt"><img alt="Buy Me a Coffee" height="40" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact/donate/buymeacoffee-singular_vector.svg"></a>
+</p>
+
+<p align="center" style="text-align: center;">
+	<a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3856908241"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/steam_vector.svg" alt="Available on the Steam Workshop"></a>
+	<a href="https://github.com/aspctt/planetsmith-addon-settlements"><img src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/compact-minimal/available/github_vector.svg" alt="Available on GitHub"></a>
+</p>
+
 ## Description
 
 An addon for [Planetsmith](https://github.com/aspctt/planetsmith) that takes over where factions settle and how roads are laid when a world is made. RimWorld drops settlements almost anywhere and rolls a new kind of road for every stretch between two of them. Here people settle where they could make a living, and the roads between them form one network.
@@ -52,7 +61,7 @@ The numbers under `lands` are shares and need not add up to anything. The kinds 
 
 ## Installation
 
-Subscribe on the Steam Workshop, or place the `planetsmith-addon-settlements` folder from the release zip inside your RimWorld `Mods` folder, then enable it below Planetsmith in the in-game mod list. Worlds made before it was installed keep their settlements and roads, so it only changes new ones.
+Subscribe on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3856908241), or place the `planetsmith-addon-settlements` folder from the release zip inside your RimWorld `Mods` folder, then enable it below Planetsmith in the in-game mod list. Worlds made before it was installed keep their settlements and roads, so it only changes new ones.
 
 ## Dependencies
 
