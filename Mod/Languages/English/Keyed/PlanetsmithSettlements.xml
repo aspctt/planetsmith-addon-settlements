@@ -9,6 +9,7 @@
 	<PlanetsmithSettlements_ResetToModDefaults>Reset to mod defaults</PlanetsmithSettlements_ResetToModDefaults>
 	<PlanetsmithSettlements_DefaultsNote>These are the defaults new planets start from. To change them for one planet, use the Planetsmith button on the world creation page.</PlanetsmithSettlements_DefaultsNote>
 	<PlanetsmithSettlements_ResetDefaults>Reset to defaults</PlanetsmithSettlements_ResetDefaults>
+	<PlanetsmithSettlements_NeedsNewerPlanetsmith>This addon needs Planetsmith 2.3.0 or newer. Until Planetsmith is updated it does nothing.</PlanetsmithSettlements_NeedsNewerPlanetsmith>
 	
 	<!-- Settlements -->
 	<PlanetsmithSettlements_PlaceSettlements>Choose the land for settlements</PlanetsmithSettlements_PlaceSettlements>

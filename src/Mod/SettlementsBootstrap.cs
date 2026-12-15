@@ -21,6 +21,13 @@ public static class SettlementsBootstrap
 	
 	static SettlementsBootstrap()
 	{
+		// Sanity check
+		// The patches all reach for Planetsmith's newer types, and the mod has said why it waits.
+		if (!SettlementsMod.IsPlanetsmithReady)
+		{
+			return;
+		}
+		
 		Harmony harmony = new(HARMONY_ID);
 		harmony.PatchAll(Assembly.GetExecutingAssembly());
 		Log.Message("[Planetsmith - Settlements Addon] Loaded and patched.");
