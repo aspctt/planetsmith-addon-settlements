@@ -2,7 +2,7 @@
 <ModMetaData>
 	<name>Planetsmith - Settlements Addon</name>
 	<author>aspctt</author>
-	<modVersion>1.0.0</modVersion>
+	<modVersion>1.0.1</modVersion>
 	<packageId>aspctt.planetsmithaddonsettlements</packageId>
 	<url>https://github.com/aspctt/planetsmith-addon-settlements</url>
 	<supportedVersions>

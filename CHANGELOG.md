@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-16
+
 ### Added
 
 - A mod icon, shown beside the addon in the mod options
@@ -29,5 +31,6 @@ First release, for Planetsmith 2.3.0 or newer.
 - Worldbuilder's road sliders work on these roads as well, and its presets with settlements of their own get their roads.
 - With World Tech Level there are no highways, asphalt or railways before industry.
 
-[Unreleased]: https://github.com/aspctt/planetsmith-addon-settlements/compare/1.0.0...HEAD
+[Unreleased]: https://github.com/aspctt/planetsmith-addon-settlements/compare/1.0.1...HEAD
+[1.0.1]: https://github.com/aspctt/planetsmith-addon-settlements/compare/1.0.0...1.0.1
 [1.0.0]: https://github.com/aspctt/planetsmith-addon-settlements/releases/tag/1.0.0
