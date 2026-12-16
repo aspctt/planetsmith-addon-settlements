@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A mod icon, shown beside the addon in the mod options
+
 ## [1.0.0] - 2026-12-16
 
 First release, for Planetsmith 2.3.0 or newer.

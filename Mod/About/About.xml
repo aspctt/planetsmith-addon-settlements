@@ -8,6 +8,7 @@
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
+	<modIconPath IgnoreIfNoMatchingField="True">UI/PlanetsmithSettlements_ModIcon</modIconPath>
 	<description>An addon for Planetsmith that takes over where factions settle and how roads are laid while a world is generated. Factions settle on land that suits their people, and the roads between them form one network, from long highways down to dirt paths. Everything can be set for each planet behind the Planetsmith button on the world creation page.
 
 Needs Planetsmith 2.3.0 or newer. Supports Roads of the Rim (Continued), Rails and Roads of the Rim (Continued), Worldbuilder and World Tech Level.</description>
